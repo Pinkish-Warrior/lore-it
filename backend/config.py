@@ -1,4 +1,11 @@
+from dotenv import load_dotenv
 from pydantic_settings import BaseSettings
+
+# override=True: this app's own .env must win over any inherited shell
+# variable of the same name (e.g. a shell-level ANTHROPIC_API_KEY used for
+# something else, like Claude Code's own auth) — process-local only, does
+# not touch the actual shell environment or any other process.
+load_dotenv(override=True)
 
 
 class Settings(BaseSettings):
