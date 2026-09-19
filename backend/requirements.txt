@@ -3,6 +3,7 @@ uvicorn[standard]==0.34.0
 pydantic==2.10.4
 pydantic-settings==2.7.1
 chromadb==0.5.23
+posthog==3.7.4  # pinned: chromadb 0.5.23 calls posthog.capture() positionally; posthog>=4 changed that signature
 langchain==0.3.14
 sentence-transformers==3.3.1
 anthropic==0.42.0

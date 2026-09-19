@@ -3,7 +3,10 @@ from chromadb.api.models.Collection import Collection
 
 from config import settings
 
-_client = chromadb.PersistentClient(path=settings.chroma_path)
+_client = chromadb.PersistentClient(
+    path=settings.chroma_path,
+    settings=chromadb.Settings(anonymized_telemetry=False),
+)
 
 
 def get_collection() -> Collection:
