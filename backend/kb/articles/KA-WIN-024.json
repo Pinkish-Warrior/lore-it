@@ -1,0 +1,58 @@
+{
+  "article_id": "KA-WIN-024",
+  "number": 24,
+  "platform": "windows",
+  "category": "Hardware & Security",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "BitLocker recovery key request",
+  "symptoms": [
+    "It's asking me for a BitLocker recovery key on startup",
+    "My laptop shows a blue screen asking to enter a recovery key",
+    "I can't get past the recovery screen to log in",
+    "It says 'Enter the recovery key for this drive'"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11 with BitLocker encryption enabled",
+    "identity": "Azure Active Directory / Microsoft Entra ID with Intune",
+    "apps": ["BitLocker Drive Encryption"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "BitLocker triggers a recovery key prompt when it detects a change it can't verify as safe — commonly a BIOS/firmware update, a hardware change (new disk, docking change), or a failed startup that looks like tampering to the security check.",
+  "resolution": [
+    {
+      "path": "A — Retrieve and provide the recovery key",
+      "steps": [
+        "Verify the user's identity through your standard verification process before providing any recovery key — this is a sensitive security action.",
+        "Go to entra.microsoft.com → Users → find the user → Devices, or Intune admin center → Devices → find the device → Recovery keys.",
+        "Locate the BitLocker recovery key matching the Key ID shown on the user's locked screen (confirm the Key ID matches exactly — devices can have multiple keys).",
+        "Read the 48-digit recovery key to the user via phone or secure channel (never send it in plain email/chat) so they can enter it and boot into Windows.",
+        "Once booted, confirm with the user that BitLocker shows as active and no further prompts appear."
+      ]
+    },
+    {
+      "path": "B — Investigate why it was triggered (after resolving access)",
+      "steps": [
+        "Check whether a recent BIOS/firmware update, hardware change, or forced shutdown correlates with the timing of the prompt.",
+        "If a firmware update is the known cause, confirm no further action is generally needed beyond entering the key this once.",
+        "If the cause is unclear or the device has prompted for recovery repeatedly, note this for escalation — repeated prompts can indicate a failing drive or TPM."
+      ]
+    }
+  ],
+  "workaround": "None — the device cannot be used until the correct recovery key is entered; there's no safe way to bypass BitLocker.",
+  "escalate_if": [
+    "You cannot verify the user's identity confidently — never provide a recovery key without proper identity verification, this is a common social engineering target",
+    "No recovery key is found on record for the device — may indicate the device wasn't properly enrolled/backed up, requiring investigation before you can help further",
+    "The device prompts for recovery repeatedly across multiple restarts — may indicate failing hardware (TPM or drive) needing professional diagnosis",
+    "The trigger event is unclear and doesn't match a known cause (update, hardware change) — could indicate tampering and warrants a security review"
+  ],
+  "capture_before_escalating": [
+    "User's UPN and device name/asset tag",
+    "Key ID shown on the recovery screen",
+    "How the user's identity was verified",
+    "Any recent hardware/firmware changes to the device",
+    "Whether this has happened before on this device"
+  ],
+  "plain_language": "Your laptop's built-in security check flagged a change it needed to double-confirm was really you — often triggered by a routine update. I've verified it's you and given you the code needed to get back in. This is a normal safety feature working as intended, not a sign anything is wrong with your files.",
+  "tags": ["windows", "bitlocker", "encryption", "recovery-key", "security", "phase1"]
+}

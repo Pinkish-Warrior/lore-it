@@ -1,0 +1,65 @@
+{
+  "article_id": "KA-WIN-023",
+  "number": 23,
+  "platform": "windows",
+  "category": "Hardware & Security",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "Laptop won't turn on / power issue",
+  "symptoms": [
+    "My laptop won't turn on at all",
+    "The screen stays black even though the power light is on",
+    "The laptop won't charge, battery stuck at the same percentage",
+    "It turns on then immediately shuts off"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "N/A — hardware issue",
+    "apps": ["N/A"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Usually one of: a fully depleted battery combined with a faulty or disconnected charger, a hard freeze requiring a forced restart, or a genuine hardware fault (battery, motherboard, screen).",
+  "resolution": [
+    {
+      "path": "A — Basic power checks",
+      "steps": [
+        "Confirm the charger is plugged into a working power outlet — test the outlet with another device if possible.",
+        "Check the charging cable and port for visible damage or debris in the port.",
+        "Leave the laptop charging for at least 15-20 minutes with the charger connected before attempting to power on, in case the battery was fully depleted.",
+        "Try a different charger of the same type/wattage if one is available, to rule out a faulty charger."
+      ]
+    },
+    {
+      "path": "B — Force restart (hard freeze)",
+      "steps": [
+        "If the screen is black but you suspect it's frozen rather than powered off, hold the power button for 10-15 seconds to force a shutdown.",
+        "Wait a few seconds, then press the power button normally to restart.",
+        "If it boots, check Event Viewer (Windows Logs → System) after logging in for any critical errors around the time of the freeze."
+      ]
+    },
+    {
+      "path": "C — No response at all (likely hardware fault)",
+      "steps": [
+        "With the charger disconnected, hold the power button for 30 seconds to drain any residual charge, then reconnect the charger and try powering on again.",
+        "If there's a removable battery, remove and reseat it (only if the device supports this and you're trained to do so).",
+        "If none of the above produces any sign of life (no lights, no fan, no sound), this is a hardware fault requiring repair or replacement — do not attempt further disassembly."
+      ]
+    }
+  ],
+  "workaround": "Provide a loan/spare device if available so the user can continue working while the faulty laptop is assessed or repaired.",
+  "escalate_if": [
+    "The device shows absolutely no signs of life after basic power troubleshooting — needs hardware diagnostic/repair, likely a warranty or vendor repair case",
+    "There's visible physical damage (liquid spill, drop damage, swollen battery) — stop troubleshooting immediately and follow your company's damaged-equipment/safety procedure, especially for a swollen battery",
+    "The device powers on but shuts off repeatedly under light use — may indicate a thermal or battery fault needing professional diagnosis",
+    "The user needs a replacement device urgently and none is available to loan"
+  ],
+  "capture_before_escalating": [
+    "Device model and asset tag",
+    "Exact symptoms (no lights, black screen with sound, shuts off, etc.)",
+    "Whether it's under warranty",
+    "Any visible physical damage",
+    "Steps already tried"
+  ],
+  "plain_language": "It sounds like your laptop's battery may have been completely drained, or it needed a proper restart. I've had it charging and it's now powering on normally. If this happens again, especially if you notice the case feels warm or swollen, let us know straight away rather than continuing to use it.",
+  "tags": ["windows", "hardware", "power-issue", "battery", "laptop", "phase1"]
+}

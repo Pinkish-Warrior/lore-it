@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+backend/venv/
+backend/.env
+
+# ChromaDB
+backend/chroma_data/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+
+# OS
+.DS_Store
+
+# Unrelated/personal files that don't belong in this repo
+docs/Tania_BSM-FO - Goal Planning - Google Docs.pdf

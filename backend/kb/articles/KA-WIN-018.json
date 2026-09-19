@@ -1,0 +1,66 @@
+{
+  "article_id": "KA-WIN-018",
+  "number": 18,
+  "platform": "windows",
+  "category": "Networking & Connectivity",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "VPN won't connect or keeps dropping",
+  "symptoms": [
+    "I can't connect to the VPN",
+    "VPN says 'Connecting...' forever and never finishes",
+    "VPN keeps disconnecting every few minutes",
+    "I can't reach internal company resources when working remotely"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory / Microsoft Entra ID",
+    "apps": ["Company VPN client (e.g. Cisco AnyConnect, GlobalProtect, or built-in Windows VPN)"],
+    "user_type": "Standard end user (not admin), remote/hybrid worker"
+  },
+  "root_cause": "Usually one of: an expired VPN credential/certificate, an unstable home/public network, the VPN client needing an update, or a Conditional Access/device compliance requirement blocking the connection (see KA-WIN-013).",
+  "resolution": [
+    {
+      "path": "A — Basic reconnect and network check",
+      "steps": [
+        "Ask the user to fully disconnect the VPN, close the client, and reopen it.",
+        "Confirm their underlying internet connection is stable (try loading a normal website) — VPN issues are often really a Wi-Fi/network issue underneath.",
+        "Reconnect to VPN and re-enter credentials if prompted.",
+        "If on public/hotel Wi-Fi, note that some networks block VPN ports — try a mobile hotspot as a test."
+      ]
+    },
+    {
+      "path": "B — Update or repair the VPN client",
+      "steps": [
+        "Check Company Portal or the VPN client's own update check for a pending update.",
+        "If available, install the update and restart the device.",
+        "If the client seems corrupted, uninstall and reinstall it from the approved source (Company Portal).",
+        "Reconnect and confirm stability over several minutes."
+      ]
+    },
+    {
+      "path": "C — Check certificate/credential expiry",
+      "steps": [
+        "If the VPN uses certificate-based authentication, check whether the device's certificate has expired (varies by VPN solution — check the client's connection log for a certificate error).",
+        "If expired, this typically requires re-enrolment through Intune to issue a fresh certificate — confirm the device is checking in with Intune properly.",
+        "If using username/password, confirm the password hasn't recently changed and isn't cached incorrectly."
+      ]
+    }
+  ],
+  "workaround": "If the user needs access to a specific cloud-based resource (not on-premises only), many Microsoft 365 services are reachable without VPN — confirm whether VPN is actually required for their immediate task.",
+  "escalate_if": [
+    "Multiple remote users report VPN issues at the same time — likely a VPN gateway/server-side issue, not individual devices",
+    "Certificate renewal via Intune doesn't resolve after re-enrolment",
+    "The VPN client requires an update that needs admin rights you don't have on that device",
+    "Conditional Access is blocking the connection due to device compliance (see KA-WIN-013)"
+  ],
+  "capture_before_escalating": [
+    "User's device name and VPN client/version",
+    "Exact error message or where the connection stalls",
+    "Whether other remote users are affected",
+    "Type of network being used (home, public Wi-Fi, mobile hotspot)",
+    "Steps already tried"
+  ],
+  "plain_language": "Your remote connection to the office network had a hiccup, often caused by a temporary network blip or the VPN app needing a small update. I've reconnected and refreshed it for you, so it should stay stable now. If it drops again, try switching networks (like using your phone as a hotspot) to see if that helps narrow it down.",
+  "tags": ["windows", "vpn", "networking", "remote-work", "connectivity", "phase1"]
+}

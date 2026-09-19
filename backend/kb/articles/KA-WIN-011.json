@@ -1,0 +1,59 @@
+{
+  "article_id": "KA-WIN-011",
+  "number": 11,
+  "platform": "windows",
+  "category": "Identity & Access",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "New user account provisioning",
+  "symptoms": [
+    "We have a new starter who needs an account set up",
+    "New employee needs email and system access before their start date",
+    "HR has asked for a new user account to be created",
+    "Ticket requests account creation for an incoming hire"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory / Microsoft Entra ID (cloud-only or hybrid)",
+    "apps": ["Microsoft 365", "Entra admin center", "Company line-of-business apps"],
+    "user_type": "New standard end user (not admin)"
+  },
+  "root_cause": "Not a fault — this is a standard provisioning request. Included here because it's a very common early-career ticket type with a defined checklist to follow correctly and consistently.",
+  "resolution": [
+    {
+      "path": "A — Create the account",
+      "steps": [
+        "Confirm you have an approved request (from HR/manager) including: full name, start date, job title, department, and manager.",
+        "Go to entra.microsoft.com → Users → New user → Create new user.",
+        "Fill in display name, username (following company naming convention, e.g. firstname.lastname@company.com), and set a temporary password with 'Require password change on next sign-in' ON.",
+        "Assign the user to the correct department/group and set their manager field for org chart accuracy.",
+        "Assign the appropriate Microsoft 365 licence based on their role (check with your team lead if unsure which tier)."
+      ]
+    },
+    {
+      "path": "B — Grant baseline access",
+      "steps": [
+        "Add the user to the security groups/distribution lists appropriate for their department (e.g. shared mailboxes, Teams channels, SharePoint sites) per your company's standard access list for that role.",
+        "If they need a physical device, coordinate with hardware provisioning (see KA-WIN-014 for new starter laptop setup).",
+        "Set up MFA enrolment instructions to send to the user or their manager before day one.",
+        "Document the account creation in the ticket with the username and temporary password handling method (never send passwords over email/Teams)."
+      ]
+    }
+  ],
+  "workaround": "If the start date is imminent and full access review is still pending manager sign-off, provision the core account and email only, then add additional group/system access once approvals come through — avoid granting broad access speculatively.",
+  "escalate_if": [
+    "The request doesn't include manager/HR approval — do not create accounts on an unverified request",
+    "The role requires access to a system with compliance or licensing restrictions you're not authorised to grant (e.g. finance systems, admin roles)",
+    "No licences are available to assign",
+    "The requested access level seems unusually broad for the stated role — confirm with the requester's manager before granting"
+  ],
+  "capture_before_escalating": [
+    "Approval source (HR ticket number, manager name/email)",
+    "New user's full name, role, department, manager",
+    "Start date",
+    "Access/systems requested",
+    "Any missing approvals"
+  ],
+  "plain_language": "This isn't a fault to fix — it's a request to set up a brand new account for a new team member starting soon. Once approved details are confirmed, the account, email, and standard access are created ahead of their first day, along with instructions for signing in and setting up sign-in verification.",
+  "tags": ["windows", "onboarding", "new-user", "provisioning", "identity-access", "phase1"]
+}

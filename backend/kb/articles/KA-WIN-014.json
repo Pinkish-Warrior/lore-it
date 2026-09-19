@@ -1,0 +1,59 @@
+{
+  "article_id": "KA-WIN-014",
+  "number": 14,
+  "platform": "windows",
+  "category": "Onboarding & Offboarding",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "New starter laptop setup — Windows 11 + Intune enrolment",
+  "symptoms": [
+    "New employee needs a laptop set up before their start date",
+    "Laptop needs to be enrolled in company management before handover",
+    "New device is out of the box and needs configuring for a new starter",
+    "Ticket requests device provisioning for an incoming hire"
+  ],
+  "environment": {
+    "os": "Windows 11",
+    "identity": "Azure Active Directory / Microsoft Entra ID with Intune (Autopilot or manual enrolment)",
+    "apps": ["Microsoft Intune", "Windows Autopilot", "Company Portal"],
+    "user_type": "New standard end user (not admin)"
+  },
+  "root_cause": "Not a fault — standard device provisioning task. Included as a defined checklist for consistency, since missing a step (encryption, compliance policy, required apps) causes problems for the new starter on day one.",
+  "resolution": [
+    {
+      "path": "A — Autopilot-registered device (preferred)",
+      "steps": [
+        "Confirm the device's hardware hash was registered in Windows Autopilot before shipping (check Intune → Devices → Enrolled devices → Windows Autopilot Devices).",
+        "Power on the device and connect to Wi-Fi/ethernet — Autopilot should automatically apply company branding and begin enrolment.",
+        "Have the new user (or yourself, if pre-configuring) sign in with their M365 credentials when prompted.",
+        "Wait for the Enrollment Status Page to complete — this installs required apps and applies policies automatically.",
+        "Confirm the device shows as 'Compliant' in Intune before handover."
+      ]
+    },
+    {
+      "path": "B — Manual enrolment (no Autopilot registration)",
+      "steps": [
+        "Complete standard Windows 11 out-of-box setup with a local admin account temporarily.",
+        "Go to Settings → Accounts → Access work or school → Connect, and sign in with the new user's M365 credentials to join Azure AD.",
+        "Once joined, restart and sign in with the user's account — Intune policies should begin applying automatically (may take up to an hour on first sync).",
+        "Manually verify: BitLocker encryption is enabled, required company apps are installed via Company Portal, and the device shows as enrolled and compliant in Intune."
+      ]
+    }
+  ],
+  "workaround": "If the start date is imminent and Autopilot registration is missing, use manual enrolment (Path B) rather than delaying handover, then register the device in Autopilot afterward for future re-provisioning.",
+  "escalate_if": [
+    "The device fails to show as compliant after 24 hours and troubleshooting basic policy sync doesn't resolve it",
+    "Required line-of-business apps fail to install via Company Portal and you can't determine why",
+    "BitLocker encryption fails to enable — may indicate a TPM or hardware issue requiring a replacement device",
+    "You don't have permission to register devices in Autopilot or assign compliance policies"
+  ],
+  "capture_before_escalating": [
+    "Device serial number/asset tag",
+    "New user's name and start date",
+    "Enrolment method attempted (Autopilot vs manual)",
+    "Current compliance status and any specific policy failing",
+    "Apps that failed to install, if any"
+  ],
+  "plain_language": "This is a standard setup task, not a fault — getting a new laptop ready and registered with our company systems before someone's first day. The checklist covers signing in, security settings like encryption, and installing the apps they'll need, so it's ready to hand over on day one.",
+  "tags": ["windows", "onboarding", "intune", "autopilot", "device-provisioning", "phase1"]
+}

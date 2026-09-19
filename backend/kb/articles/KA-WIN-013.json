@@ -1,0 +1,66 @@
+{
+  "article_id": "KA-WIN-013",
+  "number": 13,
+  "platform": "windows",
+  "category": "Identity & Access",
+  "difficulty": "intermediate",
+  "verification_status": "unverified",
+  "title": "Conditional Access Policy blocking sign-in",
+  "symptoms": [
+    "I can't sign in, it says my organisation needs more information",
+    "It says access has been blocked by Conditional Access policies",
+    "I can sign in on my laptop but not my phone (or vice versa)",
+    "It's asking me to enrol my device or use a compliant device"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory / Microsoft Entra ID with Conditional Access policies enabled",
+    "apps": ["Microsoft 365", "Any app protected by Conditional Access"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "A Conditional Access policy is blocking sign-in based on a condition it's evaluating as unmet — commonly: sign-in from an unmanaged/non-compliant device, sign-in from an unexpected location/country, or a required app (like Microsoft Authenticator) not being used.",
+  "resolution": [
+    {
+      "path": "A — Identify the blocking policy",
+      "steps": [
+        "Ask the user for the exact error message — it usually includes a request ID and correlation ID, which help pinpoint the policy.",
+        "Go to entra.microsoft.com → Protection → Conditional Access → Insights and reporting, or check Sign-in logs filtered by the user and time of the failed attempt.",
+        "Open the failed sign-in event and check the 'Conditional Access' tab to see which policy applied and why it failed (e.g. 'Require compliant device' failed).",
+        "Note the policy name and reason for escalation if you can't resolve it directly."
+      ]
+    },
+    {
+      "path": "B — Resolve a device compliance block",
+      "steps": [
+        "If the policy requires a compliant/managed device, confirm the device is enrolled in Intune (Settings → Accounts → Access work or school → check enrolment status).",
+        "If not enrolled, guide the user through enrolment (see KA-WIN-014 for the enrolment steps) or direct them to a compliant device.",
+        "If enrolled but still non-compliant, check Intune device compliance status for the specific failing check (e.g. encryption not enabled, outdated OS).",
+        "Fix the specific compliance gap and confirm sign-in succeeds after the device re-checks in."
+      ]
+    },
+    {
+      "path": "C — Resolve a location/network-based block",
+      "steps": [
+        "If the block is location-based (e.g. sign-in from an unexpected country), confirm with the user whether they are travelling or using a VPN that changes their apparent location.",
+        "If legitimate travel, this may require a temporary policy exception — do not create this yourself; escalate to whoever owns Conditional Access policy in your organisation.",
+        "If not legitimate (user isn't travelling and doesn't recognise the location), treat as a potential compromised account and escalate immediately as a security concern."
+      ]
+    }
+  ],
+  "workaround": "None generally available — Conditional Access blocks are intentional security controls. Do not attempt to bypass or disable a policy to get a user signed in; resolve the underlying condition instead.",
+  "escalate_if": [
+    "You don't have permission to view or modify Conditional Access policies in Entra",
+    "The sign-in location doesn't match a legitimate reason (travel, approved remote work) — treat as possible compromised account",
+    "Resolving the block would require changing or creating a Conditional Access policy — policy changes need approval from whoever owns tenant security configuration, not ad hoc L1 changes",
+    "The device cannot be made compliant (e.g. missing hardware requirement for encryption)"
+  ],
+  "capture_before_escalating": [
+    "User's UPN",
+    "Correlation ID / request ID from the sign-in error",
+    "Which Conditional Access policy applied and why it failed (from sign-in logs)",
+    "Device enrolment and compliance status",
+    "Whether the user's location/context looks legitimate"
+  ],
+  "plain_language": "Our security system stepped in because your sign-in didn't quite match what it expects to see as normal for your account — often because of the device or location you're signing in from. I've looked into which check it was and I'm sorting it out. This is a safety feature working as intended, not something wrong with your account.",
+  "tags": ["windows", "conditional-access", "entra-id", "identity-access", "security", "phase1"]
+}

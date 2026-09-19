@@ -1,0 +1,61 @@
+{
+  "article_id": "KA-WIN-001",
+  "number": 1,
+  "platform": "windows",
+  "category": "Identity & Access",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "User cannot log in — password reset via Azure AD / M365 SSPR",
+  "symptoms": [
+    "I can't log in to my computer / email / Microsoft 365",
+    "It says my password is wrong but I haven't changed it",
+    "My account is locked",
+    "Account says blocked"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory (cloud-only or hybrid)",
+    "apps": ["Microsoft 365", "Teams", "Outlook", "SharePoint"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "One of three things: account lockout from failed attempts, expired password, or forgotten password. On hybrid Azure AD + on-premises AD, a reset may take 2–5 minutes to sync to the Windows device.",
+  "resolution": [
+    {
+      "path": "A — User uses Self-Service Password Reset (SSPR)",
+      "steps": [
+        "Direct user to aka.ms/sspr or the Forgot my password link on the M365 login screen.",
+        "User enters their username and CAPTCHA, selects verification method (SMS or email code).",
+        "User enters the code and creates a new password.",
+        "Ask user to sign into office.com first to confirm the reset worked before testing Windows login on a hybrid device.",
+        "Confirm resolution. Log as Resolved — Password Reset / SSPR."
+      ]
+    },
+    {
+      "path": "B — Engineer resets via Azure AD admin portal",
+      "steps": [
+        "Go to entra.microsoft.com → Users → find the user by name or email.",
+        "Check account status. If Blocked — click Unblock sign-in first.",
+        "Click Reset password → generate temporary password → set Require password change on next sign-in to ON.",
+        "Communicate temp password verbally or via approved secure channel. Do NOT send in Teams or email.",
+        "Confirm user has set new password before closing ticket."
+      ]
+    }
+  ],
+  "workaround": "User can access M365 apps via browser (office.com) using the new password while waiting for the hybrid AD sync to complete (~5 minutes).",
+  "escalate_if": [
+    "The account has any admin role (Global Admin, Privileged Role Admin, etc.) — do not reset",
+    "Account shows repeated lockouts in a short time with no user explanation — possible brute-force attack",
+    "SSPR is failing even though user says they registered — possible licensing or policy issue",
+    "After reset, user reports suspicious activity (emails sent they didn't send, unfamiliar sign-in locations)",
+    "You do not have the Azure AD Password Administrator role"
+  ],
+  "capture_before_escalating": [
+    "User's display name and UPN (user@company.com)",
+    "Time and date of first lockout",
+    "Number of failed attempts in sign-in logs (if accessible)",
+    "Whether user reports any suspicious activity",
+    "Steps already taken"
+  ],
+  "plain_language": "Your account got locked because of too many failed login attempts — it's a security feature that stops someone from guessing your password. I've reset your password and you'll be asked to create a new one when you sign in. For security, I'll read you the temporary password now rather than sending it in a message. Once you've set your new password on the website, give it about five minutes before your computer catches up — in the meantime you can access your email and files from any browser.",
+  "tags": ["windows", "azure-ad", "password-reset", "identity-access", "account-lockout", "sspr", "m365", "entra-id", "hybrid-ad", "phase1", "high-frequency"]
+}

@@ -1,0 +1,67 @@
+{
+  "article_id": "KA-WIN-019",
+  "number": 19,
+  "platform": "windows",
+  "category": "Networking & Connectivity",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "No network / internet connection",
+  "symptoms": [
+    "I have no internet connection at all",
+    "It says 'No internet, secured' or 'No internet, open' next to Wi-Fi",
+    "The network icon shows a red X or warning triangle",
+    "Nothing loads in any browser or app"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "N/A — network-layer issue",
+    "apps": ["All network-dependent applications"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Usually one of: Wi-Fi/ethernet adapter disabled or disconnected, router/access point issue, IP address conflict or expired DHCP lease, or a wider site/ISP outage affecting more than one device.",
+  "resolution": [
+    {
+      "path": "A — Basic connectivity check",
+      "steps": [
+        "Confirm the physical connection: Wi-Fi toggled on, or ethernet cable firmly plugged in at both ends.",
+        "Check if other devices on the same network (phone, another laptop) also have no internet — if so, this is a network/router issue, not the individual device.",
+        "If it's just this device, toggle Wi-Fi off and on (or unplug/replug ethernet), and check if it reconnects.",
+        "Try Settings → Network & internet → Status → 'Network troubleshooter' and follow its suggestions."
+      ]
+    },
+    {
+      "path": "B — Reset the network adapter / renew IP",
+      "steps": [
+        "Open Command Prompt as administrator.",
+        "Run: ipconfig /release, then ipconfig /renew, to request a fresh IP address.",
+        "Run: ipconfig /flushdns to clear any stale DNS cache.",
+        "Restart the device and check connectivity again.",
+        "If still failing, Settings → Network & internet → Advanced network settings → Network reset (this reinstalls network adapters — device will restart)."
+      ]
+    },
+    {
+      "path": "C — Site-wide or router issue",
+      "steps": [
+        "If multiple users/devices on the same network are affected, check if the router/access point needs a restart (power cycle it if you have access).",
+        "Confirm with facilities/networking whether there's a known outage or maintenance window.",
+        "If it's a home network for a remote worker, ask them to restart their home router."
+      ]
+    }
+  ],
+  "workaround": "If available, a mobile hotspot can provide temporary connectivity while the underlying network issue is investigated.",
+  "escalate_if": [
+    "Multiple users/devices across a site or floor are affected — likely a switch, access point, or ISP-level issue requiring networking team involvement",
+    "Network reset and adapter troubleshooting don't restore connectivity on an individual device",
+    "The issue correlates with a recent network change (new router, firewall rule, VLAN change)",
+    "You don't have access to the router/network infrastructure to investigate further"
+  ],
+  "capture_before_escalating": [
+    "User's device name and location (office/site or remote)",
+    "Whether other devices/users on the same network are affected",
+    "Exact error/status shown next to the network icon",
+    "Steps already tried",
+    "Time the issue started"
+  ],
+  "plain_language": "Your device lost its connection to the network — this is usually a quick fix, either the Wi-Fi/cable connection or the address your device gets assigned on the network. I've refreshed that connection, so you should be back online now. If it drops again, let me know whether it's affecting just you or others nearby too.",
+  "tags": ["windows", "networking", "connectivity", "no-internet", "phase1"]
+}

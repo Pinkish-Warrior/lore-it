@@ -1,0 +1,58 @@
+{
+  "article_id": "KA-WIN-017",
+  "number": 17,
+  "platform": "windows",
+  "category": "Onboarding & Offboarding",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "Software installation request",
+  "symptoms": [
+    "I need a specific application installed for my job",
+    "Can you install [software] on my laptop",
+    "I don't have permission to install this myself",
+    "Company Portal doesn't show the app I need"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory / Microsoft Entra ID with Intune",
+    "apps": ["Microsoft Intune Company Portal", "Requested third-party or line-of-business software"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Not a fault — standard access request. Standard users don't have local admin rights to install software themselves, by design, so installation requests go through IT to maintain licensing compliance and security review.",
+  "resolution": [
+    {
+      "path": "A — Software already available in Company Portal",
+      "steps": [
+        "Ask the user to open Company Portal (search Windows for it, or find it in the Start menu).",
+        "Search for the requested application by name.",
+        "If found, have them click Install — this installs without needing admin rights since it's pre-approved.",
+        "Confirm the application opens and works as expected once installed."
+      ]
+    },
+    {
+      "path": "B — Software not yet available (new request)",
+      "steps": [
+        "Confirm the request includes business justification and, if it's paid software, budget/licence approval from the user's manager.",
+        "Check whether the software has already been vetted/approved by IT/security for company use — if not, this needs a security review before deployment, not an ad hoc install.",
+        "Once approved, package and deploy via Intune (Apps → Add) so it becomes available in Company Portal for this user and others who may need it.",
+        "Confirm installation completes and the user can launch the app."
+      ]
+    }
+  ],
+  "workaround": "If the software has a web-based version and the request is time-sensitive, suggest that as an interim option while the desktop installation is being approved/deployed.",
+  "escalate_if": [
+    "The software hasn't been security-reviewed and you're not authorised to approve new software for company use",
+    "The request requires a paid licence with no confirmed budget approval",
+    "The software requires elevated permissions or system-level access beyond a standard Intune-deployed app",
+    "Multiple users are requesting the same unapproved software — may indicate a broader unmet need worth raising with your team lead"
+  ],
+  "capture_before_escalating": [
+    "Software name, publisher, and version needed",
+    "Business justification",
+    "Manager/budget approval (if paid)",
+    "Whether it's already available in Company Portal",
+    "User's UPN and device"
+  ],
+  "plain_language": "You don't have permission to install new software yourself, which is a standard security setting on your account, not something wrong with your laptop. I'm getting the application set up so it appears in Company Portal, where you'll be able to install it with a single click.",
+  "tags": ["windows", "software-install", "company-portal", "intune", "phase1"]
+}

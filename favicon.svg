@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor { animation: blink 1s step-start infinite; }
+
+    .bg     { fill: #1E293B; }
+    .label  { fill: #F1F5F9; }
+    .accent { fill: #2563EB; }
+
+    @media (prefers-color-scheme: light) {
+      .bg    { fill: #F1F5F9; }
+      .label { fill: #1E293B; }
+      .accent { fill: #2563EB; }
+    }
+  </style>
+
+  <rect width="32" height="32" rx="6" class="bg"/>
+
+  <text
+    x="3" y="15"
+    font-family="'Courier New', 'Lucida Console', monospace"
+    font-weight="700"
+    font-size="12"
+    class="label">Lore</text>
+
+  <text
+    x="3" y="27"
+    font-family="'Courier New', 'Lucida Console', monospace"
+    font-weight="700"
+    font-size="12"
+    class="accent">IT</text>
+
+  <rect class="cursor accent" x="21" y="18" width="7" height="10" rx="1"/>
+</svg>

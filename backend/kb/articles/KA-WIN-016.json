@@ -1,0 +1,58 @@
+{
+  "article_id": "KA-WIN-016",
+  "number": 16,
+  "platform": "windows",
+  "category": "Onboarding & Offboarding",
+  "difficulty": "intermediate",
+  "verification_status": "unverified",
+  "title": "Existing device re-imaging / factory reset",
+  "symptoms": [
+    "This laptop needs to be wiped and set up for a new user",
+    "Device is being reassigned and needs a factory reset first",
+    "Laptop is being repurposed after the previous user left",
+    "Ticket requests a clean reset of a returned device"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory / Microsoft Entra ID with Intune",
+    "apps": ["Microsoft Intune", "Windows Reset/Autopilot Reset"],
+    "user_type": "N/A — device reassignment, not a specific user issue"
+  },
+  "root_cause": "Not a fault — standard device lifecycle task, reassigning a returned device to a new user requires removing the previous user's data and management enrolment cleanly before handover.",
+  "resolution": [
+    {
+      "path": "A — Remote wipe/reset via Intune (preferred for managed devices)",
+      "steps": [
+        "Confirm the device is no longer needed by the previous user and any required data has already been backed up/handed over (see KA-WIN-015 if this follows an offboarding).",
+        "Go to Intune admin center (endpoint.microsoft.com) → Devices → find the device → Wipe (or 'Fresh Start' / 'Autopilot Reset' depending on how it will be reassigned).",
+        "For a device staying on Autopilot for the next user, use 'Autopilot Reset' — this keeps the Autopilot registration and reapplies a clean enrolment automatically.",
+        "For a device leaving management or being repurposed differently, use a full Wipe.",
+        "Confirm the device shows as reset/removed in Intune and remove the old user's device record."
+      ]
+    },
+    {
+      "path": "B — Manual factory reset (device not manageable remotely)",
+      "steps": [
+        "Settings → System → Recovery → Reset this PC → Remove everything → Clean the drive fully (choose the thorough option, not quick, for a reassigned device).",
+        "After reset completes, go through Windows out-of-box setup and re-enrol per KA-WIN-014 for the new user.",
+        "Manually remove the old device record from Intune/Entra if it wasn't automatically deregistered."
+      ]
+    }
+  ],
+  "workaround": "Not applicable — a reset must complete fully before reassignment; there is no safe partial workaround for handing a device to a new user with prior data still present.",
+  "escalate_if": [
+    "You're unsure whether required data was backed up before the previous user left — confirm before wiping, as this is irreversible",
+    "The device holds regulated/sensitive data requiring a certified wipe standard beyond a standard factory reset (check company data handling policy)",
+    "Autopilot Reset or remote wipe fails repeatedly and the device needs to be re-imaged from installation media",
+    "The device's Autopilot registration is missing or incorrect and needs re-registering with the hardware hash"
+  ],
+  "capture_before_escalating": [
+    "Device serial number/asset tag",
+    "Previous user and confirmation of data backup/handover",
+    "Reset method attempted and any error encountered",
+    "New assignee (if known)",
+    "Any data sensitivity considerations"
+  ],
+  "plain_language": "This isn't a fault — it's the standard process of clearing a laptop completely so it's ready and secure for its next user, with none of the previous person's data left on it.",
+  "tags": ["windows", "device-reset", "reimaging", "intune", "device-lifecycle", "phase1"]
+}

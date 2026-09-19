@@ -1,0 +1,66 @@
+{
+  "article_id": "KA-WIN-008",
+  "number": 8,
+  "platform": "windows",
+  "category": "Software & Apps",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "Slow PC performance",
+  "symptoms": [
+    "My computer is really slow today",
+    "Everything takes forever to open",
+    "The laptop fan is loud and it's lagging",
+    "It froze for a while and then caught up all at once"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory (cloud-only or hybrid)",
+    "apps": ["All applications generally affected"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Usually one of: too many startup programs/browser tabs consuming memory, a Windows Update or antivirus scan running in the background, low disk space, or too many days since the last restart causing memory/process buildup.",
+  "resolution": [
+    {
+      "path": "A — Quick triage: Task Manager and restart",
+      "steps": [
+        "Open Task Manager (Ctrl+Shift+Esc) → Processes tab, sort by CPU and then by Memory to spot anything unexpectedly high.",
+        "Check if Windows Update or antivirus is actively running (common causes of temporary slowdowns) — these usually finish on their own.",
+        "Ask when the device was last restarted; if it's been several days, restart it.",
+        "After restart, confirm performance is back to normal with the user's typical apps open."
+      ]
+    },
+    {
+      "path": "B — Check disk space and startup programs",
+      "steps": [
+        "Settings → System → Storage — confirm the main drive has at least 10-15% free space (very full drives slow Windows significantly).",
+        "If low, guide the user through clearing Downloads, emptying Recycle Bin, and using Storage Sense to clean temporary files.",
+        "Task Manager → Startup apps tab — disable non-essential apps set to launch at startup (leave antivirus and required company tools enabled).",
+        "Restart and confirm improved boot and general responsiveness."
+      ]
+    },
+    {
+      "path": "C — Check for excessive browser tabs/apps open",
+      "steps": [
+        "Ask how many browser tabs and applications are typically open at once — dozens of tabs is a very common, easy-to-miss cause.",
+        "Suggest bookmarking and closing unused tabs, or using a tab-suspending browser extension if the company allows extensions.",
+        "Confirm performance improves with fewer things open simultaneously."
+      ]
+    }
+  ],
+  "workaround": "If the user has an urgent task, have them close all non-essential applications and browser tabs to free up memory temporarily while a longer-term fix (disk cleanup, restart) is scheduled.",
+  "escalate_if": [
+    "Disk space is critically low and cannot be freed through normal cleanup — may need a storage upgrade or file offload to OneDrive/SharePoint",
+    "Task Manager shows a specific process consistently pegging CPU/memory that isn't a known company application — could indicate malware, requiring security review",
+    "The device is old enough that hardware (RAM, drive type) genuinely can't meet current workload — a hardware refresh decision, not a fix you can apply",
+    "Slowness started immediately after a specific software install and doesn't resolve with restart/cleanup"
+  ],
+  "capture_before_escalating": [
+    "User's device name and approximate age of device",
+    "Free disk space",
+    "Any unusual process seen in Task Manager (name, CPU/memory usage)",
+    "When the slowness started and whether it correlates with a specific event (update, install, etc.)",
+    "Steps already tried"
+  ],
+  "plain_language": "Your computer had built up a bit of background clutter — updates, temporary files, or programs running quietly in the background — which can slow things down over time. I've cleared some of that and given it a restart, which should have it running noticeably faster. Restarting every few days helps keep it that way.",
+  "tags": ["windows", "performance", "slow-pc", "disk-space", "phase1"]
+}

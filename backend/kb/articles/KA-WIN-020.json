@@ -1,0 +1,59 @@
+{
+  "article_id": "KA-WIN-020",
+  "number": 20,
+  "platform": "windows",
+  "category": "Networking & Connectivity",
+  "difficulty": "intermediate",
+  "verification_status": "unverified",
+  "title": "Wi-Fi connected but no internet — DNS / proxy",
+  "symptoms": [
+    "It says I'm connected to Wi-Fi but websites won't load",
+    "Some websites work but others don't",
+    "I can access some company apps but not general internet sites",
+    "Browser says 'This site can't be reached' or 'DNS_PROBE_FINISHED'"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "N/A — network-layer issue",
+    "apps": ["Web browsers", "Any app relying on DNS resolution or a proxy"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "The device has a valid network connection but can't resolve domain names to addresses (DNS issue) or is pointed at a proxy server that's unreachable/misconfigured — this is different from a full connectivity loss because the network link itself is working.",
+  "resolution": [
+    {
+      "path": "A — Flush DNS and test resolution",
+      "steps": [
+        "Open Command Prompt as administrator.",
+        "Run: ipconfig /flushdns.",
+        "Test by trying to open a website by IP address if known, or run: nslookup google.com — if this fails, it confirms a DNS resolution issue.",
+        "Try a different DNS server temporarily: Settings → Network & internet → Wi-Fi/Ethernet → Edit DNS settings → set to Manual and enter a public DNS (e.g. 8.8.8.8) if company policy allows this as a diagnostic step.",
+        "Confirm whether sites load with the alternate DNS — if yes, the issue is with the normal DNS server, not the device."
+      ]
+    },
+    {
+      "path": "B — Check proxy settings",
+      "steps": [
+        "Settings → Network & internet → Proxy.",
+        "Check whether 'Automatically detect settings' or a manual proxy is configured — note the current values.",
+        "If a manual proxy is set and no longer valid (e.g. after a network change), correct it to the company's current proxy address, or disable it if proxy isn't required on this network.",
+        "Restart the browser and test again."
+      ]
+    }
+  ],
+  "workaround": "If only some sites are affected, this may be expected (a proxy/firewall blocking specific categories) rather than a fault — confirm the site should be accessible before treating it as broken.",
+  "escalate_if": [
+    "Multiple users on the same network report the same DNS/proxy failure — likely a server-side DNS or proxy configuration issue",
+    "Changing DNS/proxy settings isn't permitted to resolve without following change-approval process for network configuration",
+    "The issue persists after DNS flush and correct proxy configuration",
+    "You suspect the proxy or DNS was changed maliciously (unexpected redirect to unfamiliar sites) — treat as a security concern"
+  ],
+  "capture_before_escalating": [
+    "User's device name and network location",
+    "Which sites work vs. don't work",
+    "Current DNS and proxy settings observed",
+    "Whether other users on the same network are affected",
+    "Steps already tried"
+  ],
+  "plain_language": "Your device could reach the network but was having trouble finding its way to actual websites, a bit like having a phone line but a broken address book. I've fixed that lookup issue, so browsing should work normally now.",
+  "tags": ["windows", "dns", "proxy", "networking", "connectivity", "phase1"]
+}

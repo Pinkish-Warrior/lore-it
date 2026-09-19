@@ -1,0 +1,66 @@
+{
+  "article_id": "KA-WIN-006",
+  "number": 6,
+  "platform": "windows",
+  "category": "Software & Apps",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "Application won't launch or keeps crashing",
+  "symptoms": [
+    "The app won't open when I click it",
+    "The application opens then closes immediately",
+    "I get an error message when trying to launch the program",
+    "The app freezes and I have to force-close it"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory (cloud-only or hybrid)",
+    "apps": ["Any standard business application (Office, line-of-business apps, etc.)"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Usually one of: corrupted application cache/settings, a pending Windows or app update stuck mid-install, insufficient permissions to a folder the app needs, or a conflicting background process holding a file lock.",
+  "resolution": [
+    {
+      "path": "A — Basic restart and update check",
+      "steps": [
+        "Ask the user to fully close the app (check Task Manager → Details tab to confirm no lingering process) and reopen it.",
+        "Restart the computer — this clears many stuck processes and pending updates.",
+        "Check Windows Update (Settings → Windows Update) and the app's own update mechanism for a pending update that needs to finish installing.",
+        "Relaunch the app and confirm it opens normally."
+      ]
+    },
+    {
+      "path": "B — Run as administrator / check permissions",
+      "steps": [
+        "Right-click the application shortcut → 'Run as administrator' and see if it launches successfully.",
+        "If it does launch as admin but not normally, the user's account may be missing folder permissions the app needs — note this for escalation rather than leaving the user running as admin day-to-day.",
+        "If it doesn't launch even as admin, proceed to reinstall."
+      ]
+    },
+    {
+      "path": "C — Repair or reinstall the application",
+      "steps": [
+        "Go to Settings → Apps → Installed apps, find the application.",
+        "Click the three-dot menu → 'Modify' or 'Repair' if available.",
+        "If no repair option, uninstall the app, restart the device, then reinstall from the approved software source (Company Portal / Software Center).",
+        "Confirm the app launches and the user can complete a basic task in it."
+      ]
+    }
+  ],
+  "workaround": "If the app has a web-based equivalent (common for Office apps and many line-of-business tools), direct the user there temporarily while the desktop app is being fixed.",
+  "escalate_if": [
+    "The app requires elevated permissions the standard user account shouldn't have, and 'Run as administrator' is the only way it launches",
+    "Repair/reinstall doesn't resolve the crash and the app is business-critical (needed to do the user's job)",
+    "The crash produces an error referencing a licence server, database connection, or company-wide service — likely broader than one device",
+    "Multiple users report the same app crashing at the same time"
+  ],
+  "capture_before_escalating": [
+    "User's display name and device name",
+    "Exact error message or error code, if any (screenshot if possible)",
+    "Application name and version",
+    "Whether it launches when run as administrator",
+    "Steps already tried"
+  ],
+  "plain_language": "The application had gotten into a confused state, which happens sometimes after updates or if it wasn't closed properly last time. I've reset it for you, so it should open normally now. If it happens again, try restarting your computer first — that clears up most of these hiccups on its own.",
+  "tags": ["windows", "application-crash", "software", "phase1"]
+}

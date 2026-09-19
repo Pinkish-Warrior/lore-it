@@ -1,0 +1,69 @@
+{
+  "article_id": "KA-WIN-002",
+  "number": 2,
+  "platform": "windows",
+  "category": "Software & Apps",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "Microsoft Teams — no audio / calls dropping",
+  "symptoms": [
+    "I can't hear anyone on the Teams call",
+    "No one can hear me on Teams",
+    "Teams calls keep dropping or freezing",
+    "My microphone isn't working in Teams but works elsewhere"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory (cloud-only or hybrid)",
+    "apps": ["Microsoft Teams", "Microsoft 365"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Usually one of: wrong audio device selected in Teams settings, Teams app cache corruption, outdated Teams client, or unstable network/VPN connection causing call drops.",
+  "resolution": [
+    {
+      "path": "A — Fix audio device selection",
+      "steps": [
+        "In Teams, click the three-dot menu (or profile picture) → Settings → Devices.",
+        "Check the Speaker and Microphone dropdowns — confirm the correct device is selected (not a disconnected headset or wrong built-in device).",
+        "Click 'Make a test call' to verify audio works both ways.",
+        "If using a USB headset, unplug and replug it, then re-check the device selection in Teams.",
+        "Confirm resolution with the user on a live test call."
+      ]
+    },
+    {
+      "path": "B — Clear Teams cache",
+      "steps": [
+        "Close Teams completely (check it isn't still running in the system tray).",
+        "Press Win+R, type %appdata%\\Microsoft\\Teams, and press Enter.",
+        "Delete the contents of the 'Cache', 'blob_storage', 'databases', 'GPUCache', and 'IndexedDB' folders.",
+        "Relaunch Teams and sign back in.",
+        "Test a call to confirm audio and stability are restored."
+      ]
+    },
+    {
+      "path": "C — Check for network/VPN interference",
+      "steps": [
+        "Ask if the drops happen only when connected to VPN or a specific Wi-Fi network.",
+        "If on VPN, try a test call with VPN temporarily disconnected (only if company policy allows).",
+        "Run a quick speed/stability check (e.g. fast.com) during a drop to rule out general connectivity issues.",
+        "If network is confirmed unstable, escalate to networking rather than treating as a Teams-specific issue."
+      ]
+    }
+  ],
+  "workaround": "User can join the call from the Teams web app (teams.microsoft.com) in a browser, or dial in via phone using the meeting's dial-in number if available, while the desktop client is being fixed.",
+  "escalate_if": [
+    "Issue affects multiple users on the same network/site at the same time — possible network or firewall issue, not a single-device problem",
+    "Teams audio issues persist after cache clear and device reselection on a wired network with no VPN",
+    "User reports the microphone doesn't work in any application, not just Teams — likely a hardware or driver issue outside Teams scope",
+    "Call drops correlate exactly with VPN connection and cannot be worked around"
+  ],
+  "capture_before_escalating": [
+    "User's display name and UPN",
+    "Whether the issue happens on all calls or specific ones (1:1 vs meetings vs channel calls)",
+    "Whether VPN or a specific network was in use",
+    "Steps already tried (device reselect, cache clear)",
+    "Teams client version (Settings → About)"
+  ],
+  "plain_language": "It looks like your Teams app had a small hiccup with your microphone or speaker settings, or some temporary files got a bit muddled. I've fixed that and tested it on my end — the audio should work properly on your next call. If it happens again, try leaving and rejoining the call first, as that alone sometimes fixes it.",
+  "tags": ["windows", "teams", "audio", "microphone", "calls", "m365", "phase1"]
+}

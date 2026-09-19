@@ -1,0 +1,67 @@
+{
+  "article_id": "KA-WIN-015",
+  "number": 15,
+  "platform": "windows",
+  "category": "Onboarding & Offboarding",
+  "difficulty": "intermediate",
+  "verification_status": "unverified",
+  "title": "User offboarding — disable account, data handover",
+  "symptoms": [
+    "Employee is leaving and their account needs to be disabled",
+    "HR has confirmed a leaver, ticket requests account and access removal",
+    "Manager needs the leaving employee's files handed over to someone else",
+    "Ticket requests offboarding for a resigned/terminated employee"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory / Microsoft Entra ID",
+    "apps": ["Microsoft 365", "Entra admin center", "OneDrive/SharePoint", "Company line-of-business apps"],
+    "user_type": "Departing standard end user (not admin)"
+  },
+  "root_cause": "Not a fault — standard offboarding process. Included as a defined checklist because missing a step (revoking access, preserving data) creates security or business continuity risk.",
+  "resolution": [
+    {
+      "path": "A — Immediate access removal (on last working day / per HR instruction)",
+      "steps": [
+        "Confirm you have an approved offboarding request from HR/manager with the exact effective date and time.",
+        "Go to entra.microsoft.com → Users → find the user → Block sign-in (toggle 'Block sign in' to Yes) — this stops new sign-ins immediately while preserving the account for data purposes.",
+        "Revoke active sessions: user's page → Revoke sessions, to force out any devices currently signed in.",
+        "Remove the user from sensitive security groups and shared mailbox access, per company policy.",
+        "Do not delete the account yet — data handover and mailbox conversion happen before final deletion."
+      ]
+    },
+    {
+      "path": "B — Data handover",
+      "steps": [
+        "Confirm with the manager who should receive the departing user's files and email access (if permitted by company policy and, where required, HR/legal approval).",
+        "For OneDrive: use the OneDrive admin center to grant the designated manager/colleague temporary access to the departing user's OneDrive to retrieve needed files.",
+        "For email: convert the mailbox to a shared mailbox (admin.microsoft.com → Users → select user → Mail tab → Convert to shared mailbox) if ongoing access to correspondence is needed, or set up mail forwarding if approved.",
+        "Document what was handed over and to whom, for audit purposes."
+      ]
+    },
+    {
+      "path": "C — Final removal (after retention period per company policy)",
+      "steps": [
+        "After the company's defined retention/hold period and confirmation no legal hold applies, remove licences to free them for reassignment.",
+        "Delete the user account per company data retention policy.",
+        "Confirm removal from all remaining group memberships and distribution lists."
+      ]
+    }
+  ],
+  "workaround": "Not applicable — this is a security-sensitive process that should follow the defined checklist rather than be worked around.",
+  "escalate_if": [
+    "You don't have an approved offboarding request from HR/manager — never disable an account on an informal request alone",
+    "There's any indication of a contentious departure (dismissal, dispute) — coordinate directly with HR/legal on timing and data handling rather than proceeding independently",
+    "A legal hold applies to the user's data — do not delete anything until legal confirms the hold is lifted",
+    "The user has admin roles or access to sensitive systems requiring coordinated, careful revocation"
+  ],
+  "capture_before_escalating": [
+    "HR/manager approval reference and effective date",
+    "User's UPN and roles/access held",
+    "Whether any legal hold applies",
+    "Who is receiving data handover, if any",
+    "Departure type (resignation, termination, etc.) if relevant to urgency"
+  ],
+  "plain_language": "This is a routine process for when someone leaves the company — it's not a fault. Their sign-in access is switched off right away for security, then their files and email are handed over properly to whoever needs them, following the company's standard checklist.",
+  "tags": ["windows", "offboarding", "account-deactivation", "identity-access", "data-handover", "phase1"]
+}

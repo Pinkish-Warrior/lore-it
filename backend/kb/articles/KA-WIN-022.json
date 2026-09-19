@@ -1,0 +1,66 @@
+{
+  "article_id": "KA-WIN-022",
+  "number": 22,
+  "platform": "windows",
+  "category": "Hardware & Security",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "Second monitor not detected",
+  "symptoms": [
+    "My second monitor isn't showing anything",
+    "Windows only detects one screen when I plug in two",
+    "The external monitor shows 'No signal'",
+    "My monitor worked yesterday but not today after docking"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "N/A — hardware/display issue",
+    "apps": ["Display settings", "Docking station (if applicable)"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Usually one of: cable not fully seated, display detection not triggered (Windows needs a nudge to detect a newly connected display), a docking station driver/firmware issue, or the monitor set to the wrong input source.",
+  "resolution": [
+    {
+      "path": "A — Basic cable and detection check",
+      "steps": [
+        "Confirm the video cable is firmly connected at both the laptop/dock and monitor ends — try unplugging and reseating it.",
+        "Check the monitor is powered on and set to the correct input source (HDMI/DisplayPort/USB-C, matching the cable used).",
+        "Settings → System → Display → click 'Detect' to force Windows to look for connected displays.",
+        "If using a docking station, unplug and reconnect the laptop from the dock."
+      ]
+    },
+    {
+      "path": "B — Docking station driver/firmware",
+      "steps": [
+        "Check Company Portal or the manufacturer's site for a docking station driver/firmware update.",
+        "Restart the laptop with the dock connected (a full restart, not just sleep/wake, often resolves dock detection issues).",
+        "If still not detected, try a different port on the dock (some docks have specific ports dedicated to displays).",
+        "Confirm the monitor is detected and displaying correctly after restart."
+      ]
+    },
+    {
+      "path": "C — Test with a different cable/monitor",
+      "steps": [
+        "If available, try a different cable to rule out a faulty cable.",
+        "Try the monitor on a different, known-working device if possible to isolate whether the issue is the monitor or the laptop/dock.",
+        "Note results for escalation if hardware replacement seems needed."
+      ]
+    }
+  ],
+  "workaround": "User can continue working on the laptop's built-in display alone while the second monitor connection is being resolved.",
+  "escalate_if": [
+    "The monitor doesn't work when tested on a different device — indicates the monitor itself is faulty and needs hardware replacement/repair",
+    "The docking station doesn't detect any display after driver updates and cable/port testing — may indicate a faulty dock",
+    "This affects multiple users with the same model of dock/monitor — may indicate a batch hardware or driver issue worth flagging",
+    "Display detects but shows visual artifacts, flickering, or wrong resolution that persists after basic troubleshooting"
+  ],
+  "capture_before_escalating": [
+    "User's device model and docking station/monitor model",
+    "Cable type used (HDMI, DisplayPort, USB-C)",
+    "Whether the monitor works on another device",
+    "Steps already tried",
+    "Any error or unusual behaviour observed"
+  ],
+  "plain_language": "Your second screen just needed a little nudge to be noticed by your laptop — this can happen after connecting or disconnecting a dock. I've reconnected everything and confirmed it's detected now, so you should see your second monitor working normally.",
+  "tags": ["windows", "monitor", "display", "hardware", "docking-station", "phase1"]
+}

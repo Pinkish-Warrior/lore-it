@@ -1,0 +1,1400 @@
+<title>Lore — MVP Blueprint v2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+
+<style>
+  :root {
+    --bg: #F5F7FC;
+    --surface: #FFFFFF;
+    --surface-2: #EAEEF7;
+    --border: #D6DCE8;
+    --accent: #2A6FDB;
+    --accent-glow: #2A6FDB22;
+    --accent-2: #12B886;
+    --text: #1A2035;
+    --muted: #5A6478;
+    --win: #0078D4;
+    --win-bg: #E8F2FC;
+    --mac: #4A4A4A;
+    --mac-bg: #F0F0F0;
+    --linux: #E8440A;
+    --linux-bg: #FCE8E3;
+    --tag-bg: #EEF2FF;
+    --tag-text: #3B5BDB;
+    --badge-bg: #DCFCE7;
+    --badge-text: #15803D;
+    --phase2-bg: #FFF7ED;
+    --phase2-text: #C2410C;
+    --phase3-bg: #F0F4FF;
+    --phase3-text: #3730A3;
+    --shadow: 0 2px 12px rgba(42,111,219,0.08);
+    --radius: 12px;
+    --radius-sm: 6px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0D1117;
+      --surface: #161B26;
+      --surface-2: #1E2536;
+      --border: #2A3147;
+      --accent: #4D8EFF;
+      --accent-glow: #4D8EFF18;
+      --accent-2: #20C99A;
+      --text: #E2E8F7;
+      --muted: #7A8AA8;
+      --win: #4DA3E8;
+      --win-bg: #162334;
+      --mac: #AAAAAA;
+      --mac-bg: #1C1C1C;
+      --linux: #FF6E40;
+      --linux-bg: #2A1510;
+      --tag-bg: #1E2A4A;
+      --tag-text: #7BA7FF;
+      --badge-bg: #0D2818;
+      --badge-text: #4ADE80;
+      --phase2-bg: #2A1A08;
+      --phase2-text: #FB923C;
+      --phase3-bg: #1A1A3A;
+      --phase3-text: #818CF8;
+      --shadow: 0 2px 16px rgba(0,0,0,0.4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0D1117;
+    --surface: #161B26;
+    --surface-2: #1E2536;
+    --border: #2A3147;
+    --accent: #4D8EFF;
+    --accent-glow: #4D8EFF18;
+    --accent-2: #20C99A;
+    --text: #E2E8F7;
+    --muted: #7A8AA8;
+    --win: #4DA3E8;
+    --win-bg: #162334;
+    --mac: #AAAAAA;
+    --mac-bg: #1C1C1C;
+    --linux: #FF6E40;
+    --linux-bg: #2A1510;
+    --tag-bg: #1E2A4A;
+    --tag-text: #7BA7FF;
+    --badge-bg: #0D2818;
+    --badge-text: #4ADE80;
+    --phase2-bg: #2A1A08;
+    --phase2-text: #FB923C;
+    --phase3-bg: #1A1A3A;
+    --phase3-text: #818CF8;
+    --shadow: 0 2px 16px rgba(0,0,0,0.4);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding-inline: 16px;
+    padding-block: 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 56px 0 48px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-glow);
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-bottom: 20px;
+  }
+
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .subtitle {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 0 32px;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .meta-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--surface);
+    white-space: nowrap;
+  }
+
+  .meta-chip.win-chip {
+    border-color: var(--win);
+    color: var(--win);
+    background: var(--win-bg);
+  }
+
+  /* ── TABS ── */
+  .tabs-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-bottom: 64px;
+  }
+
+  .tab-nav {
+    display: flex;
+    gap: 2px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 32px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tab-nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    background: none;
+    border: none;
+    padding: 10px 18px;
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+    transition: color 0.15s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+
+  /* ── PROBLEM PANEL ── */
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  @media (max-width: 600px) { .problem-grid { grid-template-columns: 1fr; } }
+
+  .problem-card {
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .problem-card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+
+  .problem-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ── FEATURES ── */
+  .feature-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .feature-item {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: start;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+  }
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--accent-glow);
+    border: 1px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .feature-body h4 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+  .feature-body p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+
+  .badge-p1 { background: var(--badge-bg); color: var(--badge-text); }
+  .badge-p2 { background: var(--phase2-bg); color: var(--phase2-text); }
+  .badge-p3 { background: var(--phase3-bg); color: var(--phase3-text); }
+
+  /* ── PHASE TIMELINE ── */
+  .phase-timeline { display: flex; flex-direction: column; gap: 16px; }
+
+  .phase-block {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .phase-num {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    font-size: 15px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .phase-p1 .phase-num { background: var(--badge-bg); color: var(--badge-text); }
+  .phase-p2 .phase-num { background: var(--phase2-bg); color: var(--phase2-text); }
+  .phase-p3 .phase-num { background: var(--phase3-bg); color: var(--phase3-text); }
+
+  .phase-p1 .phase-header { background: #F0FFF8; }
+  .phase-p2 .phase-header { background: var(--phase2-bg); }
+  .phase-p3 .phase-header { background: var(--phase3-bg); }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .phase-p1 .phase-header { background: #0D2818; }
+  }
+  :root[data-theme="dark"] .phase-p1 .phase-header { background: #0D2818; }
+
+  .phase-title { font-size: 16px; font-weight: 700; margin: 0 0 2px; }
+  .phase-sub { font-size: 12px; color: var(--muted); font-weight: 500; margin: 0; }
+  .phase-tag {
+    margin-left: auto;
+    font-size: 11px; font-weight: 700;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .phase-p1 .phase-tag { background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--accent-2); }
+  .phase-p2 .phase-tag { background: var(--phase2-bg); color: var(--phase2-text); border: 1px solid var(--phase2-text); }
+  .phase-p3 .phase-tag { background: var(--phase3-bg); color: var(--phase3-text); border: 1px solid var(--phase3-text); }
+
+  .phase-body { padding: 18px 20px; }
+
+  .phase-deliverables {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  @media (max-width: 600px) { .phase-deliverables { grid-template-columns: 1fr; } }
+
+  .phase-deliverables li {
+    font-size: 13px;
+    display: flex; align-items: flex-start; gap: 8px;
+    color: var(--text);
+  }
+
+  .phase-deliverables li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── SCENARIOS ── */
+  .scenario-category {
+    margin-bottom: 24px;
+  }
+
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .category-label {
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .category-count {
+    font-size: 11px; font-weight: 700;
+    background: var(--win-bg); color: var(--win);
+    border: 1px solid var(--win);
+    padding: 2px 8px; border-radius: 20px;
+  }
+
+  .category-pct {
+    font-size: 11px; color: var(--muted);
+    margin-left: auto;
+  }
+
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 8px;
+  }
+
+  .scenario-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .sc-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-glow);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    padding: 2px 6px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .sc-title { font-size: 13px; font-weight: 500; line-height: 1.4; }
+  .sc-tag { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ── TECH STACK ── */
+  .stack-section { margin-bottom: 28px; }
+
+  .stack-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .stack-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 5px 10px;
+    color: var(--text);
+  }
+
+  .stack-chip.highlight {
+    background: var(--accent-glow);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ── USER FLOW ── */
+  .flow-steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+
+  .flow-step {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    padding-bottom: 28px;
+    position: relative;
+  }
+
+  .flow-step:last-child { padding-bottom: 0; }
+
+  .step-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .flow-step:not(:last-child) .step-num::after {
+    content: '';
+    position: absolute;
+    top: 36px; left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: calc(100% + 10px);
+    background: var(--border);
+    z-index: 0;
+  }
+
+  .step-body { padding-top: 6px; }
+  .step-body h4 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+  .step-body p { font-size: 13px; color: var(--muted); margin: 0 0 8px; line-height: 1.5; }
+
+  .step-ai-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px; font-weight: 500;
+    color: var(--accent-2);
+    background: #0D281E22;
+    border: 1px solid var(--accent-2);
+    border-radius: 6px;
+    padding: 3px 10px;
+  }
+
+  /* ── KB FLYWHEEL ── */
+  .flywheel {
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+  }
+
+  .flywheel-title { font-size: 16px; font-weight: 700; margin: 0 0 20px; }
+
+  .flywheel-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .fw-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px; font-weight: 500;
+    text-align: center;
+    min-width: 120px;
+  }
+
+  .fw-step span { display: block; font-size: 20px; margin-bottom: 6px; }
+
+  .fw-arrow {
+    font-size: 18px;
+    color: var(--accent);
+    font-weight: 700;
+    padding: 0 6px;
+  }
+
+  @media (max-width: 600px) {
+    .flywheel-steps { flex-direction: column; align-items: stretch; }
+    .fw-arrow { transform: rotate(90deg); text-align: center; }
+    .fw-step { min-width: 0; }
+  }
+
+  /* ── SCOPE TABLE ── */
+  .scope-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  @media (max-width: 600px) { .scope-grid { grid-template-columns: 1fr; } }
+
+  .scope-col h4 {
+    font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .scope-col.v1 h4 { color: var(--accent-2); border-color: var(--accent-2); }
+  .scope-col.v2 h4 { color: var(--muted); }
+
+  .scope-item {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .scope-item:last-child { border-bottom: none; }
+  .scope-check { color: var(--accent-2); font-weight: 700; flex-shrink: 0; }
+  .scope-later { color: var(--muted); flex-shrink: 0; }
+
+  /* ── TARGET USER ── */
+  .user-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  @media (max-width: 600px) { .user-cards { grid-template-columns: 1fr; } }
+
+  .user-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    border-top: 4px solid var(--accent);
+  }
+
+  .user-card h3 { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+  .user-card .user-role { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+  .user-card ul { margin: 0; padding-left: 16px; font-size: 13px; color: var(--muted); line-height: 1.8; }
+
+  .not-for {
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    border-left: 3px solid var(--muted);
+    margin-top: 16px;
+  }
+
+  .not-for p { font-size: 13px; color: var(--muted); margin: 0; }
+  .not-for strong { color: var(--text); }
+
+  /* topic list reuse */
+  .topic-list {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+
+  .topic-list li {
+    font-size: 13px;
+    display: flex; align-items: flex-start; gap: 8px;
+    color: var(--text);
+  }
+
+  .topic-list li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+</style>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="eyebrow"><div class="dot"></div> MVP Blueprint v2 · September 2026</div>
+  <h1><span>Lore</span> — The Junior Engineer's Companion</h1>
+  <p class="subtitle">A RAG-powered reference tool for early-career IT support engineers. Not another enterprise automation tool — a companion that makes you better at the job while you're doing it.</p>
+  <div class="meta-row">
+    <span class="meta-chip win-chip">🪟 Phase 1: Windows + M365</span>
+    <span class="meta-chip">🤖 RAG + FastAPI</span>
+    <span class="meta-chip">🎓 Bootcamp grads & new 1st liners</span>
+    <span class="meta-chip">📋 25 core scenarios</span>
+    <span class="meta-chip">🇬🇧 London / UK focus</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('overview', this)">Overview</button>
+    <button class="tab-btn" onclick="switchTab('phases', this)">Phases</button>
+    <button class="tab-btn" onclick="switchTab('features', this)">Features</button>
+    <button class="tab-btn" onclick="switchTab('scenarios', this)">25 Scenarios</button>
+    <button class="tab-btn" onclick="switchTab('kb', this)">Knowledge Articles</button>
+    <button class="tab-btn" onclick="switchTab('stack', this)">Tech Stack</button>
+    <button class="tab-btn" onclick="switchTab('flow', this)">User Flow</button>
+    <button class="tab-btn" onclick="switchTab('scope', this)">MVP Scope</button>
+  </nav>
+
+  <!-- ── OVERVIEW ── -->
+  <div id="tab-overview" class="tab-panel active">
+    <p class="section-label">Who This Is For</p>
+    <h2>Two people. Both starting from scratch.</h2>
+    <p style="color:var(--muted); margin-bottom:20px;">Lore is for the person who just got their first IT job and doesn't know what they don't know yet — and for the bootcamp student trying to prepare for it.</p>
+
+    <div class="user-cards">
+      <div class="user-card">
+        <h3>The Brand New 1st Liner</h3>
+        <p class="user-role">0–6 months in the role</p>
+        <ul>
+          <li>Just passed CompTIA A+ or equivalent</li>
+          <li>Tickets keep coming faster than answers</li>
+          <li>Afraid to ask again — already asked twice</li>
+          <li>Escalation calls feel embarrassing</li>
+          <li>No system for building knowledge</li>
+        </ul>
+      </div>
+      <div class="user-card">
+        <h3>The Bootcamp / Career Switcher</h3>
+        <p class="user-role">Pre-role, studying or self-teaching</p>
+        <ul>
+          <li>Career change from another field</li>
+          <li>Learning theory but not yet the real calls</li>
+          <li>Wants to simulate real scenarios</li>
+          <li>Needs to build a mental model of common issues</li>
+          <li>Looking for structured preparation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="not-for">
+      <p><strong>Who Lore is NOT for (yet):</strong> Experienced 2nd/3rd line engineers, team leads, or enterprise IT teams already covered by Moveworks, Freshservice, or Workativ. Those tools automate away junior work — Lore teaches juniors to do it better.</p>
+    </div>
+
+    <div class="problem-grid" style="margin-top:28px;">
+      <div class="problem-card">
+        <h4>🔇 Knowledge gaps in real-time</h4>
+        <p>User is waiting. You need an answer. You don't know where to look and can't Google effectively under pressure.</p>
+      </div>
+      <div class="problem-card">
+        <h4>🚦 Escalation judgment is hard</h4>
+        <p>Knowing when to escalate, what to capture first, and how to hand off cleanly takes experience nobody teaches you.</p>
+      </div>
+      <div class="problem-card">
+        <h4>🗣 Communication is an untaught skill</h4>
+        <p>Translating technical problems into plain English while still diagnosing them is genuinely difficult and never trained.</p>
+      </div>
+      <div class="problem-card">
+        <h4>🔁 Repetition without growth</h4>
+        <p>Solving the same ten problems forever without a structured way to build on them. Average tenure: 2.5 years before burnout.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px; border-left: 4px solid var(--accent);">
+      <p class="section-label">The Market Gap</p>
+      <h3>Tools built for the organisation vs. tools built for the person</h3>
+      <p style="color:var(--muted); margin:0;">Moveworks, Workativ, Freshservice — all enterprise tools designed to auto-resolve tickets without a human. <strong style="color:var(--text);">Nothing exists for the human trying to learn, resolve, and grow.</strong> Lore fills that gap: RAG-powered, Windows-first, built for the engineer on the ground not the manager watching dashboards.</p>
+    </div>
+  </div>
+
+  <!-- ── PHASES ── -->
+  <div id="tab-phases" class="tab-panel">
+    <p class="section-label">Phased Roadmap</p>
+    <h2>Start narrow. Validate. Expand.</h2>
+    <p style="color:var(--muted); margin-bottom:28px;">Phase 1 proves the core loop on the platform that matters most (Windows, ~70% of enterprise IT). Phases 2 and 3 only happen once Phase 1 works.</p>
+
+    <div class="phase-timeline">
+
+      <div class="phase-block phase-p1">
+        <div class="phase-header">
+          <div class="phase-num">1</div>
+          <div>
+            <p class="phase-title">Windows + M365 Core</p>
+            <p class="phase-sub">The 25 most common 1st-line Windows scenarios · No auth · No KB flywheel yet</p>
+          </div>
+          <span class="phase-tag">Build now</span>
+        </div>
+        <div class="phase-body">
+          <ul class="phase-deliverables">
+            <li>RAG troubleshooting assistant (Windows-specific)</li>
+            <li>25 curated Windows scenario walkthroughs</li>
+            <li>Escalation decision guide</li>
+            <li>Plain language translator</li>
+            <li>Windows + M365/Azure AD knowledge base</li>
+            <li>FastAPI backend + ChromaDB vector store</li>
+            <li>Next.js frontend (no login required)</li>
+            <li>Railway + Netlify deployment</li>
+            <li>Hand-curated seed content (KA articles)</li>
+            <li>Platform tag: Windows only</li>
+          </ul>
+          <div class="card" style="margin-top:16px; padding:14px 16px; border-left:3px solid var(--accent-2);">
+            <p style="font-size:13px; color:var(--muted); margin:0;"><strong style="color:var(--text);">Validation signal:</strong> A junior engineer handles a ticket they've never seen before, uses Lore to resolve or escalate it correctly. That one loop working reliably is the signal to move to Phase 2.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-block phase-p2">
+        <div class="phase-header">
+          <div class="phase-num">2</div>
+          <div>
+            <p class="phase-title">KB Flywheel + M365 Deep Dive</p>
+            <p class="phase-sub">Knowledge article generator · Azure AD / Entra ID · User accounts · Content gap detection</p>
+          </div>
+          <span class="phase-tag">After validation</span>
+        </div>
+        <div class="phase-body">
+          <ul class="phase-deliverables">
+            <li>KB article auto-draft (from ticket resolution)</li>
+            <li>Engineer review + approve flow</li>
+            <li>Articles feed back into RAG base</li>
+            <li>Content gap detection (flags missing articles)</li>
+            <li>Freshness score (flags stale content)</li>
+            <li>Azure AD / Entra ID deep coverage</li>
+            <li>Conditional Access + MFA deep dive</li>
+            <li>Intune + device compliance scenarios</li>
+            <li>User authentication (optional login)</li>
+            <li>Ticket history saved per user</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase-block phase-p3">
+        <div class="phase-header">
+          <div class="phase-num">3</div>
+          <div>
+            <p class="phase-title">macOS + Linux + Practice Mode</p>
+            <p class="phase-sub">Second and third platform · Ticket simulation · Progress tracking · Cert guides</p>
+          </div>
+          <span class="phase-tag">Platform expansion</span>
+        </div>
+        <div class="phase-body">
+          <ul class="phase-deliverables">
+            <li>macOS knowledge base (secondary platform)</li>
+            <li>Linux fundamentals (servers + dev teams)</li>
+            <li>Cross-platform networking / security</li>
+            <li>Ticket simulation mode (practice with debrief)</li>
+            <li>Progress tracking + skills map</li>
+            <li>Spaced repetition for knowledge gaps</li>
+            <li>CompTIA A+ / ITIL cert guidance</li>
+            <li>Team knowledge base (shared org KB)</li>
+            <li>Mentor / team lead view</li>
+            <li>ServiceNow / Jira integrations</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── FEATURES ── -->
+  <div id="tab-features" class="tab-panel">
+    <p class="section-label">Phase 1 Features</p>
+    <h2>What ships in the MVP</h2>
+    <p style="color:var(--muted);margin-bottom:24px;">Four tightly scoped features. Each solves a real problem grounded in the research. No login. Windows only. Platform-specific from day one.</p>
+
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-icon">🔍</div>
+        <div class="feature-body">
+          <h4>RAG Troubleshooting Assistant</h4>
+          <p>Ask any Windows / M365 issue in plain English. The RAG pipeline retrieves from a curated knowledge base of the 25 core scenarios, past resolutions, and Windows runbooks — returns structured, actionable steps. Phase 1 is Windows-only; the engine is platform-aware from build so macOS and Linux slots in cleanly at Phase 3.</p>
+        </div>
+        <span class="badge badge-p1">Phase 1</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🚦</div>
+        <div class="feature-body">
+          <h4>Escalation Decision Guide</h4>
+          <p>Describe a ticket. The AI scores its complexity, flags escalation triggers (e.g. "domain admin needed", "hardware fault suspected"), and pre-populates an escalation note with all diagnostic steps already captured. Makes 2nd line engineers' lives better too.</p>
+        </div>
+        <span class="badge badge-p1">Phase 1</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💬</div>
+        <div class="feature-body">
+          <h4>Plain Language Translator</h4>
+          <p>Paste a technical explanation. Get a plain-English version the user will actually understand. Reduces follow-up tickets from miscommunication and builds the engineer's communication confidence over time. Optional tone selector (patient / firm / concise).</p>
+        </div>
+        <span class="badge badge-p1">Phase 1</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🎯</div>
+        <div class="feature-body">
+          <h4>Scenario Walkthroughs</h4>
+          <p>Step-by-step guides for the 25 most common Windows 1st-line scenarios, each annotated with what to check first, why, and what to capture if it needs escalating. Grounded in the Fixify 2026 ticket benchmark (50,000+ real tickets across 700 companies).</p>
+        </div>
+        <span class="badge badge-p1">Phase 1</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📋</div>
+        <div class="feature-body">
+          <h4>KB Article Generator</h4>
+          <p>After a ticket closes, AI drafts a knowledge base article from the resolution log. Engineer reviews and approves. Article enters the RAG knowledge base — a self-improving flywheel. Needs real ticket data to be useful, so this moves to Phase 2 once engineers have actually used the tool.</p>
+        </div>
+        <span class="badge badge-p2">Phase 2</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🎓</div>
+        <div class="feature-body">
+          <h4>Ticket Simulation Mode</h4>
+          <p>Practice handling tickets with AI-generated scenarios. Builds escalation judgment and troubleshooting instincts in a low-stakes environment before facing a real frustrated user. Includes debrief and what you missed. Pairs with progress tracking added in Phase 3.</p>
+        </div>
+        <span class="badge badge-p3">Phase 3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 25 SCENARIOS ── -->
+  <div id="tab-scenarios" class="tab-panel">
+    <p class="section-label">Phase 1 — Windows Scenarios</p>
+    <h2>25 scenarios. Grounded in real data.</h2>
+    <p style="color:var(--muted); margin-bottom:8px;">Source: Fixify 2026 IT Benchmark Report (50,000+ tickets, 700 companies). Categories reflect real 1st-line call distribution.</p>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:28px;">Each scenario gets a structured walkthrough: initial triage steps → resolution path → escalation triggers → what to document.</p>
+
+    <!-- Software & Apps -->
+    <div class="scenario-category">
+      <div class="category-header">
+        <span class="category-label">Software & Applications</span>
+        <span class="category-count">8 scenarios</span>
+        <span class="category-pct">~38% of all tickets</span>
+      </div>
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <span class="sc-num">01</span>
+          <div>
+            <div class="sc-title">Password Reset (Azure AD / M365 SSPR)</div>
+            <div class="sc-tag">Identity · High frequency</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">02</span>
+          <div>
+            <div class="sc-title">Microsoft Teams — no audio / calls dropping</div>
+            <div class="sc-tag">M365 · Peripheral</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">03</span>
+          <div>
+            <div class="sc-title">Outlook not sending or receiving emails</div>
+            <div class="sc-tag">M365 · Profile / mailbox</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">04</span>
+          <div>
+            <div class="sc-title">OneDrive not syncing / files missing</div>
+            <div class="sc-tag">M365 · Cloud storage</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">05</span>
+          <div>
+            <div class="sc-title">Microsoft 365 licence says expired / activate</div>
+            <div class="sc-tag">M365 · Licensing</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">06</span>
+          <div>
+            <div class="sc-title">Application won't launch or keeps crashing</div>
+            <div class="sc-tag">Windows · App lifecycle</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">07</span>
+          <div>
+            <div class="sc-title">Printer not found / can't print</div>
+            <div class="sc-tag">Windows · Print spooler</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">08</span>
+          <div>
+            <div class="sc-title">Slow PC performance</div>
+            <div class="sc-tag">Windows · Resource usage</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Identity & Access -->
+    <div class="scenario-category">
+      <div class="category-header">
+        <span class="category-label">Identity & Access</span>
+        <span class="category-count">5 scenarios</span>
+        <span class="category-pct">~16% of all tickets</span>
+      </div>
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <span class="sc-num">09</span>
+          <div>
+            <div class="sc-title">Account locked out (Active Directory)</div>
+            <div class="sc-tag">AD · High frequency</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">10</span>
+          <div>
+            <div class="sc-title">MFA lost or new phone — re-enrol authenticator</div>
+            <div class="sc-tag">Azure AD · Identity</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">11</span>
+          <div>
+            <div class="sc-title">New user account provisioning</div>
+            <div class="sc-tag">AD · Onboarding</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">12</span>
+          <div>
+            <div class="sc-title">Access permission request (SharePoint / shared drive)</div>
+            <div class="sc-tag">M365 · Permissions</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">13</span>
+          <div>
+            <div class="sc-title">Conditional Access Policy blocking sign-in</div>
+            <div class="sc-tag">Azure AD · Policy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Onboarding / Offboarding -->
+    <div class="scenario-category">
+      <div class="category-header">
+        <span class="category-label">Onboarding & Offboarding</span>
+        <span class="category-count">4 scenarios</span>
+        <span class="category-pct">~17% of all tickets</span>
+      </div>
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <span class="sc-num">14</span>
+          <div>
+            <div class="sc-title">New starter laptop setup (Win 11 + Intune enrolment)</div>
+            <div class="sc-tag">Windows · MDM · Onboarding</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">15</span>
+          <div>
+            <div class="sc-title">User offboarding (disable account, data handover)</div>
+            <div class="sc-tag">AD · M365 · Security</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">16</span>
+          <div>
+            <div class="sc-title">Existing device re-imaging / factory reset</div>
+            <div class="sc-tag">Windows · Hardware</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">17</span>
+          <div>
+            <div class="sc-title">Software installation request (standard + non-standard)</div>
+            <div class="sc-tag">Windows · Intune · Change</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Networking -->
+    <div class="scenario-category">
+      <div class="category-header">
+        <span class="category-label">Networking & Connectivity</span>
+        <span class="category-count">4 scenarios</span>
+        <span class="category-pct">~11% of all tickets</span>
+      </div>
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <span class="sc-num">18</span>
+          <div>
+            <div class="sc-title">VPN won't connect or keeps dropping</div>
+            <div class="sc-tag">Networking · Remote work</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">19</span>
+          <div>
+            <div class="sc-title">No network / internet connection</div>
+            <div class="sc-tag">Networking · Ethernet / adapter</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">20</span>
+          <div>
+            <div class="sc-title">Wi-Fi connected but no internet (DNS / proxy)</div>
+            <div class="sc-tag">Networking · DNS · Proxy</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">21</span>
+          <div>
+            <div class="sc-title">Can't reach shared network drive / mapped drive</div>
+            <div class="sc-tag">Networking · File share</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hardware -->
+    <div class="scenario-category">
+      <div class="category-header">
+        <span class="category-label">Hardware & Security</span>
+        <span class="category-count">4 scenarios</span>
+        <span class="category-pct">~10% combined</span>
+      </div>
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <span class="sc-num">22</span>
+          <div>
+            <div class="sc-title">Second monitor not detected</div>
+            <div class="sc-tag">Hardware · Display driver</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">23</span>
+          <div>
+            <div class="sc-title">Laptop won't turn on / power issue</div>
+            <div class="sc-tag">Hardware · Escalation likely</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">24</span>
+          <div>
+            <div class="sc-title">BitLocker recovery key request</div>
+            <div class="sc-tag">Security · Encryption · AD</div>
+          </div>
+        </div>
+        <div class="scenario-card">
+          <span class="sc-num">25</span>
+          <div>
+            <div class="sc-title">Suspected phishing / malicious email reported</div>
+            <div class="sc-tag">Security · Incident · Escalate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--accent-2); margin-top:8px;">
+      <h3>📊 Why these 25?</h3>
+      <p style="color:var(--muted); margin:4px 0 0;">These scenarios are drawn from the Fixify 2026 Benchmark Report — analysis of 50,000+ real tickets across 700 companies of varying sizes. Software & Apps (38%) and Onboarding/Offboarding (17%) dominate the real call queue. Every Phase 1 scenario is a scenario a 1st liner <em>will</em> face in their first three months, not what textbooks say they'll face.</p>
+    </div>
+  </div>
+
+  <!-- ── KNOWLEDGE ARTICLES ── -->
+  <div id="tab-kb" class="tab-panel">
+    <p class="section-label">Knowledge Articles</p>
+    <h2>The RAG flywheel — built in Phase 2</h2>
+    <p style="color:var(--muted); margin-bottom:8px;">The KB generator needs real usage data to be useful. Phase 1 seeds the knowledge base manually with high-quality articles for all 25 scenarios. Phase 2 closes the loop: tickets generate articles, articles improve retrieval.</p>
+
+    <div class="card" style="margin-bottom:24px; border-left:4px solid var(--phase2-text);">
+      <h3 style="color:var(--phase2-text);">⏳ Phase 2 — why not Phase 1?</h3>
+      <p style="color:var(--muted); margin:4px 0 0;">Auto-generating KB articles from ticket resolutions only works once there are ticket resolutions. In Phase 1 there are none. The Phase 1 knowledge base is seeded manually from Microsoft Learn docs, ITIL v4, CompTIA A+ content, and the hand-written scenario walkthroughs. Phase 2 turns it into a flywheel once real usage exists.</p>
+    </div>
+
+    <div class="flywheel" style="margin-bottom:28px;">
+      <p class="flywheel-title">📚 The Knowledge Flywheel (Phase 2)</p>
+      <div class="flywheel-steps">
+        <div class="fw-step"><span>🎫</span>Ticket resolved</div>
+        <div class="fw-arrow">→</div>
+        <div class="fw-step"><span>🤖</span>AI drafts KB article</div>
+        <div class="fw-arrow">→</div>
+        <div class="fw-step"><span>✅</span>Engineer approves</div>
+        <div class="fw-arrow">→</div>
+        <div class="fw-step"><span>📥</span>Added to RAG base</div>
+        <div class="fw-arrow">→</div>
+        <div class="fw-step"><span>🔍</span>Surfaces next similar ticket</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card">
+        <h3>🏗 Phase 1 — Manual seed articles</h3>
+        <ul class="topic-list" style="margin-top:12px;">
+          <li>25 hand-curated scenario walkthroughs</li>
+          <li>Microsoft Learn Windows + M365 excerpts</li>
+          <li>ITIL v4 process reference</li>
+          <li>CompTIA A+ scenario coverage</li>
+          <li>Each article in the KA template format</li>
+          <li>Windows platform tag on everything</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>📋 KA Article Template (ITIL-aligned)</h3>
+        <ul class="topic-list" style="margin-top:12px;">
+          <li>TITLE — plain English, searchable</li>
+          <li>SYMPTOMS — what the user reports</li>
+          <li>ENVIRONMENT — OS, app version, context</li>
+          <li>ROOT CAUSE — what was actually wrong</li>
+          <li>RESOLUTION — step-by-step numbered steps</li>
+          <li>WORKAROUND — if full fix isn't possible</li>
+          <li>ESCALATE IF — explicit escalation triggers</li>
+          <li>PLAIN LANGUAGE — user-facing explanation</li>
+          <li>TAGS — platform, category, confidence</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--accent);">
+      <h3>🧠 Phase 2 — Content gap detection</h3>
+      <p style="color:var(--muted); margin:4px 0 0;">When a user asks a question and no good article exists in the knowledge base, the app flags it. Over time this builds a list of the most-asked unanswered questions — the content roadmap, generated automatically from real usage rather than guesswork.</p>
+    </div>
+  </div>
+
+  <!-- ── TECH STACK ── -->
+  <div id="tab-stack" class="tab-panel">
+    <p class="section-label">Tech Stack</p>
+    <h2>Built on your existing RAG foundation</h2>
+    <p style="color:var(--muted); margin-bottom:28px;">Lore extends the whoistrs architecture — FastAPI + ChromaDB — with a purpose-built IT support knowledge base. Phase 1 has no auth: open tool, anyone can use it.</p>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+
+      <div class="card stack-section">
+        <p class="section-label">Backend</p>
+        <div class="stack-row">
+          <span class="stack-chip highlight">FastAPI</span>
+          <span class="stack-chip highlight">Python 3.12</span>
+          <span class="stack-chip">Pydantic v2</span>
+          <span class="stack-chip">Uvicorn</span>
+          <span class="stack-chip">Railway</span>
+        </div>
+      </div>
+
+      <div class="card stack-section">
+        <p class="section-label">RAG Pipeline</p>
+        <div class="stack-row">
+          <span class="stack-chip highlight">ChromaDB</span>
+          <span class="stack-chip">Cloudflare Vectorize (v2 option)</span>
+          <span class="stack-chip">LangChain</span>
+          <span class="stack-chip">Sentence Transformers</span>
+        </div>
+      </div>
+
+      <div class="card stack-section">
+        <p class="section-label">LLM</p>
+        <div class="stack-row">
+          <span class="stack-chip highlight">Claude (Anthropic API)</span>
+          <span class="stack-chip">Prompt templates per scenario category</span>
+          <span class="stack-chip">Context window management</span>
+        </div>
+      </div>
+
+      <div class="card stack-section">
+        <p class="section-label">Frontend</p>
+        <div class="stack-row">
+          <span class="stack-chip highlight">Next.js 14</span>
+          <span class="stack-chip">React</span>
+          <span class="stack-chip">Tailwind CSS</span>
+          <span class="stack-chip">Netlify</span>
+        </div>
+      </div>
+
+      <div class="card stack-section">
+        <p class="section-label">Knowledge Base — Phase 1 Seed</p>
+        <div class="stack-row">
+          <span class="stack-chip">Microsoft Learn (Windows + M365)</span>
+          <span class="stack-chip">CompTIA A+ content</span>
+          <span class="stack-chip">ITIL v4 glossary</span>
+          <span class="stack-chip">Hand-curated 25 scenarios</span>
+          <span class="stack-chip">Azure AD / Entra ID docs</span>
+        </div>
+      </div>
+
+      <div class="card stack-section">
+        <p class="section-label">Auth & Security</p>
+        <div class="stack-row">
+          <span class="stack-chip highlight">No auth — Phase 1</span>
+          <span class="stack-chip">OAuth 2.0 (Phase 2)</span>
+          <span class="stack-chip">Trivy scanning</span>
+          <span class="stack-chip">Docker</span>
+          <span class="stack-chip">HTTPS only</span>
+          <span class="stack-chip">Input sanitisation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--accent-2);">
+      <h3>♻️ What carries over from whoistrs</h3>
+      <p style="color:var(--muted); margin:4px 0 0;">The FastAPI backend, ChromaDB vectorstore setup, Railway deployment pipeline, and Netlify frontend config are all directly reusable. The primary build work for Phase 1 is: seeding the Windows + M365 knowledge base with 25 scenario articles, building Windows-specific prompt templates, and designing the four-feature frontend UX.</p>
+    </div>
+  </div>
+
+  <!-- ── USER FLOW ── -->
+  <div id="tab-flow" class="tab-panel">
+    <p class="section-label">User Flow — Phase 1</p>
+    <h2>A day in the life with Lore</h2>
+    <p style="color:var(--muted);margin-bottom:28px;">How a brand new 1st-line engineer uses the tool on a real Windows ticket. No login. No friction. Just the answer.</p>
+
+    <div class="card" style="margin-bottom:24px;">
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Ticket arrives — describe the issue</h4>
+            <p>Engineer opens Lore (no login). Types or pastes the user's reported problem in plain English. Platform is Windows by default in Phase 1.</p>
+            <span class="step-ai-note">⚡ No friction — open tool, start typing</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>RAG retrieves the closest scenario</h4>
+            <p>The assistant searches the Phase 1 knowledge base for matching symptoms and runbooks. Returns the best-match scenario walkthrough with confidence context.</p>
+            <span class="step-ai-note">🤖 RAG surfaces 1–3 likely causes with fix steps each</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Troubleshoot with the walkthrough</h4>
+            <p>Engineer follows the structured steps, marking what they've tried. The guide shows escalation triggers inline — "if this step fails, you need 2nd line because X."</p>
+            <span class="step-ai-note">🧠 Annotated with what to check and why</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Need to communicate? Plain language mode</h4>
+            <p>Before replying to the user, paste the technical explanation. Get a plain-English version they'll actually understand. Tone selector: patient / firm / brief.</p>
+            <span class="step-ai-note">💬 Reduces follow-up tickets from miscommunication</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h4>Can't resolve it? Escalation guide</h4>
+            <p>Enter the issue + what you've tried. Get a complexity score, escalation recommendation, and a pre-filled escalation note with all diagnostic steps already captured.</p>
+            <span class="step-ai-note">🚦 Good escalations make 2nd line engineers' lives better too</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--phase2-text);">
+      <h3 style="color:var(--phase2-text);">⏳ Phase 2 adds: ticket close → KB draft</h3>
+      <p style="color:var(--muted); margin:4px 0 0;">Once the engineer resolves the ticket, Phase 2 adds a sixth step: AI drafts a KB article from the resolution, engineer reviews in 60 seconds, approves, and it enters the knowledge base. That loop is why Phase 1 must come first — you need real resolutions to generate real articles.</p>
+    </div>
+  </div>
+
+  <!-- ── SCOPE ── -->
+  <div id="tab-scope" class="tab-panel">
+    <p class="section-label">Phase 1 Scope</p>
+    <h2>What ships in the MVP — and what waits</h2>
+    <p style="color:var(--muted); margin-bottom:24px;">Phase 1 is ruthlessly scoped: Windows + M365 only, four features, no auth, hand-curated knowledge base. The test is whether the core loop works — not how many features it has.</p>
+
+    <div class="scope-grid" style="margin-bottom:24px;">
+      <div class="card scope-col v1">
+        <h4>✅ Phase 1 — In</h4>
+        <div class="scope-item"><span class="scope-check">✓</span> RAG troubleshooting assistant (Windows)</div>
+        <div class="scope-item"><span class="scope-check">✓</span> 25 Windows scenario walkthroughs</div>
+        <div class="scope-item"><span class="scope-check">✓</span> Escalation decision guide</div>
+        <div class="scope-item"><span class="scope-check">✓</span> Plain language translator</div>
+        <div class="scope-item"><span class="scope-check">✓</span> Windows + M365/Azure AD knowledge base</div>
+        <div class="scope-item"><span class="scope-check">✓</span> Hand-curated KA articles (all 25 scenarios)</div>
+        <div class="scope-item"><span class="scope-check">✓</span> FastAPI + ChromaDB RAG backend</div>
+        <div class="scope-item"><span class="scope-check">✓</span> Next.js frontend (no login)</div>
+        <div class="scope-item"><span class="scope-check">✓</span> Railway + Netlify deployment</div>
+      </div>
+      <div class="card scope-col v2">
+        <h4>⏳ Phase 2 & 3 — Later</h4>
+        <div class="scope-item"><span class="scope-later">→</span> KB article auto-draft (Phase 2)</div>
+        <div class="scope-item"><span class="scope-later">→</span> Content gap detection (Phase 2)</div>
+        <div class="scope-item"><span class="scope-later">→</span> Azure AD deep dive (Phase 2)</div>
+        <div class="scope-item"><span class="scope-later">→</span> User login / ticket history (Phase 2)</div>
+        <div class="scope-item"><span class="scope-later">→</span> macOS knowledge base (Phase 3)</div>
+        <div class="scope-item"><span class="scope-later">→</span> Linux fundamentals (Phase 3)</div>
+        <div class="scope-item"><span class="scope-later">→</span> Ticket simulation mode (Phase 3)</div>
+        <div class="scope-item"><span class="scope-later">→</span> Progress tracking / skills map (Phase 3)</div>
+        <div class="scope-item"><span class="scope-later">→</span> ServiceNow / Jira integrations (Phase 3)</div>
+        <div class="scope-item"><span class="scope-later">→</span> Team knowledge base / mentor view (Phase 3)</div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--accent);">
+      <h3>🎯 The Phase 1 success metric</h3>
+      <p style="color:var(--muted); margin:4px 0 0;">A junior engineer handles a Windows ticket they've never seen before, uses Lore to resolve or correctly escalate it, and can articulate why they made the call. That one loop — question → structured answer → resolution or escalation — working reliably is the signal to move to Phase 2.</p>
+    </div>
+
+    <div class="card" style="margin-top:16px; border-left: 4px solid var(--muted);">
+      <h3>📁 Archive note</h3>
+      <p style="color:var(--muted); margin:4px 0 0;">This is Blueprint v2, updated September 2026. The original v1 blueprint (previously named "TechDesk AI") is preserved as an archive at its original URL — it reflects the initial 3-platform, all-features-in-v1 thinking before the phased scope decision.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    try { localStorage.setItem('lore_tab', id); } catch(e) {}
+  }
+
+  try {
+    const saved = localStorage.getItem('lore_tab');
+    if (saved && document.getElementById('tab-' + saved)) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + saved).classList.add('active');
+      const tabs = ['overview','phases','features','scenarios','kb','stack','flow','scope'];
+      const idx = tabs.indexOf(saved);
+      const btns = document.querySelectorAll('.tab-btn');
+      if (idx >= 0 && btns[idx]) btns[idx].classList.add('active');
+    }
+  } catch(e) {}
+</script>

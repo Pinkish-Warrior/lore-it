@@ -1,0 +1,60 @@
+{
+  "article_id": "KA-WIN-005",
+  "number": 5,
+  "platform": "windows",
+  "category": "Software & Apps",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "Microsoft 365 licence says expired",
+  "symptoms": [
+    "Office says my subscription has expired",
+    "I'm getting a red banner saying 'Unlicensed Product'",
+    "Word/Excel/Outlook opened in read-only mode with a licence warning",
+    "It's asking me to activate Office again"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory (cloud-only or hybrid)",
+    "apps": ["Microsoft 365 apps (Word, Excel, Outlook, etc.)"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Usually one of: the user's M365 licence assignment was removed or changed, the licence activation token on the device needs to refresh (common after being offline for a while), or there's a genuine licensing gap (user moved teams/roles and lost their licence).",
+  "resolution": [
+    {
+      "path": "A — Force a licence re-check on the device",
+      "steps": [
+        "Open any Office app (e.g. Word) → File → Account.",
+        "Check the 'Product Information' section — note what it currently shows.",
+        "Click 'Sign out' then sign back in with the user's M365 credentials.",
+        "Close and reopen the Office app — it should re-validate the licence and clear the warning.",
+        "If still showing expired, have the user connect to the internet (if they were offline/on a restrictive network) and repeat."
+      ]
+    },
+    {
+      "path": "B — Check the licence assignment in the admin portal",
+      "steps": [
+        "Go to admin.microsoft.com → Users → Active users → find the user.",
+        "Click the user → Licenses and Apps tab.",
+        "Confirm a Microsoft 365 licence (e.g. E3, Business Standard) is actually assigned and toggled on.",
+        "If missing, assign the appropriate licence based on the user's role (check with your team lead if unsure which licence tier).",
+        "Have the user sign out and back into Office, then confirm the warning clears (can take a few minutes to propagate)."
+      ]
+    }
+  ],
+  "workaround": "User can use Office web apps (word.office.com, excel.office.com, etc.) via browser, which work independently of the desktop activation status, while the licence issue is being resolved.",
+  "escalate_if": [
+    "No available licences remain in the tenant to assign (all consumed) — requires a purchasing/licensing decision above L1 scope",
+    "User's role or department is unclear and you're not sure which licence tier to assign",
+    "Licence is assigned correctly but the warning persists after sign-out/in and 24 hours",
+    "This affects multiple users at once — may indicate a tenant-wide billing or subscription issue"
+  ],
+  "capture_before_escalating": [
+    "User's UPN",
+    "Exact wording of the licence warning shown",
+    "Whether a licence is currently assigned in admin.microsoft.com",
+    "User's department/role (for licence tier decisions)",
+    "Whether the issue affects one user or several"
+  ],
+  "plain_language": "Your Office licence just needed to check in again with our system — this can happen if your computer was offline for a while or after an account change. I've refreshed it, so once you sign out and back into Word or Outlook, the warning should disappear. If you still see it after that, let me know.",
+  "tags": ["windows", "m365", "licensing", "office-activation", "phase1"]
+}

@@ -1,0 +1,58 @@
+{
+  "article_id": "KA-WIN-012",
+  "number": 12,
+  "platform": "windows",
+  "category": "Identity & Access",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "Access permission request — SharePoint / shared drive",
+  "symptoms": [
+    "I can't open this SharePoint folder, it says access denied",
+    "I need access to a shared drive my team uses",
+    "I was added to a project but can't see the files",
+    "It says 'You need permission to access this'"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory / Microsoft Entra ID",
+    "apps": ["SharePoint Online", "OneDrive shared files", "Network shared drives"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "The user simply hasn't been granted access to the specific site, folder, or security group that controls permissions to the resource — this is an access gap, not a technical fault.",
+  "resolution": [
+    {
+      "path": "A — Grant access via the resource owner or security group",
+      "steps": [
+        "Ask the user for the exact link/path to the SharePoint site or shared drive they need.",
+        "Identify who owns the resource (site owner shown in SharePoint site settings, or the folder/drive owner listed in your access records).",
+        "If you have delegated rights, add the user to the relevant SharePoint group or Active Directory security group that controls access.",
+        "If you don't have rights to grant it directly, request approval from the resource owner before proceeding.",
+        "Confirm with the user that they can now open the resource."
+      ]
+    },
+    {
+      "path": "B — Fix a 'requested but not yet approved' access request",
+      "steps": [
+        "Check if the user already submitted a SharePoint access request (these generate an email to the site owner) — find the pending request.",
+        "Follow up with the site owner to approve or clarify why it wasn't approved.",
+        "Once approved, confirm the user's access reflects it (may take a few minutes to propagate)."
+      ]
+    }
+  ],
+  "workaround": "If access is urgent and the owner is delayed, ask if someone with existing access can share the specific file/folder needed directly with the user as a stop-gap, rather than granting broader site access prematurely.",
+  "escalate_if": [
+    "The resource contains sensitive/restricted data (HR, finance, legal) and the request doesn't have clear manager or data-owner approval",
+    "You don't have delegated rights to modify the relevant security group or SharePoint permissions",
+    "The user is requesting access significantly broader than their role — confirm intent before granting",
+    "The resource owner is unresponsive and access is genuinely blocking business-critical work"
+  ],
+  "capture_before_escalating": [
+    "User's UPN",
+    "Exact resource link/path requested",
+    "Resource owner name (if known)",
+    "Business justification given",
+    "Whether a formal access request was already submitted"
+  ],
+  "plain_language": "You just hadn't been given access to that folder yet — nothing was broken. I've added you to the right group, so you should be able to open it now. If you still can't see it, try refreshing the page or signing out and back in.",
+  "tags": ["windows", "sharepoint", "permissions", "access-request", "identity-access", "phase1"]
+}

@@ -1,0 +1,66 @@
+{
+  "article_id": "KA-WIN-025",
+  "number": 25,
+  "platform": "windows",
+  "category": "Hardware & Security",
+  "difficulty": "intermediate",
+  "verification_status": "unverified",
+  "title": "Suspected phishing / malicious email reported",
+  "symptoms": [
+    "I think I got a phishing email",
+    "This email looks suspicious, is it safe to open?",
+    "I clicked a link and now I'm worried it was a scam",
+    "I entered my password on a site the email linked to and now I'm not sure it was legitimate"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory / Microsoft Entra ID",
+    "apps": ["Outlook", "Microsoft Defender for Office 365 (if licensed)"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Not a device fault — this is a security event requiring triage. Phishing emails attempt to trick users into revealing credentials, installing malware, or authorising fraudulent actions.",
+  "resolution": [
+    {
+      "path": "A — Email reported, not yet acted on",
+      "steps": [
+        "Ask the user not to click any links or open attachments in the email if they haven't already.",
+        "If the company uses the 'Report Message' or 'Report Phishing' add-in in Outlook, have the user use it — this forwards the email to security tooling and removes it from their inbox.",
+        "If no add-in is available, have the user forward the email as an attachment to your security/phishing reporting mailbox, then delete it.",
+        "Check if the same email was sent to other users (search the mail flow/message trace in the Exchange admin center) and report/remove it for them too if found."
+      ]
+    },
+    {
+      "path": "B — User already clicked a link or entered credentials",
+      "steps": [
+        "Treat this as a likely compromised account — immediately reset the user's password (see KA-WIN-001, Path B) and revoke active sessions (entra.microsoft.com → Users → user → Revoke sessions).",
+        "Check the user's recent sign-in activity (Sign-in logs) for anything unfamiliar (unexpected location, device, or time).",
+        "Re-register MFA if there's any chance the phishing page could have captured an MFA approval too.",
+        "Escalate to security/your manager immediately per your company's incident process — do not wait to see if anything bad happens first."
+      ]
+    },
+    {
+      "path": "C — User opened a suspicious attachment",
+      "steps": [
+        "Disconnect the device from the network (Wi-Fi off, ethernet unplugged) to limit potential spread while investigating — do not shut down, as this can be needed for analysis.",
+        "Escalate to security immediately — do not run scans or continue using the device based on your own judgement alone for a suspected malware execution.",
+        "Follow your company's incident response process for next steps."
+      ]
+    }
+  ],
+  "workaround": "Not applicable — this is a security response process, not a fault to work around.",
+  "escalate_if": [
+    "The user entered credentials or approved an MFA prompt on a suspicious page — always escalate as a likely compromise, even if nothing bad has happened yet",
+    "An attachment was opened and may have executed something — escalate immediately, do not attempt cleanup yourself",
+    "The phishing email was sent to multiple users — needs a coordinated tenant-wide response, not one-by-one handling",
+    "You're unsure whether an email is genuinely malicious — when in doubt, treat it as suspicious and escalate rather than assuming it's safe"
+  ],
+  "capture_before_escalating": [
+    "User's UPN",
+    "The suspicious email itself (forwarded as an attachment, not forwarded normally, to preserve headers)",
+    "What action the user took (nothing, clicked link, entered credentials, opened attachment)",
+    "Time of the incident",
+    "Whether other users received the same email"
+  ],
+  "plain_language": "Thank you for flagging this rather than clicking anything — that's exactly the right move. I've reported the email and made sure it's removed safely. If you entered any details or clicked a link, don't worry, we're already on it — I've reset the relevant details as a precaution and there's nothing more you need to do right now.",
+  "tags": ["windows", "phishing", "security-incident", "email-security", "phase1"]
+}

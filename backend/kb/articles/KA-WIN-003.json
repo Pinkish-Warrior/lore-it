@@ -1,0 +1,68 @@
+{
+  "article_id": "KA-WIN-003",
+  "number": 3,
+  "platform": "windows",
+  "category": "Software & Apps",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "Outlook not sending or receiving emails",
+  "symptoms": [
+    "I can't send emails from Outlook",
+    "New emails aren't showing up in my inbox",
+    "Outlook says 'Disconnected' or 'Trying to connect' in the status bar",
+    "Emails are stuck in my Outbox"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory (cloud-only or hybrid)",
+    "apps": ["Outlook desktop client", "Microsoft 365", "Exchange Online"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Usually one of: Outlook lost its connection to Exchange Online (network blip, expired auth token), the mailbox is over its storage quota, an add-in is interfering, or Outlook is running in offline mode (Work Offline toggled on by accident).",
+  "resolution": [
+    {
+      "path": "A — Check connection status and Work Offline",
+      "steps": [
+        "Look at the bottom status bar in Outlook — if it says 'Working Offline', click Send/Receive tab → click 'Work Offline' to toggle it back online.",
+        "Check the status bar again — it should change to 'Connected to: Microsoft Exchange'.",
+        "Send/Receive tab → click 'Send/Receive All Folders' to force a sync.",
+        "Confirm new mail arrives and Outbox items send."
+      ]
+    },
+    {
+      "path": "B — Re-authenticate the account",
+      "steps": [
+        "Close Outlook completely.",
+        "Open Credential Manager (search Windows for 'Credential Manager') → Windows Credentials.",
+        "Find any entries starting with 'MicrosoftOffice' or the user's email address and click Remove.",
+        "Reopen Outlook — it should prompt for sign-in. Have the user sign in with their normal M365 credentials.",
+        "Confirm mail flow resumes."
+      ]
+    },
+    {
+      "path": "C — Check mailbox quota (if A and B don't resolve it)",
+      "steps": [
+        "Go to admin.microsoft.com → Users → find the user → Mailbox tab → check storage used against their quota.",
+        "If the mailbox is near or at quota, ask the user to delete large items or empty Deleted Items/Junk folders.",
+        "Alternatively, archive old mail to reduce mailbox size.",
+        "Confirm mail flow resumes after freeing space."
+      ]
+    }
+  ],
+  "workaround": "User can access email via the Outlook web app (outlook.office.com) while the desktop client is being fixed — this uses the same mailbox and will show the same messages.",
+  "escalate_if": [
+    "Outlook web app (outlook.office.com) also fails to send/receive — this points to an Exchange Online / tenant-wide issue, not a single device problem",
+    "Mailbox is significantly over quota and the user cannot free enough space themselves — may need a quota increase, which requires admin licensing changes",
+    "Re-authentication fails repeatedly with a sign-in error that mentions Conditional Access or blocked sign-in",
+    "Multiple users report the same issue at the same time — check Microsoft 365 Service Health first"
+  ],
+  "capture_before_escalating": [
+    "User's UPN",
+    "Exact error message or status bar text shown in Outlook",
+    "Whether the Outlook web app has the same problem",
+    "Mailbox storage used vs. quota (if checked)",
+    "Time the issue started"
+  ],
+  "plain_language": "Your Outlook lost its connection to the email server for a moment — it happens occasionally, usually after a network hiccup or a routine security check. I've reconnected it and confirmed your mail is flowing again. If you don't see new emails within a minute or two, try closing and reopening Outlook.",
+  "tags": ["windows", "outlook", "email", "exchange-online", "m365", "phase1"]
+}

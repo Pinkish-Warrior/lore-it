@@ -1,0 +1,58 @@
+{
+  "article_id": "KA-WIN-021",
+  "number": 21,
+  "platform": "windows",
+  "category": "Networking & Connectivity",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "Can't reach shared network drive / mapped drive",
+  "symptoms": [
+    "My mapped drive (like the S: drive) is missing or shows a red X",
+    "I get 'network path not found' when opening the shared drive",
+    "I can't save files to the shared drive anymore",
+    "The shared drive worked yesterday but not today"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory / hybrid Active Directory",
+    "apps": ["Mapped network drives", "File Explorer"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Usually one of: the device isn't on the correct network/VPN to reach the file server, the user's credentials cached for the drive have expired (common after a password change), or the file server itself is temporarily unavailable.",
+  "resolution": [
+    {
+      "path": "A — Check network path and reconnect",
+      "steps": [
+        "Confirm the user is on the correct network or VPN required to reach the file server — mapped drives to on-premises servers typically don't work over the open internet without VPN.",
+        "In File Explorer, right-click the drive → Disconnect, then map it again: This PC → Map network drive → enter the server path (e.g. \\\\fileserver\\share) → check 'Reconnect at sign-in'.",
+        "If prompted for credentials, enter the user's current username and password.",
+        "Confirm the drive opens and the user can read/write a test file."
+      ]
+    },
+    {
+      "path": "B — Clear cached credentials (after a recent password change)",
+      "steps": [
+        "Open Credential Manager (search Windows for it) → Windows Credentials.",
+        "Find any entry related to the file server address and remove it.",
+        "Reconnect the mapped drive as in Path A — it should prompt fresh for the current password.",
+        "Confirm access is restored."
+      ]
+    }
+  ],
+  "workaround": "If the file is urgently needed and the drive can't be reconnected immediately, check if the same files are also accessible via a SharePoint/OneDrive sync if the company has migrated that share, or ask a colleague with working access to retrieve the specific file.",
+  "escalate_if": [
+    "Multiple users report the same shared drive is unreachable — likely a file server issue, not individual devices",
+    "The file server address itself seems to have changed or been decommissioned and you don't have the new path",
+    "Permissions on the share itself may have changed (see KA-WIN-012 for access requests) rather than a connectivity issue",
+    "VPN is required and isn't connecting (see KA-WIN-018)"
+  ],
+  "capture_before_escalating": [
+    "User's device name and the exact drive letter/path affected",
+    "Whether user is on-site, remote, or VPN-connected",
+    "Whether other users on the same share are affected",
+    "Exact error message shown",
+    "Whether the user's password was recently changed"
+  ],
+  "plain_language": "Your computer had lost its connection to the shared folder, often because of a recent password change or a network hiccup. I've reconnected it using your current details, so it should be accessible again now.",
+  "tags": ["windows", "mapped-drive", "shared-drive", "networking", "file-access", "phase1"]
+}

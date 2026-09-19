@@ -1,0 +1,58 @@
+{
+  "article_id": "KA-WIN-007",
+  "number": 7,
+  "platform": "windows",
+  "category": "Software & Apps",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "Printer not found / can't print",
+  "symptoms": [
+    "I can't see the printer in the list",
+    "My document won't print, nothing happens",
+    "Print job is stuck 'Pending' or 'Error' in the queue",
+    "It says the printer is offline but it's turned on"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory (cloud-only or hybrid) / on-premises network printer",
+    "apps": ["Windows Print Spooler", "Network/shared printers"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Usually one of: the Print Spooler service has stalled, the printer driver is out of date or missing, the user's device isn't on the same network/VPN as the printer, or a stuck print job is blocking the queue.",
+  "resolution": [
+    {
+      "path": "A — Clear the print queue and restart the spooler",
+      "steps": [
+        "Open Settings → Bluetooth & devices → Printers & scanners → click the affected printer → Open print queue.",
+        "Cancel any stuck jobs (right-click → Cancel).",
+        "If jobs won't cancel, open Services (search Windows for 'Services') → find 'Print Spooler' → right-click → Restart.",
+        "Try printing a test page from the printer's properties (Printer Properties → Print Test Page)."
+      ]
+    },
+    {
+      "path": "B — Reconnect or re-add the printer",
+      "steps": [
+        "Settings → Bluetooth & devices → Printers & scanners → Add device, and search for the printer by name.",
+        "If it's a network printer, confirm the user is on the correct network or VPN — printers on-site typically aren't reachable remotely without VPN.",
+        "If the printer still doesn't appear, remove the existing printer entry (if present) and re-add it using the correct network path (e.g. \\\\printserver\\printername) or driver.",
+        "Print a test page to confirm."
+      ]
+    }
+  ],
+  "workaround": "User can save the document as a PDF and print it later from a different, working device, or print via a nearby workstation in the meantime.",
+  "escalate_if": [
+    "The print server itself is unreachable for multiple users, not just this one device — indicates a server or network issue",
+    "Driver installation requires admin rights the user (and you) don't have on that device",
+    "The printer hardware itself shows a fault light/error on its own display — this is a hardware issue, not a Windows configuration issue",
+    "User is remote and needs printer access that requires VPN/network changes outside your access"
+  ],
+  "capture_before_escalating": [
+    "User's device name and printer name/model",
+    "Exact error shown (offline, driver error, spooler error, etc.)",
+    "Whether other users on the same printer are also affected",
+    "Whether the user is on-site, remote, or VPN-connected",
+    "Steps already tried"
+  ],
+  "plain_language": "Your computer had lost its connection to the printer, which can happen after a network hiccup or a stuck print job. I've reconnected it and cleared the queue, so printing should work again now. If it happens again, try turning the printer off and back on — that clears its memory of the stuck job too.",
+  "tags": ["windows", "printer", "print-spooler", "hardware", "phase1"]
+}

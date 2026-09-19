@@ -1,0 +1,67 @@
+{
+  "article_id": "KA-WIN-004",
+  "number": 4,
+  "platform": "windows",
+  "category": "Software & Apps",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "OneDrive not syncing / files missing",
+  "symptoms": [
+    "My files aren't syncing to OneDrive",
+    "A file I saved isn't showing up on my other device",
+    "OneDrive icon shows a red X or a cloud with a line through it",
+    "I can't find a file that was definitely there yesterday"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory (cloud-only or hybrid)",
+    "apps": ["OneDrive for Business", "Microsoft 365"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Usually one of: OneDrive sync client is paused or signed out, the account hit its storage quota, a file has a naming issue OneDrive can't sync (invalid characters, too-long path), or the file was moved/deleted (accidentally or by another device syncing the same folder).",
+  "resolution": [
+    {
+      "path": "A — Check sync status and resume",
+      "steps": [
+        "Click the OneDrive cloud icon in the system tray (may be under the ^ overflow arrow).",
+        "If it shows 'Sync paused', click it and select 'Resume syncing'.",
+        "If it shows 'Signed out', click 'Sign in' and re-enter the user's M365 credentials.",
+        "Wait a minute and check whether the file count/status updates to 'Up to date'."
+      ]
+    },
+    {
+      "path": "B — Check the file wasn't deleted or renamed",
+      "steps": [
+        "Go to onedrive.live.com (or the tenant's SharePoint/OneDrive URL) and check the 'Recycle bin' in the left-hand menu.",
+        "Search for the file by name — deleted files stay recoverable for up to 93 days.",
+        "If found, right-click → Restore.",
+        "If not in the recycle bin, ask if the user or a colleague may have moved it to a different folder or shared library."
+      ]
+    },
+    {
+      "path": "C — Fix a file that won't sync (naming/path issue)",
+      "steps": [
+        "Ask the user which specific file/folder shows a sync error (right-click the OneDrive icon → 'View sync problems' if available).",
+        "Check the file name for characters OneDrive can't sync: # % & * : < > ? / \\ { | }.",
+        "Rename the file to remove any of these characters, or shorten the overall path if it's very long (deeply nested folders).",
+        "Confirm the file syncs after the rename."
+      ]
+    }
+  ],
+  "workaround": "User can access and edit their files directly through the browser at onedrive.live.com or office.com while the desktop sync client is being fixed — changes save to the cloud immediately without needing local sync.",
+  "escalate_if": [
+    "OneDrive storage quota is full and the user needs more space than their current license provides",
+    "Files are missing from both the desktop client and the web (onedrive.live.com) with nothing in the recycle bin — possible retention/compliance issue requiring admin investigation",
+    "Sync errors persist after sign-out/sign-in and file renaming across multiple files",
+    "User suspects ransomware or mass file corruption/encryption — treat as a security incident, do not keep troubleshooting sync"
+  ],
+  "capture_before_escalating": [
+    "User's UPN",
+    "Exact file/folder name and path affected",
+    "Whether the file appears on onedrive.live.com or is missing everywhere",
+    "OneDrive storage used vs. quota",
+    "Approximate time the file was last seen"
+  ],
+  "plain_language": "It looks like your OneDrive sync had a small hiccup and paused itself. I've got it syncing again, so your files should catch up over the next few minutes. If a specific file still doesn't show up, check the OneDrive website directly — sometimes it's just the local sync that needs a nudge, while the file is safe in the cloud the whole time.",
+  "tags": ["windows", "onedrive", "sync", "file-storage", "m365", "phase1"]
+}

@@ -1,0 +1,58 @@
+{
+  "article_id": "KA-WIN-009",
+  "number": 9,
+  "platform": "windows",
+  "category": "Identity & Access",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "Account locked out (Active Directory)",
+  "symptoms": [
+    "It says my account is locked",
+    "I keep getting an incorrect password error even though I'm sure it's right",
+    "I can't log into my computer at all, it just rejects my password",
+    "My account was fine yesterday but now it's locked"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11 (domain-joined or hybrid Azure AD-joined)",
+    "identity": "On-premises Active Directory / hybrid Azure AD",
+    "apps": ["Windows sign-in", "Domain-joined applications"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "Account lockout policies trigger after a set number of failed sign-in attempts, usually from an expired password still saved somewhere (a phone's email app, a mapped drive, a scheduled task) repeatedly trying to authenticate with the old credential.",
+  "resolution": [
+    {
+      "path": "A — Unlock the account",
+      "steps": [
+        "Open Active Directory Users and Computers (ADUC) or the equivalent admin tool → find the user's account.",
+        "Right-click the account → Properties → Account tab → check 'Unlock account' and click OK (or use the dedicated 'Unlock account' option if shown).",
+        "Ask the user to try signing in again on their computer.",
+        "If the password itself was recently changed, confirm the user knows the current password — reset it if unsure (see KA-WIN-001)."
+      ]
+    },
+    {
+      "path": "B — Find and fix the source of repeated failed attempts",
+      "steps": [
+        "Check the domain controller's security event log (Event ID 4740 for lockout, 4771/4625 for failed logon) to identify which device the failed attempts are coming from.",
+        "Ask the user if they recently changed their password and whether they have it saved anywhere else (phone mail app, mapped network drive, scheduled task, an old RDP session).",
+        "Have the user update the saved password in any of those locations, or remove the saved credential and re-enter it.",
+        "Confirm no further lockouts occur over the next hour."
+      ]
+    }
+  ],
+  "workaround": "User can access web-based tools (Outlook web, Teams web, SharePoint) which authenticate independently of the local Windows lockout, while the underlying cause is being tracked down.",
+  "escalate_if": [
+    "The account has any admin role — do not unlock/reset without following elevated-account procedure",
+    "Lockouts repeat every few minutes even after fixing an obvious saved-credential source — possible brute-force attempt against the account",
+    "Event logs show failed attempts from an unfamiliar device name or external IP — treat as a potential security incident",
+    "You don't have permission in ADUC to unlock the account"
+  ],
+  "capture_before_escalating": [
+    "User's username and device name",
+    "Event ID 4740 details — source device/IP of the lockout if available",
+    "Time and frequency of lockouts",
+    "Whether the user recently changed their password",
+    "Any known devices/services still using the old password"
+  ],
+  "plain_language": "Your account locked itself as a security measure after a few failed sign-in attempts — this is usually caused by an old saved password somewhere, like on a phone or another device. I've unlocked your account now. If you changed your password recently, make sure to update it anywhere else it might be saved, like your phone's email app, so it doesn't lock again.",
+  "tags": ["windows", "active-directory", "account-lockout", "identity-access", "phase1"]
+}

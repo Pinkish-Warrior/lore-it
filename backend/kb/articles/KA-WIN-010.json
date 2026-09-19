@@ -1,0 +1,59 @@
+{
+  "article_id": "KA-WIN-010",
+  "number": 10,
+  "platform": "windows",
+  "category": "Identity & Access",
+  "difficulty": "beginner",
+  "verification_status": "unverified",
+  "title": "MFA lost or new phone — re-enrol authenticator",
+  "symptoms": [
+    "I got a new phone and lost my authenticator app",
+    "I can't approve the MFA prompt, the app isn't there anymore",
+    "I'm locked out because I can't complete two-factor authentication",
+    "My old phone with the authenticator app is broken/lost/stolen"
+  ],
+  "environment": {
+    "os": "Windows 10 / Windows 11",
+    "identity": "Azure Active Directory / Microsoft Entra ID with MFA enforced",
+    "apps": ["Microsoft Authenticator", "Azure AD Multi-Factor Authentication"],
+    "user_type": "Standard end user (not admin)"
+  },
+  "root_cause": "The user's MFA method (typically Microsoft Authenticator on a mobile device) is no longer accessible because the device was replaced, lost, or the app was uninstalled without first re-registering on the new device.",
+  "resolution": [
+    {
+      "path": "A — User still has access to another verified method",
+      "steps": [
+        "Ask if the user has a backup MFA method registered (phone call, SMS, or a second authenticator device).",
+        "If yes, have them sign in and use the alternate method to authenticate.",
+        "Once signed in, direct them to aka.ms/mfasetup or Security info in their account settings to add the new phone's Authenticator app.",
+        "Confirm the new method works by having them sign out and back in, completing MFA with the new device."
+      ]
+    },
+    {
+      "path": "B — User has no working MFA method (needs admin reset)",
+      "steps": [
+        "Verify the user's identity through an approved out-of-band method (e.g. known manager confirms, or pre-agreed security questions per company policy) — do not skip identity verification.",
+        "Go to entra.microsoft.com → Users → find the user → Authentication methods.",
+        "Click 'Require re-register MFA' (or delete the existing outdated method if the tenant doesn't support that option, then have the user re-register on next sign-in).",
+        "Have the user sign in — they'll be prompted to set up MFA fresh with their new device.",
+        "Confirm successful sign-in and MFA registration."
+      ]
+    }
+  ],
+  "workaround": "If available and permitted by company policy, a temporary access pass can be issued by an admin so the user can sign in and re-register MFA themselves without exposing a permanent bypass.",
+  "escalate_if": [
+    "You cannot verify the user's identity confidently through approved means — never reset MFA based on a phone call alone without identity confirmation",
+    "The account has any admin role — MFA resets on privileged accounts require additional approval",
+    "You don't have permission to reset authentication methods in Entra",
+    "User reports their old phone was stolen (not just lost/broken) — this may warrant a security review of recent sign-in activity"
+  ],
+  "capture_before_escalating": [
+    "User's UPN and how their identity was verified",
+    "Whether the old device was lost, broken, or stolen",
+    "Any existing backup MFA methods on file",
+    "Time of the request",
+    "Confirmation of manager/approver if required by policy"
+  ],
+  "plain_language": "Since you've got a new phone, we just need to set up your sign-in verification app on it again. I've cleared the old device from your account, so next time you sign in you'll be guided through adding the app fresh on your new phone. It only takes a minute or two.",
+  "tags": ["windows", "mfa", "authenticator", "identity-access", "entra-id", "phase1"]
+}
