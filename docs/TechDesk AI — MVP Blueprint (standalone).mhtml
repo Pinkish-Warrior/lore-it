@@ -1,0 +1,551 @@
+From: <Saved by Lore build tooling>
+Snapshot-Content-Location: file:///TechDesk-AI-MVP-Blueprint-standalone.html
+Subject: TechDesk AI — MVP Blueprint (standalone)
+Date: Sat, 19 Sep 2026 00:00:00 +0100
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--StandaloneBlueprint0001----"
+
+------MultipartBoundary--StandaloneBlueprint0001----
+Content-Type: text/html
+Content-ID: <frame-standalone-blueprint@mhtml.lore>
+Content-Transfer-Encoding: quoted-printable
+Content-Location: file:///TechDesk-AI-MVP-Blueprint-standalone.html
+
+<!DOCTYPE html>
+<html lang=3D"en">
+<head>
+<meta charset=3D"UTF-8">
+<title>TechDesk AI =E2=80=94 MVP Blueprint (standalone)</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --border: #2a2e38;
+    --text: #e6e8eb;
+    --muted: #9aa1ac;
+    --accent: #4f8cff;
+    --tag-v1: #1f7a4d;
+    --tag-v2: #7a5c1f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, =
+Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.hero { padding: 24px 0 20px; border-bottom: 1px solid var(--border=
+); margin-bottom: 24px; }
+  header.hero .kicker { color: var(--muted); font-size: 13px; text-transfor=
+m: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  header.hero h1 { font-size: 28px; margin: 0 0 10px; }
+  header.hero .subtitle { color: var(--muted); font-size: 15px; max-width: =
+640px; margin: 0 0 16px; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .meta-chip { background: var(--panel); border: 1px solid var(--border); b=
+order-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted=
+); }
+
+  nav.tab-nav { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1p=
+x solid var(--border); margin-bottom: 24px; }
+  .tab-btn {
+    background: none; border: none; color: var(--muted); font-size: 14px; f=
+ont-family: inherit;
+    padding: 10px 14px; cursor: pointer; border-bottom: 2px solid transpare=
+nt; border-radius: 6px 6px 0 0;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--accent);=
+ font-weight: 600; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadein 0.15s ease; }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+  h2 { font-size: 20px; margin: 28px 0 8px; }
+  h2:first-child { margin-top: 0; }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  p { color: #cfd3d9; }
+  .muted { color: var(--muted); }
+
+  .card-list { display: grid; gap: 12px; margin: 12px 0 20px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radiu=
+s: 10px; padding: 14px 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .card .icon { font-size: 20px; line-height: 1; }
+  .card .body { flex: 1; }
+  .card .title { font-weight: 600; margin-bottom: 4px; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-r=
+adius: 999px; margin-left: 8px; vertical-align: middle; }
+  .tag.v1 { background: rgba(31,122,77,0.25); color: #6fd6a3; }
+  .tag.v2 { background: rgba(122,92,31,0.25); color: #e0b96b; }
+
+  ul { padding-left: 20px; color: #cfd3d9; }
+  li { margin-bottom: 4px; }
+
+  .platform-grid { display: grid; gap: 16px; grid-template-columns: repeat(=
+auto-fit, minmax(260px, 1fr)); margin: 16px 0; }
+  .platform-card { background: var(--panel); border: 1px solid var(--border=
+); border-radius: 10px; padding: 16px; }
+  .platform-card h3 { margin-top: 0; }
+  .platform-card .sub { color: var(--muted); font-size: 12px; margin-bottom=
+: 8px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size=
+: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid va=
+r(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transfo=
+rm: uppercase; letter-spacing: 0.04em; }
+
+  .flywheel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px=
+; margin: 16px 0 24px; font-size: 14px; }
+  .flywheel .step { background: var(--panel); border: 1px solid var(--borde=
+r); border-radius: 8px; padding: 8px 12px; }
+  .flywheel .arrow { color: var(--muted); }
+
+  ol.flow { counter-reset: flow; list-style: none; padding: 0; }
+  ol.flow li { counter-increment: flow; background: var(--panel); border: 1=
+px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bot=
+tom: 12px; position: relative; padding-left: 48px; }
+  ol.flow li::before { content: counter(flow); position: absolute; left: 14=
+px; top: 14px; width: 24px; height: 24px; border-radius: 50%; background: v=
+ar(--accent); color: #fff; font-size: 13px; font-weight: 700; display: flex=
+; align-items: center; justify-content: center; }
+  ol.flow .step-title { font-weight: 600; margin-bottom: 4px; }
+  ol.flow .step-note { color: var(--muted); font-size: 13px; margin-top: 6p=
+x; }
+
+  .scope-grid { display: grid; gap: 20px; grid-template-columns: repeat(aut=
+o-fit, minmax(280px, 1fr)); margin: 16px 0; }
+  .scope-col h3 { margin-top: 0; }
+  .scope-col.v1 ul li::marker { content: "=E2=9C=93  "; color: #6fd6a3; }
+  .scope-col.v2 ul li::marker { content: "=E2=86=92  "; color: #e0b96b; }
+  .metric-box { background: var(--panel); border: 1px solid var(--border); =
+border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px; ma=
+rgin-top: 20px; }
+
+  .diff-note { background: var(--panel); border: 1px solid var(--border); b=
+order-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; col=
+or: #cfd3d9; }
+  footer.foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid =
+var(--border); color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class=3D"wrap">
+
+  <header class=3D"hero">
+    <div class=3D"kicker">MVP Blueprint =C2=B7 September 2026 =C2=B7 standa=
+lone copy</div>
+    <h1>TechDesk AI =E2=80=94 The Junior Engineer's Companion</h1>
+    <p class=3D"subtitle">A RAG-powered reference tool for early-career IT =
+support engineers. Built for the person doing the job, not the manager auto=
+mating them away.</p>
+    <div class=3D"meta-row">
+      <span class=3D"meta-chip">=F0=9F=96=A5 Windows =C2=B7 macOS =C2=B7 Li=
+nux</span>
+      <span class=3D"meta-chip">=F0=9F=A4=96 RAG + FastAPI</span>
+      <span class=3D"meta-chip">=F0=9F=91=A4 1st &amp; 2nd Line Engineers</=
+span>
+      <span class=3D"meta-chip">=F0=9F=87=AC=F0=9F=87=A7 London / UK focus<=
+/span>
+    </div>
+  </header>
+
+  <nav class=3D"tab-nav" role=3D"tablist">
+    <button class=3D"tab-btn active" data-tab=3D"overview">Overview</button>
+    <button class=3D"tab-btn" data-tab=3D"features">Features</button>
+    <button class=3D"tab-btn" data-tab=3D"platform">Platform Coverage</butt=
+on>
+    <button class=3D"tab-btn" data-tab=3D"knowledge">Knowledge Articles</bu=
+tton>
+    <button class=3D"tab-btn" data-tab=3D"techstack">Tech Stack</button>
+    <button class=3D"tab-btn" data-tab=3D"userflow">User Flow</button>
+    <button class=3D"tab-btn" data-tab=3D"scope">MVP Scope</button>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <section class=3D"tab-panel active" id=3D"overview">
+    <h2>The Problem</h2>
+    <p class=3D"muted">What makes early IT support genuinely hard. Every ex=
+isting AI tool automates away junior work. Nothing is built to help the jun=
+ior engineer actually do the work better and grow from it.</p>
+    <div class=3D"card-list">
+      <div class=3D"card"><div class=3D"icon">=F0=9F=94=87</div><div class=
+=3D"body"><div class=3D"title">Knowledge gaps in real-time</div>User is wai=
+ting. You need an answer. You don't know where to look and can't Google eff=
+ectively under pressure.</div></div>
+      <div class=3D"card"><div class=3D"icon">=F0=9F=93=8B</div><div class=
+=3D"body"><div class=3D"title">Documentation never gets done</div>Writing K=
+B articles competes with ticket queues. It always loses. Knowledge walks ou=
+t the door with people.</div></div>
+      <div class=3D"card"><div class=3D"icon">=F0=9F=9A=A6</div><div class=
+=3D"body"><div class=3D"title">Escalation judgment is hard</div>Knowing whe=
+n to escalate, what to capture first, and how to hand off cleanly takes exp=
+erience nobody teaches you.</div></div>
+      <div class=3D"card"><div class=3D"icon">=F0=9F=97=A3</div><div class=
+=3D"body"><div class=3D"title">Communication is an untaught skill</div>Tran=
+slating technical problems into plain English while still diagnosing them i=
+s genuinely difficult and never trained.</div></div>
+      <div class=3D"card"><div class=3D"icon">=F0=9F=94=81</div><div class=
+=3D"body"><div class=3D"title">Repetition without growth</div>Solving the s=
+ame ten problems forever without a structured way to build on them. Average=
+ tenure: 2.5 years before burnout.</div></div>
+      <div class=3D"card"><div class=3D"icon">=F0=9F=A7=A9</div><div class=
+=3D"body"><div class=3D"title">Systems thinking takes time</div>New technic=
+ians fix one thing and break two others. Understanding downstream effects i=
+s only learned through experience.</div></div>
+    </div>
+
+    <h2>The Gap</h2>
+    <p class=3D"muted">Tools built for the organisation vs. tools built for=
+ the person.</p>
+    <p>Moveworks, Workativ, Freshservice =E2=80=94 all enterprise tools des=
+igned to auto-resolve tickets without a human. Nothing exists for the human=
+ trying to learn, resolve, and grow.</p>
+    <p>TechDesk AI fills that gap: RAG-powered, platform-specific, built fo=
+r the engineer on the ground.</p>
+  </section>
+
+  <!-- FEATURES -->
+  <section class=3D"tab-panel" id=3D"features">
+    <h2>Core Features</h2>
+    <p class=3D"muted">Six core capabilities, each targeting a real pain po=
+int from research.</p>
+    <div class=3D"card-list">
+      <div class=3D"card"><div class=3D"icon">=F0=9F=94=8D</div><div class=
+=3D"body"><div class=3D"title">RAG Troubleshooting Assistant <span class=3D=
+"tag v1">v1</span></div>Ask any IT issue in plain English. The RAG pipeline=
+ retrieves from a curated knowledge base of common scenarios, past resoluti=
+ons, and platform-specific runbooks =E2=80=94 and gives a structured, actio=
+nable answer. Pulls from Windows, macOS, and Linux knowledge separately.</d=
+iv></div>
+      <div class=3D"card"><div class=3D"icon">=F0=9F=9A=A6</div><div class=
+=3D"body"><div class=3D"title">Escalation Decision Guide <span class=3D"tag=
+ v1">v1</span></div>Describe a ticket. The AI scores its complexity, flags =
+escalation triggers, and pre-populates an escalation note with the diagnost=
+ic information to capture before handing off. Reduces bad escalations and i=
+mproves 2nd line handoffs.</div></div>
+      <div class=3D"card"><div class=3D"icon">=F0=9F=92=AC</div><div class=
+=3D"body"><div class=3D"title">Plain Language Translator <span class=3D"tag=
+ v1">v1</span></div>Paste a technical explanation. Get a plain-English vers=
+ion the user will actually understand. Reduces follow-up tickets caused by =
+miscommunication and builds the engineer's communication confidence over ti=
+me.</div></div>
+      <div class=3D"card"><div class=3D"icon">=F0=9F=93=8B</div><div class=
+=3D"body"><div class=3D"title">KB Article Generator <span class=3D"tag v1">=
+v1</span></div>After a ticket closes, the AI drafts a knowledge base articl=
+e from the resolution log. Engineer reviews and approves. No more documenta=
+tion never getting done. Articles feed back into the RAG knowledge base =E2=
+=80=94 a self-improving flywheel.</div></div>
+      <div class=3D"card"><div class=3D"icon">=F0=9F=8E=AF</div><div class=
+=3D"body"><div class=3D"title">Scenario Walkthroughs <span class=3D"tag v1"=
+>v1</span></div>Structured step-by-step guides for the most common 1st line=
+ scenarios =E2=80=94 VPN drops, password resets, network connectivity, prin=
+ter issues =E2=80=94 each platform-specific and annotated with what to chec=
+k first and why.</div></div>
+      <div class=3D"card"><div class=3D"icon">=F0=9F=8E=93</div><div class=
+=3D"body"><div class=3D"title">Ticket Simulation Mode <span class=3D"tag v2=
+">v2</span></div>Practice handling tickets with AI-generated scenarios. Bui=
+lds escalation judgment and troubleshooting instincts in a low-stakes envir=
+onment before facing a real frustrated user. Includes debrief and what you =
+missed.</div></div>
+    </div>
+  </section>
+
+  <!-- PLATFORM COVERAGE -->
+  <section class=3D"tab-panel" id=3D"platform">
+    <h2>Platform Coverage</h2>
+    <p class=3D"muted">Windows =C2=B7 macOS =C2=B7 Linux. Each platform get=
+s its own knowledge base, its own troubleshooting flows, and its own escala=
+tion patterns. The assistant knows which platform you're working on and res=
+ponds accordingly.</p>
+    <div class=3D"platform-grid">
+      <div class=3D"platform-card">
+        <h3>=F0=9F=AA=9F Windows</h3>
+        <div class=3D"sub">Primary Platform =C2=B7 ~70% market share</div>
+        <p class=3D"muted">The backbone of enterprise IT. Where most 1st li=
+ne issues live.</p>
+        <ul>
+          <li>Active Directory =E2=80=94 users, groups, GPO</li>
+          <li>Microsoft 365 &amp; Azure AD</li>
+          <li>Windows 10/11 troubleshooting</li>
+          <li>BitLocker &amp; encryption</li>
+          <li>Networking (DNS, DHCP, VPN)</li>
+          <li>Printer &amp; driver issues</li>
+          <li>Windows Update management</li>
+          <li>Remote Desktop &amp; access tools</li>
+          <li>Teams, Outlook, Office issues</li>
+          <li>Registry &amp; Event Viewer basics</li>
+        </ul>
+      </div>
+      <div class=3D"platform-card">
+        <h3>=F0=9F=8D=8E macOS</h3>
+        <div class=3D"sub">Secondary Platform =C2=B7 growing in enterprise<=
+/div>
+        <p class=3D"muted">Creative/design shops and growing enterprise ado=
+ption. Increasingly relevant.</p>
+        <ul>
+          <li>MDM (Jamf, Intune for Mac)</li>
+          <li>macOS common issues &amp; Finder</li>
+          <li>iCloud &amp; Apple ID problems</li>
+          <li>M365 on Mac =E2=80=94 known quirks</li>
+          <li>Keychain &amp; password issues</li>
+          <li>Mac networking &amp; VPN</li>
+          <li>System Preferences &amp; updates</li>
+          <li>Terminal basics for support</li>
+        </ul>
+      </div>
+      <div class=3D"platform-card">
+        <h3>=F0=9F=90=A7 Linux</h3>
+        <div class=3D"sub">Tertiary Platform =C2=B7 servers &amp; dev teams=
+</div>
+        <p class=3D"muted">You'll meet it on servers, dev workstations, and=
+ specialist roles. Know enough to not panic.</p>
+        <ul>
+          <li>CLI basics for support tasks</li>
+          <li>File permissions (chmod/chown)</li>
+          <li>Service management (systemctl)</li>
+          <li>Networking (ip, ss, ping, traceroute)</li>
+          <li>Log reading (journalctl, /var/log)</li>
+          <li>SSH &amp; remote access</li>
+          <li>Common distros: Ubuntu, Debian</li>
+          <li>Package management basics</li>
+        </ul>
+      </div>
+    </div>
+    <h3>=F0=9F=8C=90 Cross-platform foundations (OS-agnostic)</h3>
+    <p class=3D"muted">These topics are universal =E2=80=94 DNS doesn't car=
+e what OS is asking, phishing doesn't target only Windows users.</p>
+    <ul>
+      <li>TCP/IP fundamentals</li>
+      <li>DNS &amp; DHCP</li>
+      <li>VPN concepts</li>
+      <li>MFA &amp; Identity</li>
+      <li>Phishing &amp; social engineering</li>
+      <li>Ticket documentation</li>
+      <li>Escalation process</li>
+      <li>User communication</li>
+      <li>ITIL basics</li>
+    </ul>
+  </section>
+
+  <!-- KNOWLEDGE ARTICLES -->
+  <section class=3D"tab-panel" id=3D"knowledge">
+    <h2>Knowledge Articles</h2>
+    <p class=3D"muted">The RAG flywheel for documentation. KB articles are =
+the fuel for RAG. Right now they're hard to write, hard to find, and rot qu=
+ickly. TechDesk AI turns them into a self-sustaining loop.</p>
+
+    <h3>=F0=9F=93=9A The Knowledge Flywheel</h3>
+    <div class=3D"flywheel">
+      <div class=3D"step">=F0=9F=8E=AB Ticket resolved</div><div class=3D"a=
+rrow">=E2=86=92</div>
+      <div class=3D"step">=F0=9F=A4=96 AI drafts KB article</div><div class=
+=3D"arrow">=E2=86=92</div>
+      <div class=3D"step">=E2=9C=85 Engineer approves</div><div class=3D"ar=
+row">=E2=86=92</div>
+      <div class=3D"step">=F0=9F=93=A5 Added to RAG base</div><div class=3D=
+"arrow">=E2=86=92</div>
+      <div class=3D"step">=F0=9F=94=8D Surfaces next similar ticket</div>
+    </div>
+
+    <h3>=F0=9F=8F=97 What the AI generates</h3>
+    <ul>
+      <li>Title in plain English ("How to fix VPN dropping after 10 min")</=
+li>
+      <li>Symptoms =E2=80=94 what the user reported</li>
+      <li>Root cause =E2=80=94 what was actually wrong</li>
+      <li>Step-by-step resolution</li>
+      <li>Platform tag (Windows / macOS / Linux)</li>
+      <li>Category tags for retrieval</li>
+      <li>Related articles suggestion</li>
+    </ul>
+
+    <h3>=F0=9F=94=8D What the RAG retrieves</h3>
+    <ul>
+      <li>Past tickets with matching symptoms</li>
+      <li>Platform-specific runbooks</li>
+      <li>Vendor documentation excerpts</li>
+      <li>Escalation history for similar issues</li>
+      <li>Confidence score per result</li>
+      <li>Gap detection =E2=80=94 flags missing articles</li>
+      <li>Freshness score =E2=80=94 flags stale content</li>
+    </ul>
+
+    <h3>=F0=9F=A7=A0 Content gap detection</h3>
+    <p>When a user asks a question and no good article exists in the knowle=
+dge base, the app flags it. Over time this builds a list of the most-asked =
+unanswered questions =E2=80=94 your content roadmap, generated automaticall=
+y from real usage.</p>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class=3D"tab-panel" id=3D"techstack">
+    <h2>Tech Stack</h2>
+    <p class=3D"muted">Built on the existing <code>whoistrs</code> RAG foun=
+dation =E2=80=94 FastAPI + Chroma/Cloudflare Vectorize =E2=80=94 extended w=
+ith a purpose-built IT support knowledge base and frontend.</p>
+
+    <table>
+      <tr><th>Layer</th><th>Choices</th></tr>
+      <tr><td>Backend</td><td>FastAPI =C2=B7 Python 3.12 =C2=B7 Pydantic v2=
+ =C2=B7 Uvicorn =C2=B7 Railway</td></tr>
+      <tr><td>RAG Pipeline</td><td>Cloudflare Vectorize =C2=B7 ChromaDB =C2=
+=B7 LangChain =C2=B7 Sentence Transformers</td></tr>
+      <tr><td>LLM</td><td>Claude (Anthropic API) =C2=B7 prompt templates pe=
+r platform =C2=B7 context window management</td></tr>
+      <tr><td>Frontend</td><td>Next.js 14 =C2=B7 React =C2=B7 Tailwind CSS =
+=C2=B7 Netlify</td></tr>
+      <tr><td>KB seed content</td><td>Microsoft Learn docs =C2=B7 Apple Sup=
+port KB =C2=B7 Ubuntu Server docs =C2=B7 CompTIA A+ content =C2=B7 ITIL v4 =
+glossary =C2=B7 hand-curated scenarios</td></tr>
+      <tr><td>Security &amp; DevSecOps</td><td>OAuth 2.0 auth =C2=B7 Trivy =
+scanning =C2=B7 Docker =C2=B7 HTTPS only =C2=B7 input sanitisation</td></tr>
+    </table>
+
+    <h3>=E2=99=BB=EF=B8=8F What carries over from whoistrs</h3>
+    <p>The FastAPI backend, Chroma vectorstore setup, OAuth flow, Railway d=
+eployment, and Netlify frontend config are all directly reusable. The prima=
+ry work is seeding the IT-specific knowledge base, building the platform-aw=
+are prompt templates, and designing the frontend UX around the six core fea=
+tures.</p>
+  </section>
+
+  <!-- USER FLOW -->
+  <section class=3D"tab-panel" id=3D"userflow">
+    <h2>User Flow</h2>
+    <p class=3D"muted">A day in the life with TechDesk AI. How a junior IT =
+support engineer actually uses the tool on a real ticket.</p>
+    <ol class=3D"flow">
+      <li><div class=3D"step-title">Ticket arrives =E2=80=94 select platfor=
+m</div>Engineer opens TechDesk AI, selects the platform (Windows / macOS / =
+Linux) and pastes or types the user's reported issue.<div class=3D"step-not=
+e">=E2=9A=A1 Platform context narrows the retrieval scope immediately</div>=
+</li>
+      <li><div class=3D"step-title">RAG retrieves relevant knowledge</div>T=
+he assistant searches the knowledge base for matching symptoms, past resolu=
+tions, and runbooks. Returns ranked results with confidence scores.<div cla=
+ss=3D"step-note">=F0=9F=A4=96 RAG surfaces 3=E2=80=935 likely causes with f=
+ix steps each</div></li>
+      <li><div class=3D"step-title">Troubleshoot with guided steps</div>Eng=
+ineer follows the platform-specific walkthrough, marking steps as tried. Th=
+e AI narrows suggestions based on what did and didn't work.<div class=3D"st=
+ep-note">=F0=9F=A7=A0 Adaptive flow =E2=80=94 eliminates options as enginee=
+r eliminates causes</div></li>
+      <li><div class=3D"step-title">Need to communicate? Plain language mod=
+e</div>Before responding to the user, paste the technical explanation. Get =
+a plain-English version in the user's tone (frustrated? patient? technical?=
+)<div class=3D"step-note">=F0=9F=92=AC Reduces follow-up tickets from misco=
+mmunication</div></li>
+      <li><div class=3D"step-title">Can't resolve it? Escalation guide</div=
+>Enter the issue description. Get a complexity score, escalation recommenda=
+tion, and a pre-filled escalation note with all diagnostic steps already ca=
+ptured.<div class=3D"step-note">=F0=9F=9A=A6 Good escalations make 2nd line=
+ engineers' lives better too</div></li>
+      <li><div class=3D"step-title">Ticket closed =E2=80=94 KB article draf=
+ted</div>Once resolved, the AI drafts a KB article from the ticket log. Eng=
+ineer reviews in 60 seconds, approves, and it enters the knowledge base. Do=
+cumentation done.<div class=3D"step-note">=F0=9F=93=9A Every resolution mak=
+es the tool smarter for the next person</div></li>
+    </ol>
+  </section>
+
+  <!-- MVP SCOPE -->
+  <section class=3D"tab-panel" id=3D"scope">
+    <h2>MVP Scope</h2>
+    <p class=3D"muted">v1 vs v2 =E2=80=94 what's in, what's later. v1 is ru=
+thlessly focused: the six core features, Windows as the primary platform, c=
+urated seed content. v2 expands once v1 is validated.</p>
+
+    <div class=3D"scope-grid">
+      <div class=3D"scope-col v1">
+        <h3>=E2=9C=85 In v1 =E2=80=94 MVP</h3>
+        <ul>
+          <li>RAG troubleshooting assistant</li>
+          <li>Escalation decision guide</li>
+          <li>Plain language translator</li>
+          <li>KB article auto-draft</li>
+          <li>Common scenario walkthroughs</li>
+          <li>Windows knowledge base (primary)</li>
+          <li>macOS knowledge base (secondary)</li>
+          <li>Linux fundamentals (tertiary)</li>
+          <li>Cross-platform networking / security</li>
+          <li>Content gap detection</li>
+          <li>Platform selector UI</li>
+        </ul>
+      </div>
+      <div class=3D"scope-col v2">
+        <h3>=E2=8F=B3 v2 =E2=80=94 after validation</h3>
+        <ul>
+          <li>Ticket simulation mode (practice)</li>
+          <li>Progress tracking / skills map</li>
+          <li>Spaced repetition for knowledge gaps</li>
+          <li>Team knowledge base (shared org KB)</li>
+          <li>Ticket system integrations (ServiceNow, Jira)</li>
+          <li>Mobile app</li>
+          <li>Mentor / team lead view</li>
+          <li>Certifications guide (CompTIA A+, etc.)</li>
+          <li>Azure AD / Entra ID deep dive</li>
+          <li>Multilingual support</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class=3D"metric-box">
+      <strong>=F0=9F=8E=AF The v1 success metric</strong>
+      <p style=3D"margin-bottom:0">A junior engineer handles a ticket they'=
+ve never seen before, uses TechDesk AI to resolve or escalate it correctly,=
+ and the resolution automatically becomes knowledge for the next person. Th=
+at loop working reliably is the validation signal to expand to v2.</p>
+    </div>
+
+    <div class=3D"diff-note">
+      <strong>Note:</strong> this blueprint's own "v1" is broader than what=
+ <code>CLAUDE.md</code> calls "Phase 1" for the actual build (codename "Lor=
+e") =E2=80=94 Phase 1 is Windows-only, 4 features (no KB auto-draft, no tic=
+ket simulation), no auth, no content-gap detection, and hand-authored KB ar=
+ticles carrying a <code>verification_status</code> field instead of being A=
+I-drafted from tickets. See <code>CLAUDE.md</code> and <code>WORKFLOW.md</c=
+ode> in this repo for the current build's actual scope and status.
+    </div>
+  </section>
+
+  <footer class=3D"foot">
+    Standalone rebuild of the original Claude Artifact "TechDesk AI =E2=80=
+=94 MVP Blueprint" (saved 2026-09-18). Plain HTML/CSS/vanilla JS, no extern=
+al dependencies =E2=80=94 tabs work fully offline, unlike the original .mht=
+ml snapshot whose React-driven tabs require claude.ai's runtime.
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var buttons =3D document.querySelectorAll('.tab-btn');
+  var panels =3D document.querySelectorAll('.tab-panel');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target =3D btn.getAttribute('data-tab');
+      buttons.forEach(function (b) { b.classList.toggle('active', b =3D=3D=
+=3D btn); });
+      panels.forEach(function (p) { p.classList.toggle('active', p.id =3D=
+=3D=3D target); });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
+
+------MultipartBoundary--StandaloneBlueprint0001------
