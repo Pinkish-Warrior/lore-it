@@ -13,22 +13,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from rag.chroma_client import get_collection
+from rag.chroma_client import JSON_ENCODED_FIELDS, get_collection
 from rag.embedder import embed
 
 ARTICLES_DIR = Path(__file__).resolve().parent / "articles"
-
-# Chroma metadata values must be str/int/float/bool — these fields are
-# lists/dicts in the KA schema, so they're stored JSON-encoded and decoded
-# again wherever an article is read back (see rag/pipeline.py).
-JSON_ENCODED_FIELDS = {
-    "symptoms",
-    "environment",
-    "resolution",
-    "escalate_if",
-    "capture_before_escalating",
-    "tags",
-}
 
 
 def build_embedding_text(article: dict) -> str:

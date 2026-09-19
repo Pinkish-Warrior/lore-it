@@ -3,23 +3,31 @@ import json
 from anthropic import Anthropic
 
 from config import settings
-from rag.chroma_client import get_collection
+from rag.chroma_client import decode_metadata, get_collection
 from rag.embedder import embed_one
-from rag.prompts import TROUBLESHOOT_PROMPT
+from rag.prompts import ESCALATE_PROMPT, TRANSLATE_PROMPT, TROUBLESHOOT_PROMPT
 
 TROUBLESHOOT_MODEL = "claude-haiku-4-5-20251001"
+ESCALATE_MODEL = "claude-sonnet-5"
+TRANSLATE_MODEL = "claude-haiku-4-5-20251001"
 K = 4
 SCORE_THRESHOLD = 0.4
 
 _anthropic = Anthropic(api_key=settings.anthropic_api_key)
 
 
-def _decode_metadata(metadata: dict) -> dict:
-    decoded = dict(metadata)
-    for key in ("symptoms", "environment", "resolution", "escalate_if", "capture_before_escalating", "tags"):
-        if key in decoded and isinstance(decoded[key], str):
-            decoded[key] = json.loads(decoded[key])
-    return decoded
+def _call_claude_json(model: str, prompt: str) -> dict:
+    response = _anthropic.messages.create(
+        model=model,
+        max_tokens=1024,
+        messages=[{"role": "user", "content": prompt}],
+    )
+
+    raw_text = response.content[0].text.strip()
+    if raw_text.startswith("```"):
+        raw_text = raw_text.split("```")[1]
+        raw_text = raw_text.removeprefix("json").strip()
+    return json.loads(raw_text)
 
 
 def retrieve(query: str, platform: str = "windows") -> list[dict]:
@@ -49,7 +57,7 @@ def retrieve(query: str, platform: str = "windows") -> list[dict]:
             {
                 "article_id": doc_id,
                 "document": document,
-                "metadata": _decode_metadata(metadata),
+                "metadata": decode_metadata(metadata),
                 "score": similarity,
             }
         )
@@ -79,18 +87,7 @@ def answer_query(query: str, platform: str = "windows") -> dict:
     context = _format_context(hits)
 
     prompt = TROUBLESHOOT_PROMPT.format(context=context, query=query)
-
-    response = _anthropic.messages.create(
-        model=TROUBLESHOOT_MODEL,
-        max_tokens=1024,
-        messages=[{"role": "user", "content": prompt}],
-    )
-
-    raw_text = response.content[0].text.strip()
-    if raw_text.startswith("```"):
-        raw_text = raw_text.split("```")[1]
-        raw_text = raw_text.removeprefix("json").strip()
-    parsed = json.loads(raw_text)
+    parsed = _call_claude_json(TROUBLESHOOT_MODEL, prompt)
 
     parsed["sources"] = [
         {
@@ -109,3 +106,14 @@ def answer_query(query: str, platform: str = "windows") -> dict:
         parsed["note"] = f"{warning} {parsed['note']}" if parsed.get("note") else warning
 
     return parsed
+
+
+def escalate_ticket(description: str, steps_tried: list[str]) -> dict:
+    steps_text = "\n".join(f"- {step}" for step in steps_tried) if steps_tried else "(none)"
+    prompt = ESCALATE_PROMPT.format(description=description, steps_tried=steps_text)
+    return _call_claude_json(ESCALATE_MODEL, prompt)
+
+
+def translate_text(technical_text: str, tone: str) -> dict:
+    prompt = TRANSLATE_PROMPT.format(technical_text=technical_text, tone=tone)
+    return _call_claude_json(TRANSLATE_MODEL, prompt)
