@@ -108,7 +108,9 @@ Tracking against the build order in `CLAUDE.md` and the scope in `PROMPT.md`.
 | 6 | `/api/escalate` | ✅ Done — live-verified against Claude Sonnet 5 |
 | 7 | `/api/translate` | ✅ Done — live-verified against Claude Haiku 4.5 |
 | 8 | `/api/scenarios`, `/api/scenarios/{id}` | ✅ Done — served from ChromaDB metadata, no LLM call |
-| 9 | Frontend (Next.js) | ⬜ Not started — backend is now fully built and verified; next up |
+| 9 | Frontend (Next.js) | 🔄 Built, not visually verified — see note below |
+
+**Frontend status note (2026-09-19):** all pages/components from CLAUDE.md's repo structure are written — home, troubleshoot, escalate, translate, scenarios (list + detail). `npx tsc --noEmit` and `next build` both pass clean. Never confirmed in an actual browser: the session's Chrome ran on a different device (the MacBook Air) than the dev servers (the iMac), and cross-device access failed with `Connection reset by peer` — most likely this machine's Norton/Symantec firewall resetting inbound connections rather than a code issue. Test locally on the iMac itself (`cd frontend && npm run dev`, open `localhost:3000`) before trusting the UI actually renders correctly.
 
 ## 5. Known deviations from the original CLAUDE.md spec
 
