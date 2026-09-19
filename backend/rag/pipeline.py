@@ -23,7 +23,9 @@ def _call_claude_json(model: str, prompt: str) -> dict:
         messages=[{"role": "user", "content": prompt}],
     )
 
-    raw_text = response.content[0].text.strip()
+    # Some models (observed with Sonnet 5) return multiple content blocks,
+    # including text blocks with text=None — join only the real text parts.
+    raw_text = "".join(block.text for block in response.content if getattr(block, "text", None)).strip()
     if raw_text.startswith("```"):
         raw_text = raw_text.split("```")[1]
         raw_text = raw_text.removeprefix("json").strip()

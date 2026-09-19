@@ -104,11 +104,11 @@ Tracking against the build order in `CLAUDE.md` and the scope in `PROMPT.md`.
 | 3 | ChromaDB client + `lore-kb-windows` collection | ✅ Done |
 | 4 | `kb/seed.py` ingestion | ✅ Done |
 | 5 | RAG pipeline validated end-to-end (`/api/query`) | ✅ Done — see §2 |
-| — | KA articles 1–25 written (`unverified`) | 🔄 In progress (2 done by hand, 23 delegated to a background agent) |
-| 6 | `/api/escalate` | ⬜ Not started |
-| 7 | `/api/translate` | ⬜ Not started |
-| 8 | `/api/scenarios`, `/api/scenarios/{id}` | ⬜ Not started |
-| 9 | Frontend (Next.js) | ⬜ Not started — blocked by design until RAG loop passed (now unblocked) |
+| — | KA articles 1–25 written (`unverified`) | ✅ Done — all 25 written and seeded |
+| 6 | `/api/escalate` | ✅ Done — live-verified against Claude Sonnet 5 |
+| 7 | `/api/translate` | ✅ Done — live-verified against Claude Haiku 4.5 |
+| 8 | `/api/scenarios`, `/api/scenarios/{id}` | ✅ Done — served from ChromaDB metadata, no LLM call |
+| 9 | Frontend (Next.js) | ⬜ Not started — backend is now fully built and verified; next up |
 
 ## 5. Known deviations from the original CLAUDE.md spec
 
@@ -118,3 +118,4 @@ These were flagged and resolved during the build — kept here as a quick index,
 - **Seed embedding text**: richer than the original spec (adds resolution steps + escalate_if, not just title/symptoms/root_cause).
 - **LLM model IDs**: `claude-3-5-haiku-20241022` / `claude-3-5-sonnet-20241022` were retired; swapped to `claude-haiku-4-5-20251001` / `claude-sonnet-5`.
 - **Verification status**: new field not in the original schema, added to track sketch-vs-tested KA articles.
+- **Claude Sonnet 5 multi-block responses**: unlike Haiku (single text block), Sonnet 5 was observed returning two content blocks, the first with `text=None`. `_call_claude_json` in `rag/pipeline.py` now joins all non-null text blocks instead of assuming `response.content[0]` holds everything — fixed 2026-09-19 after `/api/escalate` failed with `'NoneType' object has no attribute 'strip'`.
