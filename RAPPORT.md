@@ -12,24 +12,24 @@ Written: 2026-09-19, end of session (backend fully built and verified; frontend 
 |---|---|
 | Backend — all 4 routes (`query`, `escalate`, `translate`, `scenarios`) | ✅ Built and live-verified against the real Anthropic API |
 | 25 KA articles | ✅ Written, seeded into ChromaDB (all `unverified` — none tested on a real Windows device yet) |
-| Frontend — home, troubleshoot, escalate, translate, scenarios (list + detail) | 🔄 Fully written. `tsc --noEmit` and `next build` both pass clean. **Never confirmed in an actual browser.** |
+| Frontend — home, troubleshoot, escalate, translate, scenarios (list + detail) | 🔄 Confirmed in-browser on the iMac (2026-09-20): all 4 pages navigate and render correctly in both light and dark mode. **Functional submission not yet confirmed** — no one has actually typed a query/ticket/text into a form and watched the real response render in the UI (only that the underlying `/api/*` endpoints return correct data — see §2). |
 
 See `WORKFLOW.md` §4 for the full build-order checklist.
 
-## 2. The one thing to do first: verify the frontend actually works
+## 2. Frontend browser verification — status as of 2026-09-20
 
-This session's browser (claude-in-chrome) ran on the MacBook Air, not the iMac where the dev servers run. Cross-device access failed with `Connection reset by peer` — most likely this Mac's Norton/Symantec firewall resetting inbound connections, not a code issue (macOS's own Application Firewall was confirmed working after allow-listing Python and Node; Norton sits on top of that and wasn't touched).
-
-**If you're reading this on the iMac itself**, this problem doesn't apply — just run both servers and open `localhost:3000` directly:
+The MacBook Air / iMac cross-device networking problem from 2026-09-19 (claude-in-chrome on the Air couldn't reach the iMac's dev servers, `Connection reset by peer`) is moot once you're working directly on the iMac — confirmed this session: both servers reachable and working fine from `localhost` on the iMac itself.
 
 ```bash
 cd backend && source venv/bin/activate && uvicorn main:app --port 8000
 cd frontend && npm run dev
 ```
 
-Then click through the golden path for real: home → troubleshoot a query → escalate a ticket → translate some jargon → browse scenarios → open one scenario detail. Nothing about the actual UI rendering, layout, or interactivity has been confirmed — only that it compiles.
+**Confirmed this session:** all 4 pages (home, troubleshoot, escalate, translate, scenarios) navigate correctly; light mode and dark mode both checked and look fine (no in-app toggle in Phase 1 — override via Chrome DevTools' Rendering panel → "Emulate CSS media feature prefers-color-scheme", or macOS System Settings → Appearance, to check one without the other). All 4 `/api/*` endpoints independently verified via curl to return correct, well-formed data matching CLAUDE.md's documented contracts (including the `{error, code}` shape on a 404).
 
-**Do not run `npm run build` while `npm run dev` is also running against the same `.next` folder** — it corrupts the dev server's webpack module cache and throws `TypeError: __webpack_modules__[moduleId] is not a function` on every route until you `rm -rf .next` and restart `npm run dev`. Hit this once already this session.
+**Still not confirmed — the actual remaining gap:** functional submission through the UI itself. No one has typed a real query/ticket/text into a form on this iMac and watched the live response render — only that the API layer behind it is correct. Client-side concerns (response parsing, loading states, error display, `AnswerBlock`/`EscalationNote` rendering) are unverified. This is the next thing to do before calling the frontend fully validated.
+
+**Do not run `npm run build` while `npm run dev` is also running against the same `.next` folder** — it corrupts the dev server's webpack module cache and throws `TypeError: __webpack_modules__[moduleId] is not a function` on every route until you `rm -rf .next` and restart `npm run dev`. Hit this again this session too — a corrupted dev server was found still running on port 3000 from an earlier, unrelated session; killed it and did a clean `rm -rf .next` + restart before continuing.
 
 ## 3. Gotchas fixed this session — don't rediscover these
 
