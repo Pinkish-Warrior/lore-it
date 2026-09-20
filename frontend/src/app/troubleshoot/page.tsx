@@ -31,13 +31,13 @@ export default function TroubleshootPage() {
       <div className="mb-6">
         <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Troubleshoot</h1>
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          Describe what the user is reporting, in your own words.
+          Summarize the ticket as you would for a colleague — not just what the user said.
         </p>
       </div>
 
       <div className="mb-6">
         <QueryInput
-          label="Query"
+          label="Ticket summary"
           placeholder="e.g. user can't log in to Microsoft 365, says password is wrong"
           value={query}
           onChange={setQuery}

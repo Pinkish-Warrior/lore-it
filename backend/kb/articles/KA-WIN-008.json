@@ -9,8 +9,9 @@
   "symptoms": [
     "My computer is really slow today",
     "Everything takes forever to open",
-    "The laptop fan is loud and it's lagging",
-    "It froze for a while and then caught up all at once"
+    "The laptop fan is loud and everything feels sluggish or laggy",
+    "It freezes or becomes unresponsive for a while — a sign of slow performance — then suddenly catches up and responds to everything at once",
+    "The computer is sluggish and slow to respond, especially if it hasn't been restarted in a while"
   ],
   "environment": {
     "os": "Windows 10 / Windows 11",

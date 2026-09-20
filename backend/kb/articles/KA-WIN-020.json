@@ -8,7 +8,7 @@
   "title": "Wi-Fi connected but no internet — DNS / proxy",
   "symptoms": [
     "It says I'm connected to Wi-Fi but websites won't load",
-    "Some websites work but others don't",
+    "Some websites load fine but others won't load at all or hang — not a full internet outage",
     "I can access some company apps but not general internet sites",
     "Browser says 'This site can't be reached' or 'DNS_PROBE_FINISHED'"
   ],
