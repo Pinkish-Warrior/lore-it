@@ -11,7 +11,7 @@ TROUBLESHOOT_MODEL = "claude-haiku-4-5-20251001"
 ESCALATE_MODEL = "claude-sonnet-5"
 TRANSLATE_MODEL = "claude-haiku-4-5-20251001"
 K = 4
-SCORE_THRESHOLD = 0.4
+SCORE_THRESHOLD = 0.35
 
 _anthropic = Anthropic(api_key=settings.anthropic_api_key)
 

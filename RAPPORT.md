@@ -51,3 +51,28 @@ Per CLAUDE.md's build order, everything through step 9 (frontend) is done once t
 
 - Actually verifying a few KA articles on a real Windows/M365 environment and flipping their `verification_status` to `"verified"` (then re-run `python backend/kb/seed.py`) — right now all 25 are `unverified` and every `/api/query` response carries a caution note because of it.
 - Deploying: Railway (backend) + Netlify (frontend) configs already exist (`Dockerfile`, `netlify.toml`) but have never been used.
+
+## 6. Known limitation — RAG retrieval threshold tuning debt
+
+Written: 2026-09-20, after the first real browser-tested query ("black screen troubleshooting") came back low-confidence/no-match despite a genuinely relevant article existing in the KB.
+
+**What happened:** `SCORE_THRESHOLD` in `backend/rag/pipeline.py` was `0.4`. KA-WIN-023 ("Laptop won't turn on / power issue") has "The screen stays black even though the power light is on" as a listed symptom, but scored cosine similarity 0.3772 against that query — just under the cutoff, so it got filtered and the user got a generic escalate-elsewhere fallback instead of a real answer.
+
+**Fix applied this session:** lowered `SCORE_THRESHOLD` to `0.35` (also updated in `CLAUDE.md`'s Retrieval config section). Verified against the black-screen query, then stress-tested against all 25 articles by querying each article's own `symptoms` list (100 queries total, `K=4` matching production):
+
+| Metric | at 0.4 (old) | at 0.35 (new) |
+|---|---|---|
+| Queries where correct article sat in top-4 but got filtered out entirely | 7/100 | 3/100 |
+| Queries where a *wrong* article also got admitted alongside the correct one | 31/100 | 49/100 |
+
+The correct article never lost its top rank to a wrong one in any test — the tradeoff is real but bounded: fewer false "no match" responses, at the cost of more queries (mostly in the Identity & Access cluster — password reset, lockout, MFA, conditional access all share vocabulary) carrying an extra, weaker secondary source into the LLM's context. Net judged worth it, but 0.35 is still a hand-picked number, not a properly tuned one.
+
+**Still broken even at 0.35** (threshold alone can't fix these — the underlying symptom phrasing is too far from likely real queries):
+- `KA-WIN-008` (slow PC): "the laptop fan is loud and it's lagging" (sim 0.29); "it froze for a while and then caught up all at once" doesn't even make the top-4.
+- `KA-WIN-020` (Wi-Fi/DNS): "some websites work but others don't" (sim 0.29).
+
+**Next steps when picking this back up:**
+1. Turn the 100-query sweep into a real regression test (e.g. `backend/tests/test_retrieval.py`) that reports precision/recall across threshold values, instead of relying on a one-off manual check.
+2. Fix KA-WIN-008 and KA-WIN-020 at the source — reword/expand their `symptoms` fields to be closer to how a real engineer would phrase the complaint, then re-run `seed.py`. This is the right fix for those two, not a lower threshold (which would just import more noise elsewhere).
+3. Consider a lightweight reranker or a per-category threshold for the Identity & Access cluster specifically, since that's where nearly all the cross-contamination concentrates. `CLAUDE.md`'s retrieval config already has `rerank = False` flagged as a Phase 1 simplification, not a permanent decision.
+4. Real tuning eventually wants actual engineer query logs rather than the KB's own symptom text as a synthetic benchmark — consistent with CLAUDE.md's Phase 2 plan to build from real usage data.
