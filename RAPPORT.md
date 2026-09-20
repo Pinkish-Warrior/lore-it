@@ -67,12 +67,26 @@ Written: 2026-09-20, after the first real browser-tested query ("black screen tr
 
 The correct article never lost its top rank to a wrong one in any test — the tradeoff is real but bounded: fewer false "no match" responses, at the cost of more queries (mostly in the Identity & Access cluster — password reset, lockout, MFA, conditional access all share vocabulary) carrying an extra, weaker secondary source into the LLM's context. Net judged worth it, but 0.35 is still a hand-picked number, not a properly tuned one.
 
-**Still broken even at 0.35** (threshold alone can't fix these — the underlying symptom phrasing is too far from likely real queries):
-- `KA-WIN-008` (slow PC): "the laptop fan is loud and it's lagging" (sim 0.29); "it froze for a while and then caught up all at once" doesn't even make the top-4.
-- `KA-WIN-020` (Wi-Fi/DNS): "some websites work but others don't" (sim 0.29).
+**Was broken at 0.35, fixed same session:** `KA-WIN-008` (slow PC) and `KA-WIN-020` (Wi-Fi/DNS) each had one symptom bullet too short/generic to retrieve reliably (0.25–0.34 cosine, below threshold; one case didn't even make the top-4). Reworded both to reuse each article's own `root_cause` vocabulary (commit `a0c7313`) — full 25-article KB self-test now retrieves **101/101** listed symptoms correctly (was 97/100). `seed.py` re-run, no backend restart needed (persistent Chroma client, not cached).
+
+### 6a. The bigger finding: query register, not just wording
+
+Written: 2026-09-20, same session, after the KB rewording only partially closed the gap on *paraphrased* (non-verbatim) versions of the same complaints.
+
+Testing kept using raw end-user colloquial phrasing ("the laptop fan is loud and it's lagging") as a stand-in for real `/api/query` input — but that's the wrong persona. Lore's actual user is the support engineer summarizing a ticket, not the end user typing directly (per CLAUDE.md's own two Phase 1 personas, and its `/api/query` example: `"User says they can't log in to Microsoft 365 — password not working"` — a ticket-style gloss, not verbatim speech). The KB's `symptoms` field is deliberately end-user verbatim (that's its documented job per `docs/ka-template.html` — helping the engineer recognize what the user said), so it was never a good proxy for what should be typed into the search box.
+
+Rephrasing the same three complaints as an engineer actually would:
+
+| Query | Raw colloquial | Engineer ticket-style |
+|---|---|---|
+| slow PC / freeze-then-catch-up | 0.32 (filtered, wrong top match) | 0.52 (admitted, correct) |
+| slow PC / fan noise | 0.25–0.30 (filtered) | 0.47 (admitted, correct) |
+| intermittent site loading | 0.25 (filtered) | 0.58 (admitted, correct) |
+
+Register affects retrieval score more than the threshold or KB wording ever could. **Fix applied (commit `a0c7313`):** nudged `frontend/src/app/troubleshoot/page.tsx` copy toward ticket-summary framing — label changed `"Query"` → `"Ticket summary"`, subtitle changed to *"Summarize the ticket as you would for a colleague — not just what the user said."* Deliberately the simplest option (two lines of copy, no backend change) over the alternative considered (an LLM query-normalization/rewrite step before embedding) — that remains the natural next step if the UI nudge proves insufficient in practice, since engineers under time pressure may still type tersely regardless of labeling.
 
 **Next steps when picking this back up:**
-1. Turn the 100-query sweep into a real regression test (e.g. `backend/tests/test_retrieval.py`) that reports precision/recall across threshold values, instead of relying on a one-off manual check.
-2. Fix KA-WIN-008 and KA-WIN-020 at the source — reword/expand their `symptoms` fields to be closer to how a real engineer would phrase the complaint, then re-run `seed.py`. This is the right fix for those two, not a lower threshold (which would just import more noise elsewhere).
+1. Turn the 100+-query sweep into a real regression test (e.g. `backend/tests/test_retrieval.py`) that reports precision/recall across threshold values, instead of relying on a one-off manual check.
+2. If terse queries still show up in real usage despite the UI nudge, add a query-normalization step (cheap Haiku call rewriting input to ticket-style phrasing before embedding) — the more complete fix, deliberately deferred for now to keep Phase 1 simple.
 3. Consider a lightweight reranker or a per-category threshold for the Identity & Access cluster specifically, since that's where nearly all the cross-contamination concentrates. `CLAUDE.md`'s retrieval config already has `rerank = False` flagged as a Phase 1 simplification, not a permanent decision.
-4. Real tuning eventually wants actual engineer query logs rather than the KB's own symptom text as a synthetic benchmark — consistent with CLAUDE.md's Phase 2 plan to build from real usage data.
+4. Real tuning eventually wants actual engineer query logs rather than synthetic benchmark text (KB symptoms *or* my own hand-written ticket-style examples) — consistent with CLAUDE.md's Phase 2 plan to build from real usage data.
