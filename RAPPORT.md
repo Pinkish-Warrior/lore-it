@@ -41,7 +41,7 @@ cd frontend && npm run dev
 
 ## 4. Git state
 
-6 local commits ahead of `origin/main`, **nothing pushed**. Run `git log --oneline -8` to see them; nothing destructive was done, just ordinary feature commits plus the fixes above.
+All commits through this session are pushed to `origin/main` — working tree clean as of 2026-09-20. Run `git log --oneline -15` for the full recent history.
 
 One long-standing untracked file, never touched or asked about: `docs/TechDesk AI — MVP Blueprint (standalone).mhtml`. Leave it alone unless the user says otherwise.
 
@@ -50,7 +50,7 @@ One long-standing untracked file, never touched or asked about: `docs/TechDesk A
 Per CLAUDE.md's build order, everything through step 9 (frontend) is done once the browser check above passes. From there it's polish/scope work, not architecture — nothing else is blocked. Good candidates:
 
 - Actually verifying a few KA articles on a real Windows/M365 environment and flipping their `verification_status` to `"verified"` (then re-run `python backend/kb/seed.py`) — right now all 25 are `unverified` and every `/api/query` response carries a caution note because of it.
-- Deploying: Railway (backend) + Netlify (frontend) configs already exist (`Dockerfile`, `netlify.toml`) but have never been used.
+- Deploying: Netlify (frontend) config exists (`netlify.toml`), never used. Backend deployment is **in progress** — see §7 below for exactly where it was left off.
 
 ## 6. Known limitation — RAG retrieval threshold tuning debt
 
@@ -86,7 +86,25 @@ Rephrasing the same three complaints as an engineer actually would:
 Register affects retrieval score more than the threshold or KB wording ever could. **Fix applied (commit `a0c7313`):** nudged `frontend/src/app/troubleshoot/page.tsx` copy toward ticket-summary framing — label changed `"Query"` → `"Ticket summary"`, subtitle changed to *"Summarize the ticket as you would for a colleague — not just what the user said."* Deliberately the simplest option (two lines of copy, no backend change) over the alternative considered (an LLM query-normalization/rewrite step before embedding) — that remains the natural next step if the UI nudge proves insufficient in practice, since engineers under time pressure may still type tersely regardless of labeling.
 
 **Next steps when picking this back up:**
-1. Turn the 100+-query sweep into a real regression test (e.g. `backend/tests/test_retrieval.py`) that reports precision/recall across threshold values, instead of relying on a one-off manual check.
+1. ~~Turn the 100+-query sweep into a real regression test~~ — done: `backend/tests/test_retrieval.py` (commit `5105abe`).
 2. If terse queries still show up in real usage despite the UI nudge, add a query-normalization step (cheap Haiku call rewriting input to ticket-style phrasing before embedding) — the more complete fix, deliberately deferred for now to keep Phase 1 simple.
 3. Consider a lightweight reranker or a per-category threshold for the Identity & Access cluster specifically, since that's where nearly all the cross-contamination concentrates. `CLAUDE.md`'s retrieval config already has `rerank = False` flagged as a Phase 1 simplification, not a permanent decision.
 4. Real tuning eventually wants actual engineer query logs rather than synthetic benchmark text (KB symptoms *or* my own hand-written ticket-style examples) — consistent with CLAUDE.md's Phase 2 plan to build from real usage data.
+
+## 7. Backend deployment — in progress, pick up here
+
+Written: 2026-09-20, end of session (tired, stopping mid-setup — Railway project exists, not yet configured/deployed).
+
+**What's done:**
+- `backend/Procfile` added: `web: python kb/seed.py && uvicorn main:app --host 0.0.0.0 --port $PORT` — re-seeds ChromaDB on every startup since `chroma_data/` is gitignored/ephemeral (no persistent volume — deliberate simplicity call for a time-boxed deploy, see `CLAUDE.md`'s Deployment section for the full reasoning and upgrade path).
+- Decided: **Railway Nixpacks auto-build, no Dockerfile** — one was never actually written despite older docs implying it existed; corrected in `CLAUDE.md`.
+- Both documented in `CLAUDE.md`'s Deployment section (commit `318cd23`), pushed.
+- A Railway project/space named **`lore-it`** already exists — created from a different device than the iMac (worth continuing on the same device next time to avoid split context between machine and dashboard state).
+
+**What's NOT done yet (exactly where we stopped):**
+- Service **Root Directory** not yet confirmed set to `backend` (plain path, no `/`, no glob) — was mid-conversation clarifying this vs. the separate **Watch Paths** field (`backend/**`, glob syntax, different field, different purpose — don't confuse the two).
+- No environment variables set yet: `ANTHROPIC_API_KEY` (your real key), `CHROMA_PATH=./chroma_data`, `CHROMA_COLLECTION=lore-kb-windows`, `ALLOWED_ORIGINS=http://localhost:3000` (placeholder until Netlify's deployed — update once it is). Don't set `PORT` — Railway injects it, `Procfile` already reads `$PORT`.
+- No deploy has been triggered yet.
+- Once live: check `https://<railway-url>/health` for `{"status":"ok"}`, then reasonable first build will be slower than usual (`sentence-transformers`/`torch` install + first ChromaDB seed).
+
+**Also worth knowing when picking back up:** the frontend on this iMac is currently running as a **production build** (`npm run start`, port 3000) rather than `npm run dev` — swapped earlier this session as a workaround for a browser-automation tooling issue unrelated to the app itself. Switch back to `npm run dev` if doing more frontend editing; leave as-is if just continuing the Railway deploy.
