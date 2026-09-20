@@ -83,8 +83,16 @@ TypeScript
 ```
 Railway     — backend (FastAPI)
 Netlify     — frontend (Next.js)
-Docker      — backend containerisation
 ```
+
+> **Updated 2026-09-20:** backend containerization is **Railway's Nixpacks auto-build**, not a committed `Dockerfile` — none was ever actually written despite earlier planning docs implying one existed. Nixpacks builds straight from `requirements.txt`; the start command lives in `backend/Procfile`:
+> ```
+> web: python kb/seed.py && uvicorn main:app --host 0.0.0.0 --port $PORT
+> ```
+> **ChromaDB persistence: re-seed on every startup, not a persistent volume.** `chroma_data/` is gitignored and the container filesystem is ephemeral, so `kb/seed.py` re-runs on every deploy/restart before `uvicorn` starts. Chosen for simplicity within a time-boxed deploy — 25 articles re-embed in roughly a minute, which is an acceptable startup cost for Phase 1's traffic. A Railway persistent volume (seed once, mount `chroma_data/` across restarts) is the natural upgrade if startup time or embedding-cost-per-restart becomes a real problem — not done because it adds real setup/debugging time for a benefit Phase 1 doesn't need yet.
+> One more real cost of re-seeding every restart: `sentence-transformers` also re-downloads/loads the `all-MiniLM-L6-v2` model from the Hugging Face hub each time (no build-time pre-warming step exists), compounding the same restart-latency tradeoff. Same reasoning applies — acceptable for now, first thing to fix if it becomes a real pain point.
+>
+> If revisiting this: a `Dockerfile` matching the originally planned stack is still a reasonable thing to add later (more control over the exact build), but wasn't necessary to actually get deployed.
 
 ### Reused from whoistrs project
 The FastAPI project structure, ChromaDB setup, Railway deployment config, Uvicorn startup, and Netlify `next.config.js` / `netlify.toml` are directly reusable. The primary new work is:
@@ -104,7 +112,7 @@ lore/
 ├── .gitignore
 │
 ├── backend/
-│   ├── Dockerfile
+│   ├── Procfile                ← Railway/Nixpacks start command (no Dockerfile — see Deployment section)
 │   ├── requirements.txt
 │   ├── main.py                ← FastAPI app entry point
 │   ├── config.py              ← env vars, settings
