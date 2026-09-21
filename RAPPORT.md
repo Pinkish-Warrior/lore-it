@@ -110,8 +110,26 @@ Written: 2026-09-21, end of session.
 Two things left, both real chunks of work (not quick):
 
 1. **Deploy frontend to Netlify.** `frontend/netlify.toml` exists, never used. When deploying, set `NEXT_PUBLIC_API_URL=https://lore-it-production.up.railway.app` as a **Netlify dashboard env var** — not a repo file change; `frontend/.env.example`/`.env.local` correctly stay at `localhost:8000` for local dev and don't need touching. Once Netlify's URL is known, also update `backend`'s `ALLOWED_ORIGINS` on Railway if the actual Netlify domain differs from the `https://lore.netlify.app` placeholder already set.
-2. **Confirm functional UI submission** (still the real remaining gap per §2 above) — type a real query/ticket/text into each of the 4 pages on the iMac and watch the live response render, not just that the API layer is correct.
+2. **Confirm functional UI submission** (still the real remaining gap per §2 above) — type a real query/ticket/text into each of the 4 pages **on the iMac itself**, not from the Air. See §9 below for why.
 
 No architecture decisions pending, nothing blocked — just these two.
+
+## 9. Air → iMac dev-server networking still broken — do the functional check locally
+
+Written: 2026-09-21. Attempted the functional UI submission check this session with the dev servers running on the iMac and the browser on the Air (via claude-in-chrome and directly in the user's own Chrome). Confirmed still broken, same symptom family as the 2026-09-19 note in §2 ("Connection reset by peer").
+
+**What was tried, all failed with `ERR_EMPTY_RESPONSE`:**
+- `http://100.69.31.119:3000` (Tailscale IP — confirmed current via `tailscale ip -4`)
+- `http://100.69.31.119:3001`
+- `http://192.168.1.138:3000` (plain LAN IP, same Wi-Fi)
+
+**Confirmed NOT the problem (ruled out this session):**
+- Server binding — `node` listens on `*:3000` (all interfaces, IPv6), not just loopback.
+- Local reachability — `curl` from the iMac itself to both its own LAN IP and Tailscale IP returned `HTTP 200` on both.
+- macOS Application Firewall — explicitly has `node` set to "Allow incoming connections" (checked via `socketfilterfw --listapps`).
+
+So the block is somewhere in the path between the two devices, not the app or the obvious firewall rule. Untried: whether other apps/ports reach the iMac from the Air right now at all (would confirm if this is Lore-specific or a general connectivity issue), and deeper network debugging (e.g. `tcpdump` on the iMac while attempting the connection from the Air, or checking a stricter firewall mode / pf rules beyond the per-app Application Firewall).
+
+**Workaround in place:** do this kind of testing directly on the iMac (open the browser there) rather than through the Air or through claude-in-chrome cross-device. Revisit the actual cross-device fix only if remote access becomes a recurring need — not blocking anything right now.
 
 **Also worth knowing when picking back up:** the frontend on this iMac is currently running as a **production build** (`npm run start`, port 3000) rather than `npm run dev` — swapped earlier this session as a workaround for a browser-automation tooling issue unrelated to the app itself. Switch back to `npm run dev` if doing more frontend editing; leave as-is if just continuing the Railway deploy.
