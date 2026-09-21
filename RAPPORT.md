@@ -91,20 +91,18 @@ Register affects retrieval score more than the threshold or KB wording ever coul
 3. Consider a lightweight reranker or a per-category threshold for the Identity & Access cluster specifically, since that's where nearly all the cross-contamination concentrates. `CLAUDE.md`'s retrieval config already has `rerank = False` flagged as a Phase 1 simplification, not a permanent decision.
 4. Real tuning eventually wants actual engineer query logs rather than synthetic benchmark text (KB symptoms *or* my own hand-written ticket-style examples) — consistent with CLAUDE.md's Phase 2 plan to build from real usage data.
 
-## 7. Backend deployment — in progress, pick up here
+## 7. Backend deployment — done
 
-Written: 2026-09-20, end of session (tired, stopping mid-setup — Railway project exists, not yet configured/deployed).
+Written: 2026-09-20 (setup), completed 2026-09-21.
 
 **What's done:**
 - `backend/Procfile` added: `web: python kb/seed.py && uvicorn main:app --host 0.0.0.0 --port $PORT` — re-seeds ChromaDB on every startup since `chroma_data/` is gitignored/ephemeral (no persistent volume — deliberate simplicity call for a time-boxed deploy, see `CLAUDE.md`'s Deployment section for the full reasoning and upgrade path).
 - Decided: **Railway Nixpacks auto-build, no Dockerfile** — one was never actually written despite older docs implying it existed; corrected in `CLAUDE.md`.
 - Both documented in `CLAUDE.md`'s Deployment section (commit `318cd23`), pushed.
-- A Railway project/space named **`lore-it`** already exists — created from a different device than the iMac (worth continuing on the same device next time to avoid split context between machine and dashboard state).
+- Railway project **`lore-it`**: Root Directory set to `/backend`; env vars set (`ANTHROPIC_API_KEY`, `CHROMA_PATH=./chroma_data`, `CHROMA_COLLECTION=lore-kb-windows`, `ALLOWED_ORIGINS=http://localhost:3000,https://lore.netlify.app`); build succeeded via Nixpacks; public domain generated (target port 8080, matches `$PORT`).
+- **Live at `https://lore-it-production.up.railway.app`** — `/health` verified returning `{"status":"ok"}` (2026-09-21).
+- Note: Watch Paths field still had a plain `backend` pattern rather than glob syntax (`backend/**`) — flagged during setup but not confirmed fixed; worth checking if future backend-only commits fail to trigger redeploys.
 
-**What's NOT done yet (exactly where we stopped):**
-- Service **Root Directory** not yet confirmed set to `backend` (plain path, no `/`, no glob) — was mid-conversation clarifying this vs. the separate **Watch Paths** field (`backend/**`, glob syntax, different field, different purpose — don't confuse the two).
-- No environment variables set yet: `ANTHROPIC_API_KEY` (your real key), `CHROMA_PATH=./chroma_data`, `CHROMA_COLLECTION=lore-kb-windows`, `ALLOWED_ORIGINS=http://localhost:3000` (placeholder until Netlify's deployed — update once it is). Don't set `PORT` — Railway injects it, `Procfile` already reads `$PORT`.
-- No deploy has been triggered yet.
-- Once live: check `https://<railway-url>/health` for `{"status":"ok"}`, then reasonable first build will be slower than usual (`sentence-transformers`/`torch` install + first ChromaDB seed).
+**Next:** frontend still needs deploying to Netlify (`netlify.toml` exists, never used) and pointing at this Railway URL via `NEXT_PUBLIC_API_URL`.
 
 **Also worth knowing when picking back up:** the frontend on this iMac is currently running as a **production build** (`npm run start`, port 3000) rather than `npm run dev` — swapped earlier this session as a workaround for a browser-automation tooling issue unrelated to the app itself. Switch back to `npm run dev` if doing more frontend editing; leave as-is if just continuing the Railway deploy.
