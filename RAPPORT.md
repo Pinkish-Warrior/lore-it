@@ -101,8 +101,17 @@ Written: 2026-09-20 (setup), completed 2026-09-21.
 - Both documented in `CLAUDE.md`'s Deployment section (commit `318cd23`), pushed.
 - Railway project **`lore-it`**: Root Directory set to `/backend`; env vars set (`ANTHROPIC_API_KEY`, `CHROMA_PATH=./chroma_data`, `CHROMA_COLLECTION=lore-kb-windows`, `ALLOWED_ORIGINS=http://localhost:3000,https://lore.netlify.app`); build succeeded via Nixpacks; public domain generated (target port 8080, matches `$PORT`).
 - **Live at `https://lore-it-production.up.railway.app`** — `/health` verified returning `{"status":"ok"}` (2026-09-21).
-- Note: Watch Paths field still had a plain `backend` pattern rather than glob syntax (`backend/**`) — flagged during setup but not confirmed fixed; worth checking if future backend-only commits fail to trigger redeploys.
+- Watch Paths fixed to glob syntax `backend/**` (was a plain `backend` pattern) — confirmed 2026-09-21.
 
-**Next:** frontend still needs deploying to Netlify (`netlify.toml` exists, never used) and pointing at this Railway URL via `NEXT_PUBLIC_API_URL`.
+## 8. Next session — pick up here
+
+Written: 2026-09-21, end of session.
+
+Two things left, both real chunks of work (not quick):
+
+1. **Deploy frontend to Netlify.** `frontend/netlify.toml` exists, never used. When deploying, set `NEXT_PUBLIC_API_URL=https://lore-it-production.up.railway.app` as a **Netlify dashboard env var** — not a repo file change; `frontend/.env.example`/`.env.local` correctly stay at `localhost:8000` for local dev and don't need touching. Once Netlify's URL is known, also update `backend`'s `ALLOWED_ORIGINS` on Railway if the actual Netlify domain differs from the `https://lore.netlify.app` placeholder already set.
+2. **Confirm functional UI submission** (still the real remaining gap per §2 above) — type a real query/ticket/text into each of the 4 pages on the iMac and watch the live response render, not just that the API layer is correct.
+
+No architecture decisions pending, nothing blocked — just these two.
 
 **Also worth knowing when picking back up:** the frontend on this iMac is currently running as a **production build** (`npm run start`, port 3000) rather than `npm run dev` — swapped earlier this session as a workaround for a browser-automation tooling issue unrelated to the app itself. Switch back to `npm run dev` if doing more frontend editing; leave as-is if just continuing the Railway deploy.
