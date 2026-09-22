@@ -127,6 +127,26 @@ Written: 2026-09-22.
 
 **Not done yet:** actually opening `https://lore-it.netlify.app` in a browser and clicking through the 4 pages — this session only confirmed the build succeeded and the API is reachable (CORS-wise), not that the deployed frontend renders/functions correctly. That's still folded into §9's "functional UI submission" check, now doable on the live Netlify URL from any device (not iMac-only, since it's no longer local dev servers).
 
+**Update, same day:** the functional UI check above was actually run against the live site (`https://lore-it.netlify.app/troubleshoot`) — a real query submitted and a correct structured response rendered. Frontend confirmed working end-to-end in production. Found one real gap while doing this — see §11.
+
+## 11. Backlog — Troubleshoot → Escalate doesn't carry the ticket text over
+
+Written: 2026-09-22, found while doing the live functional UI check.
+
+**What happens:** type a ticket description into Troubleshoot, get a response, then click through to Escalate to get a complexity/escalation assessment on the same ticket — the Escalate page's `description` field is empty. You have to retype the same text.
+
+**Why:** `frontend/src/app/troubleshoot/page.tsx` and `frontend/src/app/escalate/page.tsx` each hold their own `query`/`description` in local `useState` (`troubleshoot/page.tsx:11`, `escalate/page.tsx:11`). Next.js unmounts a page's component tree on route change, so that state is simply gone — there's no shared store between routes. This is consistent with CLAUDE.md's explicit Phase 1 scope (**no state management library**, **no ticket history saved per user**) — the 4 features were built as independent tools, not a connected workflow, so this isn't a regression, just a gap nobody had hit yet.
+
+**Fix plan for next session (agreed with user, not yet implemented):**
+1. On Troubleshoot's `handleSubmit` success, write the submitted `query` to `sessionStorage` (e.g. key `lore:lastTicketText`) — `troubleshoot/page.tsx:18-28`.
+2. On Escalate page mount (`useEffect`), read that key and use it to initialize `description`'s `useState` if present — `escalate/page.tsx:11`. Clear the key after reading, or leave it — TBD, lean toward clearing so it doesn't stick around stale on a later unrelated visit.
+3. `sessionStorage` (not `localStorage`) is the right choice — ticket-scoped, cleared when the tab closes, no risk of a stale ticket silently reappearing days later.
+4. Deliberately **not** a shared React context or state library — a few lines in two files, consistent with "React `useState`/`useEffect` are sufficient for Phase 1."
+5. Worth a quick UX call at the same time: should Escalate show something like "Pre-filled from your last Troubleshoot query" so it's not surprising, or just silently pre-fill? Lean toward a small inline note.
+6. Same gap likely doesn't apply to Translate or Scenarios — they're not part of the same "diagnose → escalate" flow, so out of scope for this fix unless the user wants it more broadly.
+
+Not fixed this session — user is stepping away and asked to log it for pickup next time.
+
 ## 9. Air → iMac dev-server networking still broken — do the functional check locally
 
 Written: 2026-09-21. Attempted the functional UI submission check this session with the dev servers running on the iMac and the browser on the Air (via claude-in-chrome and directly in the user's own Chrome). Confirmed still broken, same symptom family as the 2026-09-19 note in §2 ("Connection reset by peer").
