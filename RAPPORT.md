@@ -129,9 +129,9 @@ Written: 2026-09-22.
 
 **Update, same day:** the functional UI check above was actually run against the live site (`https://lore-it.netlify.app/troubleshoot`) — a real query submitted and a correct structured response rendered. Frontend confirmed working end-to-end in production. Found one real gap while doing this — see §11.
 
-## 11. Backlog — Troubleshoot → Escalate doesn't carry the ticket text over
+## 11. ~~Backlog~~ Fixed — Troubleshoot → Escalate doesn't carry the ticket text over
 
-Written: 2026-09-22, found while doing the live functional UI check.
+Written: 2026-09-22, found while doing the live functional UI check. **Fixed same day** — see "Resolution" at the end of this section.
 
 **What happens:** type a ticket description into Troubleshoot, get a response, then click through to Escalate to get a complexity/escalation assessment on the same ticket — the Escalate page's `description` field is empty. You have to retype the same text.
 
@@ -145,7 +145,14 @@ Written: 2026-09-22, found while doing the live functional UI check.
 5. Worth a quick UX call at the same time: should Escalate show something like "Pre-filled from your last Troubleshoot query" so it's not surprising, or just silently pre-fill? Lean toward a small inline note.
 6. Same gap likely doesn't apply to Translate or Scenarios — they're not part of the same "diagnose → escalate" flow, so out of scope for this fix unless the user wants it more broadly.
 
-Not fixed this session — user is stepping away and asked to log it for pickup next time.
+**Resolution (2026-09-22):** implemented as planned above.
+- Troubleshoot writes the submitted query to `sessionStorage["lore:lastTicketText"]` on success only (a failed query doesn't overwrite it).
+- Escalate reads it once on mount, pre-fills `description`, then **clears** the key (answers item 2's TBD) — reloading Escalate gives an empty form.
+- Inline note "Pre-filled from your last Troubleshoot query." shown under the field (item 5); hides as soon as the user edits the text.
+- Key lives in `frontend/src/lib/storage.ts`, not exported from a page file — Next.js App Router rejects non-page exports from `page.tsx` at build time.
+- All storage access wrapped in try/catch — storage blocked/private mode just means no pre-fill.
+- Verified: `tsc`, `next lint`, `next build` clean; headless-Chrome end-to-end run against local servers on the iMac (7/7 checks: response renders, key saved, pre-fill via nav link, note shown, key cleared, note hides on edit, reload empty); then confirmed manually by the user.
+- Translate/Scenarios left alone (item 6).
 
 ## 9. Air → iMac dev-server networking still broken — do the functional check locally
 

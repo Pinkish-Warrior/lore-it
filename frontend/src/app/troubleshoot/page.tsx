@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AnswerBlock } from "@/components/AnswerBlock";
 import { QueryInput } from "@/components/QueryInput";
 import { ApiRequestError, postQuery } from "@/lib/api";
+import { LAST_TICKET_KEY } from "@/lib/storage";
 import type { QueryResponse } from "@/lib/types";
 
 export default function TroubleshootPage() {
@@ -19,6 +20,11 @@ export default function TroubleshootPage() {
     try {
       const response = await postQuery({ query, platform: "windows" });
       setResult(response);
+      try {
+        sessionStorage.setItem(LAST_TICKET_KEY, query);
+      } catch {
+        // Storage unavailable (private mode, blocked) — pre-fill is a convenience only.
+      }
     } catch (err) {
       setError(err instanceof ApiRequestError ? err.message : "Something went wrong. Try again.");
     } finally {

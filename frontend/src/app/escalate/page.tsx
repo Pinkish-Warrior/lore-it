@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { EscalationNote } from "@/components/EscalationNote";
 import { ApiRequestError, postEscalate } from "@/lib/api";
+import { LAST_TICKET_KEY } from "@/lib/storage";
 import type { EscalateResponse } from "@/lib/types";
 
 export default function EscalatePage() {
@@ -13,6 +14,22 @@ export default function EscalatePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<EscalateResponse | null>(null);
+  const [prefilled, setPrefilled] = useState(false);
+
+  // Carry the ticket over from Troubleshoot. Read once, then clear so it doesn't
+  // reappear stale on a later, unrelated visit.
+  useEffect(() => {
+    try {
+      const lastTicket = sessionStorage.getItem(LAST_TICKET_KEY);
+      if (lastTicket) {
+        setDescription(lastTicket);
+        setPrefilled(true);
+        sessionStorage.removeItem(LAST_TICKET_KEY);
+      }
+    } catch {
+      // Storage unavailable — start with an empty form.
+    }
+  }, []);
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -51,11 +68,19 @@ export default function EscalatePage() {
           Ticket description
           <textarea
             value={description}
-            onChange={(event) => setDescription(event.target.value)}
+            onChange={(event) => {
+              setDescription(event.target.value);
+              setPrefilled(false);
+            }}
             placeholder="e.g. user locked out of Azure AD, keeps re-locking every few minutes"
             rows={4}
             className="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-500"
           />
+          {prefilled && (
+            <span className="mt-1 block text-xs font-normal text-gray-500 dark:text-gray-400">
+              Pre-filled from your last Troubleshoot query.
+            </span>
+          )}
         </label>
 
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
