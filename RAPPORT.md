@@ -154,6 +154,14 @@ Written: 2026-09-22, found while doing the live functional UI check. **Fixed sam
 - Verified: `tsc`, `next lint`, `next build` clean; headless-Chrome end-to-end run against local servers on the iMac (7/7 checks: response renders, key saved, pre-fill via nav link, note shown, key cleared, note hides on edit, reload empty); then confirmed manually by the user.
 - Translate/Scenarios left alone (item 6).
 
+## 12. Rename to Lore-IT + production deploy — done
+
+Written: 2026-09-22.
+
+- User-facing brand changed `Lore` → **`Lore-IT`** (commit `73a3844`): browser tab title (`layout.tsx`), header logo link (`Header.tsx`), home heading (`page.tsx`). Tagline "A cache empties. Lore accumulates." deliberately left as-is — it's wordplay on the word, not the brand. Repo folder, package name, Netlify/Railway project names, and `lore:` storage key prefix unchanged.
+- §11 fix (`bcc0770`) + rename deployed to Netlify via `netlify deploy --prod`, run by the user with `NETLIFY_AUTH_TOKEN` inline (Netlify CLI isn't logged in on the iMac either — token auth remains the way). Verified live: `<title>Lore-IT</title>` served, and `lore:lastTicketText` present in the deployed `escalate` page chunk. Railway not redeployed — frontend-only changes.
+- Small leftover: `backend/venv/bin/activate` line 75 prints `command not found: past` on activation — harmless, likely a stray accidental edit. Not investigated.
+
 ## 9. Air → iMac dev-server networking still broken — do the functional check locally
 
 Written: 2026-09-21. Attempted the functional UI submission check this session with the dev servers running on the iMac and the browser on the Air (via claude-in-chrome and directly in the user's own Chrome). Confirmed still broken, same symptom family as the 2026-09-19 note in §2 ("Connection reset by peer").
