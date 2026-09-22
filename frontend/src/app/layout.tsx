@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Lore",
+  title: "Lore-IT",
   description: "A RAG-powered IT support companion for early-career engineers.",
 };
 
