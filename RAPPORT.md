@@ -105,14 +105,27 @@ Written: 2026-09-20 (setup), completed 2026-09-21.
 
 ## 8. Next session — pick up here
 
-Written: 2026-09-21, end of session.
+Written: 2026-09-21, end of session. **Item 1 done 2026-09-22 — see §10.**
 
 Two things left, both real chunks of work (not quick):
 
-1. **Deploy frontend to Netlify.** `frontend/netlify.toml` exists, never used. When deploying, set `NEXT_PUBLIC_API_URL=https://lore-it-production.up.railway.app` as a **Netlify dashboard env var** — not a repo file change; `frontend/.env.example`/`.env.local` correctly stay at `localhost:8000` for local dev and don't need touching. Once Netlify's URL is known, also update `backend`'s `ALLOWED_ORIGINS` on Railway if the actual Netlify domain differs from the `https://lore.netlify.app` placeholder already set.
+1. ~~**Deploy frontend to Netlify.**~~ Done 2026-09-22 — see §10.
 2. **Confirm functional UI submission** (still the real remaining gap per §2 above) — type a real query/ticket/text into each of the 4 pages **on the iMac itself**, not from the Air. See §9 below for why.
 
-No architecture decisions pending, nothing blocked — just these two.
+No architecture decisions pending, nothing blocked — just this one.
+
+## 10. Frontend deployed to Netlify — done
+
+Written: 2026-09-22.
+
+- Netlify CLI's browser OAuth login (`netlify login`) crashed with `TypeError: Cannot set property name of [Object] which has only a getter` — a known incompatibility with Node 24 (no version manager installed on this Air to fall back to an older Node). Worked around by authenticating with a Netlify Personal Access Token (`NETLIFY_AUTH_TOKEN` env var) instead of the interactive flow. Same class of issue would likely hit `railway login` too, so used a Railway project token (`RAILWAY_TOKEN`) there as well — worth defaulting to token auth over browser login for both CLIs on this machine going forward.
+- New Netlify site created: **`lore-it`**, account slug `pinkish-warrior` (display name "01Founders" in the dashboard — the slug and display name differ, worth remembering if scripting against the API again). Live at **`https://lore-it.netlify.app`**.
+- `NEXT_PUBLIC_API_URL=https://lore-it-production.up.railway.app` set as a Netlify env var (dashboard/CLI, not a repo file) — confirmed via `netlify env:set`.
+- Production build deployed via `netlify deploy --prod` — build succeeded (`next build`, 9 static/dynamic routes, ~48s total). Live and serving.
+- Railway's `ALLOWED_ORIGINS` updated from the `https://lore.netlify.app` placeholder to the real domain `https://lore-it.netlify.app` (kept `http://localhost:3000` for local dev). This triggered an automatic redeploy (re-seeds ChromaDB per the Procfile, took ~7 minutes this time — longer than the ~1 minute noted in CLAUDE.md, possibly a cold Nixpacks/model-download cache; not investigated further since it completed fine). Verified live: `curl -H "Origin: https://lore-it.netlify.app" .../health` now returns `access-control-allow-origin: https://lore-it.netlify.app`.
+- Netlify and Railway CLI auth tokens were used from a gitignored scratchpad file for this session only, then deleted — nothing persisted to the repo or to `~/.netlify`/Railway config beyond the CLI's own session state.
+
+**Not done yet:** actually opening `https://lore-it.netlify.app` in a browser and clicking through the 4 pages — this session only confirmed the build succeeded and the API is reachable (CORS-wise), not that the deployed frontend renders/functions correctly. That's still folded into §9's "functional UI submission" check, now doable on the live Netlify URL from any device (not iMac-only, since it's no longer local dev servers).
 
 ## 9. Air → iMac dev-server networking still broken — do the functional check locally
 

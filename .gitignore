@@ -17,3 +17,6 @@ frontend/.env.local
 
 # Unrelated/personal files that don't belong in this repo
 docs/Tania_BSM-FO - Goal Planning - Google Docs.pdf
+
+# Local Netlify folder
+.netlify
