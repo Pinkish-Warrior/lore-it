@@ -24,9 +24,11 @@ MIN_RECALL = 1.0
 
 # Noise (a wrong article admitted alongside the correct one) is an
 # accepted, bounded tradeoff of SCORE_THRESHOLD = 0.35, not a bug on its
-# own -- but a large jump means the threshold moved without re-running
-# this sweep to confirm the new tradeoff is still acceptable.
-MAX_NOISE_RATE = 0.65
+# own -- but a large jump means the threshold or RELATIVE_MARGIN moved
+# without re-running this sweep to confirm the new tradeoff is still
+# acceptable. Baseline 25.7% with RELATIVE_MARGIN = 0.15 (2026-09-22);
+# was 51.5% before the margin existed.
+MAX_NOISE_RATE = 0.35
 
 
 def _load_query_cases():

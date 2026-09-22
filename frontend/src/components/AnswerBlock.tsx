@@ -10,6 +10,10 @@ const CONFIDENCE_TONE: Record<Confidence, "success" | "warning" | "danger"> = {
 };
 
 export function AnswerBlock({ answer, steps, escalate_if, sources, confidence, note }: QueryResponse) {
+  // Low confidence with no steps means the KB didn't cover the ticket — any
+  // sources are just the nearest articles, not ones the answer drew on.
+  const noMatch = confidence === "low" && steps.length === 0;
+
   return (
     <div className="space-y-4">
       <Card>
@@ -28,12 +32,14 @@ export function AnswerBlock({ answer, steps, escalate_if, sources, confidence, n
         </Card>
       )}
 
-      <Card>
-        <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-          Steps
-        </h3>
-        <StepList steps={steps} />
-      </Card>
+      {steps.length > 0 && (
+        <Card>
+          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+            Steps
+          </h3>
+          <StepList steps={steps} />
+        </Card>
+      )}
 
       {escalate_if.length > 0 && (
         <Card>
@@ -54,7 +60,7 @@ export function AnswerBlock({ answer, steps, escalate_if, sources, confidence, n
       {sources.length > 0 && (
         <Card>
           <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-            Sources
+            {noMatch ? "Closest article — not a match" : "Sources"}
           </h3>
           <ul className="space-y-2">
             {sources.map((source) => (

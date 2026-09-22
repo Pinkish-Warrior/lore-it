@@ -1,4 +1,5 @@
 import json
+import logging
 
 from anthropic import Anthropic
 
@@ -12,8 +13,16 @@ ESCALATE_MODEL = "claude-sonnet-5"
 TRANSLATE_MODEL = "claude-haiku-4-5-20251001"
 K = 4
 SCORE_THRESHOLD = 0.35
+# Secondary hits must also score within this of the best hit — drops weak
+# articles that only clear SCORE_THRESHOLD alongside a strong match.
+# 0.15 halved noise (51.5% -> 25.7%) at 100% recall; see RAPPORT.md §13.
+RELATIVE_MARGIN = 0.15
 
 _anthropic = Anthropic(api_key=settings.anthropic_api_key)
+
+# One JSON line per query the KB couldn't answer well — the list of articles
+# to write next. Visible in Railway's logs; filter on "kb_gap".
+_gap_log = logging.getLogger("lore.kb_gap")
 
 
 def _call_claude_json(model: str, prompt: str) -> dict:
@@ -63,6 +72,10 @@ def retrieve(query: str, platform: str = "windows") -> list[dict]:
                 "score": similarity,
             }
         )
+
+    # Chroma returns hits sorted by distance, so hits[0] is the best match.
+    if hits:
+        hits = [hit for hit in hits if hit["score"] >= hits[0]["score"] - RELATIVE_MARGIN]
     return hits
 
 
@@ -101,8 +114,24 @@ def answer_query(query: str, platform: str = "windows") -> dict:
         for hit in hits
     ]
 
+    if parsed.get("confidence") == "low" or not hits:
+        _gap_log.warning(
+            "kb_gap %s",
+            json.dumps(
+                {
+                    "query": query,
+                    "platform": platform,
+                    "confidence": parsed.get("confidence"),
+                    "top_article": hits[0]["article_id"] if hits else None,
+                    "top_score": round(hits[0]["score"], 4) if hits else None,
+                }
+            ),
+        )
+
+    # A no-match answer (no steps) didn't draw on any article, so the
+    # unverified-article caution would be misleading there.
     unverified = [s for s in parsed["sources"] if s["verification_status"] != "verified"]
-    if unverified:
+    if unverified and parsed.get("steps"):
         ids = ", ".join(f"{s['article_id']} ({s['verification_status']})" for s in unverified)
         warning = f"Caution: this answer draws on article(s) not yet verified on a real Windows device — {ids}. Treat steps as a starting point, not confirmed guidance."
         parsed["note"] = f"{warning} {parsed['note']}" if parsed.get("note") else warning

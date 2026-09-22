@@ -361,6 +361,7 @@ Chunk overlap: 0 (sections are self-contained — overlap adds noise here).
 ```python
 k = 4               # retrieve top 4 chunks
 score_threshold = 0.35   # discard below this cosine similarity — lowered from 0.4 on 2026-09-20 after a real "black screen" query showed a genuinely relevant article (KA-WIN-023, symptoms include "screen stays black") scoring 0.377, just under the old cutoff
+relative_margin = 0.15   # secondary hits must also score within 0.15 of the top hit — added 2026-09-22, halved cross-article noise at 100% recall
 rerank = False      # no reranker in Phase 1 — k=4 is sufficient
 filter = {"platform": "windows"}   # always filter by platform
 ```

@@ -162,6 +162,39 @@ Written: 2026-09-22.
 - §11 fix (`bcc0770`) + rename deployed to Netlify via `netlify deploy --prod`, run by the user with `NETLIFY_AUTH_TOKEN` inline (Netlify CLI isn't logged in on the iMac either — token auth remains the way). Verified live: `<title>Lore-IT</title>` served, and `lore:lastTicketText` present in the deployed `escalate` page chunk. Railway not redeployed — frontend-only changes.
 - Small leftover: `backend/venv/bin/activate` line 75 prints `command not found: past` on activation — harmless, likely a stray accidental edit. Not investigated.
 
+## 13. Answer-quality fixes from live test tickets — done (2026-09-22)
+
+Triggered by three test tickets run against production: Outlook (KB match), Salesforce (no KB coverage), OneDrive (Troubleshoot → Escalate progression), plus a Polycom borderline case.
+
+**Done:**
+1. **Relative retrieval margin** — `RELATIVE_MARGIN = 0.15` in `backend/rag/pipeline.py`: a secondary hit must score within 0.15 of the top hit, on top of the existing absolute `SCORE_THRESHOLD = 0.35`. Weak ride-along articles were getting admitted beside strong matches (Outlook 0.70 dragged in VPN at 0.36; OneDrive 0.80 dragged in mapped-drive at 0.43). Sweep over all 101 KB symptoms:
+
+   | Margin | Recall | Noise |
+   |---|---|---|
+   | none (before) | 100% | 51.5% |
+   | 0.25 | 100% | 41.6% |
+   | 0.20 | 100% | 35.6% |
+   | **0.15 (chosen)** | **100%** | **25.7%** |
+   | 0.10 | 100% | 12.9% |
+
+   Chose 0.15 over 0.10 deliberately — the "noise" metric counts *any* second article as wrong, but in the Identity & Access cluster (password/lockout/MFA) a close second article is often genuinely relevant. `tests/test_retrieval.py` `MAX_NOISE_RATE` tightened 0.65 → 0.35 to lock in the gain. `CLAUDE.md` retrieval config updated.
+2. **No-match answers no longer look like matches:**
+   - Frontend `AnswerBlock.tsx`: when `confidence === "low"` and there are no steps, the Sources card is titled **"Closest article — not a match"**; the Steps card is hidden whenever steps are empty (previously rendered an empty "Steps" header).
+   - Backend `answer_query`: the "draws on unverified article(s)" caution is only added when the answer has steps — a no-match answer didn't draw on anything.
+3. **KB-gap logging** (was item 4 in the suggestion list) — `answer_query` logs one line `kb_gap {json}` (query, platform, confidence, top article + score) whenever confidence is low or nothing was retrieved. Goes to stderr via logger `lore.kb_gap` → visible in **Railway logs, filter on `kb_gap`**. This is the list of articles to write next, and the real-usage data §6 item 4 says tuning needs. Note: it logs the full ticket text — fine for Phase 1 synthetic/demo use, but revisit (truncate or redact) before real customer tickets go through it.
+
+**Verified:** retrieval tests 2/2 pass; full pipeline run locally with real Claude calls on Outlook/Polycom/Salesforce (sources + caution + `kb_gap` lines as expected); headless-Chrome render check of all three against a fresh build.
+
+**Still open — needs the user, not code:**
+- **Verify the most-used KB articles on a real Windows/M365 machine** (§5): Outlook (KA-WIN-003), OneDrive (KA-WIN-004), password reset, AD lockout, MFA re-enrol. Flip `verification_status` → `"verified"` in each JSON, then `python backend/kb/seed.py` (Railway re-seeds on deploy anyway). Until then the caution note appears on every matched answer.
+
+**Optional, not started:** pre-fill Escalate's "Steps already tried" from the steps Troubleshoot just suggested (engineer deletes what they didn't do). Slightly beyond Phase 1's "independent tools" scope — user's call.
+
+**Gotchas hit this session:**
+- `SentenceTransformer("all-MiniLM-L6-v2")` can hang indefinitely on the HuggingFace Hub network check when run from scripts on the iMac. Use `HF_HUB_OFFLINE=1` for local scripts/tests (model is already cached). Model load itself takes ~60s on the iMac.
+- `pkill -f 'next start'` doesn't kill a running `npm run start` — the process renames itself `next-server`. Kill by port (`lsof -iTCP:3000 -sTCP:LISTEN`) instead. A stale server serving a rebuilt `.next` silently breaks client JS (buttons do nothing).
+- An old uvicorn from an earlier session (PID 79408, port 8000) was still running on the iMac with pre-change code; testing used a fresh one on port 8001 instead of killing it.
+
 ## 9. Air → iMac dev-server networking still broken — do the functional check locally
 
 Written: 2026-09-21. Attempted the functional UI submission check this session with the dev servers running on the iMac and the browser on the Air (via claude-in-chrome and directly in the user's own Chrome). Confirmed still broken, same symptom family as the 2026-09-19 note in §2 ("Connection reset by peer").
