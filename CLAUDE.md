@@ -603,7 +603,7 @@ All 25 articles follow this exact schema. The seed script reads every `.json` fi
 | KA-WIN-024 | 24 | BitLocker recovery key request | Hardware & Security |
 | KA-WIN-025 | 25 | Suspected phishing / malicious email reported | Hardware & Security |
 
-KA-WIN-001 is the only completed article. The remaining 24 must be written before the seed script can run. Follow the exact same JSON schema as KA-WIN-001. The KA article writing guide and template are in `docs/ka-template.md`.
+All 25 articles are written and seeded, and all are `"unverified"` — none has been tested on a real Windows/M365 setup yet. New articles follow the exact same JSON schema as KA-WIN-001. The KA article writing guide and template are in `docs/ka-template.html`.
 
 ---
 
@@ -689,7 +689,7 @@ npm run dev                   # runs on localhost:3000
 - Prompts are never hardcoded in route handlers — always imported from `backend/rag/prompts.py`.
 - ChromaDB is accessed only through `backend/rag/chroma_client.py` — never import `chromadb` directly in routes.
 - KB articles are the source of truth for scenario content — do not duplicate article content in the frontend.
-- Every new KA article must pass the quality checklist in `docs/ka-template.md` before being added to `backend/kb/articles/`.
+- Every new KA article must pass the quality checklist in `docs/ka-template.html` before being added to `backend/kb/articles/`.
 
 ---
 
