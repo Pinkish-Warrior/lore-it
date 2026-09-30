@@ -1,0 +1,54 @@
+<section id="how" data-transition="fade" style="background:#F1F5F9;color:#475569;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:16px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:700;color:#F8FAFC;background:#2563EB;padding:4px 16px;border-radius:8px;letter-spacing:2px">IN PROGRESS</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:600;color:#2563EB">INC-0001 · How it works</p></div>
+<h2 style="font-size:72px;font-weight:700;color:#1E293B;line-height:1.1">Look it up first, then answer</h2>
+</div>
+<div style="display:flex;align-items:stretch">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FBFCFD;border:1px solid #CBD5E1;border-radius:16px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#2563EB">01 · INPUT</p>
+<h3 style="font-size:32px;font-weight:700;color:#1E293B">Ticket summary</h3>
+<p style="font-size:24px;line-height:1.4">Typed by the engineer</p>
+</div>
+<x-connector head="end" style="width:40px;color:#94A3B8"></x-connector>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FBFCFD;border:1px solid #CBD5E1;border-radius:16px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#2563EB">02 · EMBED</p>
+<h3 style="font-size:32px;font-weight:700;color:#1E293B">Meaning → numbers</h3>
+<p style="font-size:24px;line-height:1.4">MiniLM, runs locally</p>
+</div>
+<x-connector head="end" style="width:40px;color:#94A3B8"></x-connector>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FBFCFD;border:1px solid #CBD5E1;border-radius:16px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#2563EB">03 · SEARCH</p>
+<h3 style="font-size:32px;font-weight:700;color:#1E293B">Find similar articles</h3>
+<p style="font-size:24px;line-height:1.4">ChromaDB, 25 articles</p>
+</div>
+<x-connector head="end" style="width:40px;color:#94A3B8"></x-connector>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FBFCFD;border:1px solid #CBD5E1;border-radius:16px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#2563EB">04 · FILTER</p>
+<h3 style="font-size:32px;font-weight:700;color:#1E293B">Keep only good matches</h3>
+<p style="font-size:24px;line-height:1.4">Score ≥ 0.35, close to the best</p>
+</div>
+<x-connector head="end" style="width:40px;color:#94A3B8"></x-connector>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#1E293B;border-radius:16px;padding:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#60A5FA">05 · ANSWER</p>
+<h3 style="font-size:32px;font-weight:700;color:#F1F5F9">Claude writes the reply</h3>
+<p style="font-size:24px;line-height:1.4;color:#CBD5E1">From those articles only</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:44px;font-weight:600;color:#1E293B;line-height:1.2">RAG = Retrieval-Augmented Generation: search first, then write, and show the sources.</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#475569">Next.js · FastAPI · ChromaDB · sentence-transformers · Claude Haiku + Sonnet · Netlify + Railway</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#475569">Lore-IT · INC-0001</p>
+<p style="position:absolute;left:1472px;bottom:64px;width:320px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#475569;text-align:right">12 / 22</p>
+<aside>⏱ 16:00–17:30 (1.5 min)
+
+Keep it plain-English, the room is IT support, not ML.
+
+Analogy: it's like a good new engineer. Before answering, they search the KB, pick the 1–4 articles that actually match, and answer from those, citing the article numbers.
+
+- Embed: turn the sentence into numbers that capture meaning, so "can't log in" and "password not working" land close together.
+- Filter: an article must score at least 0.35 similarity AND be within 0.15 of the best match. Otherwise it's dropped.
+- Answer: Claude Haiku for speed on Troubleshoot/Translate; Claude Sonnet for Escalate, where more reasoning is worth the cost.
+
+Everything returns structured JSON, so the UI can show steps, triggers and sources separately.</aside>
+</section>

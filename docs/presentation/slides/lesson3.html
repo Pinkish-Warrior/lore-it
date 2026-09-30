@@ -1,0 +1,42 @@
+<section id="lesson3" data-transition="fade" style="background:#0F172A;color:#CBD5E1;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:16px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:700;color:#0F172A;background:#F1F5F9;padding:4px 16px;border-radius:8px;letter-spacing:2px">POST-INCIDENT REVIEW</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:600;color:#60A5FA">Lesson 3</p></div>
+<h2 style="font-size:72px;font-weight:700;color:#F1F5F9;line-height:1.1">Tune with numbers, not gut feeling</h2>
+</div>
+<div style="display:flex;gap:64px">
+<div style="flex:1.2;display:flex;flex-direction:column;gap:16px">
+<table style="font-size:32px;color:#CBD5E1">
+<tr style="background:#1E293B"><th style="width:30%;text-align:left;color:#94A3B8">Margin</th><th style="width:30%;text-align:right;color:#94A3B8">Right article</th><th style="width:40%;text-align:right;color:#94A3B8">Wrong one tags along</th></tr>
+<tr><td>none</td><td style="text-align:right">100%</td><td style="text-align:right">51.5%</td></tr>
+<tr style="background:#172033"><td>0.25</td><td style="text-align:right">100%</td><td style="text-align:right">41.6%</td></tr>
+<tr><td>0.20</td><td style="text-align:right">100%</td><td style="text-align:right">35.6%</td></tr>
+<tr style="background:#1E3A8A"><td style="color:#F1F5F9">0.15 · chosen</td><td style="text-align:right;color:#F1F5F9">100%</td><td style="text-align:right;color:#F1F5F9">25.7%</td></tr>
+<tr><td>0.10</td><td style="text-align:right">100%</td><td style="text-align:right">12.9%</td></tr>
+</table>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#94A3B8">Sweep over all 101 KB symptoms</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<h3 style="font-size:32px;font-weight:700;color:#F1F5F9">Why not 0.10?</h3>
+<p style="font-size:32px;line-height:1.4">Password, lockout and MFA articles overlap. There, a close second article often really helps.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<h3 style="font-size:32px;font-weight:700;color:#F1F5F9">Locked in as a test</h3>
+<p style="font-size:32px;line-height:1.4">Weak matches get logged as <span style="color:#FBBF24">kb_gap</span>: my list of articles to write next.</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#94A3B8">Lore-IT · INC-0001</p>
+<p style="position:absolute;left:1472px;bottom:64px;width:320px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#94A3B8;text-align:right">16 / 22</p>
+<aside>⏱ 21:30–23:00 (1.5 min)
+
+Story: an Outlook ticket (strong match, 0.70) was dragging in an unrelated VPN article at 0.36, just over the minimum. Noise in the answer.
+
+Instead of guessing a fix, I measured. Every article's own symptoms became a test query: 101 queries. For each "margin" setting I measured: did the right article still come back (recall), and how often did a wrong one sneak in (noise)?
+
+0.15 halved the noise and kept 100% recall. I didn't pick 0.10 even though the numbers look better, because in the identity cluster the "second" article is often genuinely useful. Numbers inform the decision; they don't make it.
+
+Then it became an automated test, so a future change can't silently break retrieval. And every weak match is logged as kb_gap, which turns real usage into a to-do list for the knowledge base. That's KCS in practice.
+
+Earlier fix, same method: the minimum score was 0.4 and a "black screen" query missed the right article at 0.377 → lowered to 0.35 after testing all articles.</aside>
+</section>

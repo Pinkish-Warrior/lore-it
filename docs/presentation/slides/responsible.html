@@ -1,0 +1,33 @@
+<section id="responsible" data-transition="fade" style="background:#F1F5F9;color:#475569;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:16px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:700;color:#1E293B;background:#FBBF24;padding:4px 16px;border-radius:8px;letter-spacing:2px">KNOWN ISSUES</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:600;color:#2563EB">INC-0001 · Said out loud</p></div>
+<h2 style="font-size:72px;font-weight:700;color:#1E293B;line-height:1.1">What Lore-IT can't do (yet)</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+<div style="display:flex;gap:24px;background:#FBFCFD;border:1px solid #CBD5E1;border-radius:16px;padding:36px">
+<x-icon name="Warning" style="color:#B45309;width:48px;height:48px"></x-icon>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:32px;font-weight:700;color:#1E293B">All 25 articles are unverified</h3><p style="font-size:28px;line-height:1.4">Not yet tested on a real Windows / M365 setup. Every answer says so.</p></div>
+</div>
+<div style="display:flex;gap:24px;background:#FBFCFD;border:1px solid #CBD5E1;border-radius:16px;padding:36px">
+<x-icon name="Trust" style="color:#2563EB;width:48px;height:48px"></x-icon>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:32px;font-weight:700;color:#1E293B">AI can still be wrong</h3><p style="font-size:28px;line-height:1.4">Grounded and cited, but the engineer stays accountable. Open the article.</p></div>
+</div>
+<div style="display:flex;gap:24px;background:#FBFCFD;border:1px solid #CBD5E1;border-radius:16px;padding:36px">
+<x-icon name="Lock" style="color:#2563EB;width:48px;height:48px"></x-icon>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:32px;font-weight:700;color:#1E293B">Ticket text lands in logs</h3><p style="font-size:28px;line-height:1.4">Fine for demo data. Must be redacted before real customer tickets.</p></div>
+</div>
+<div style="display:flex;gap:24px;background:#FBFCFD;border:1px solid #CBD5E1;border-radius:16px;padding:36px">
+<x-icon name="Users" style="color:#2563EB;width:48px;height:48px"></x-icon>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:32px;font-weight:700;color:#1E293B">Not a replacement for your senior</h3><p style="font-size:28px;line-height:1.4">It tells you when to escalate, not how to avoid escalating.</p></div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#475569">Lore-IT · INC-0001</p>
+<p style="position:absolute;left:1472px;bottom:64px;width:320px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#475569;text-align:right">19 / 22</p>
+<aside>⏱ 25:30–26:30 (1 min)
+
+Saying the limits out loud builds more trust than hiding them. This is also exactly what we'd do in a real service: publish known issues.
+
+- Unverified: I wrote the articles from research and experience, but I haven't walked the steps on a real corporate Windows/M365 tenant yet. So the app labels them honestly. Next step is verifying the most-used ones (Outlook, OneDrive, password reset, AD lockout, MFA).
+- Data protection: the gap log stores the full ticket text. OK for a demo, not OK for real users' data (GDPR). I'd redact before going live.
+- It's a companion, not an autopilot.</aside>
+</section>

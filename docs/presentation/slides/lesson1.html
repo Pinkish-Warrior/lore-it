@@ -1,0 +1,29 @@
+<section id="lesson1" data-transition="fade" style="background:#F1F5F9;color:#475569;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:16px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:700;color:#F8FAFC;background:#1E293B;padding:4px 16px;border-radius:8px;letter-spacing:2px">POST-INCIDENT REVIEW</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:600;color:#2563EB">Lesson 1</p></div>
+<h2 style="font-size:72px;font-weight:700;color:#1E293B;line-height:1.1">Users and engineers describe problems differently</h2>
+</div>
+<table style="font-size:32px;color:#475569">
+<tr style="background:#E2E8F0"><th style="width:34%;text-align:left;color:#1E293B">Same complaint</th><th style="width:33%;text-align:left;color:#1E293B">In the user's words</th><th style="width:33%;text-align:left;color:#1E293B">Written as a ticket</th></tr>
+<tr><td>Slow PC, freezes</td><td style="color:#B45309">0.32 · missed</td><td style="color:#2563EB">0.52 · found</td></tr>
+<tr style="background:#E8EEF4"><td>Slow PC, loud fan</td><td style="color:#B45309">0.25–0.30 · missed</td><td style="color:#2563EB">0.47 · found</td></tr>
+<tr><td>Sites load sometimes</td><td style="color:#B45309">0.25 · missed</td><td style="color:#2563EB">0.58 · found</td></tr>
+</table>
+<div style="display:flex;gap:24px;align-items:center;background:#FBFCFD;border:1px solid #CBD5E1;border-left:8px solid #2563EB;border-radius:16px;padding:32px 40px">
+<x-icon name="Lightbulb" style="color:#2563EB;width:48px;height:48px"></x-icon>
+<p style="font-size:32px;line-height:1.4;color:#1E293B"><b>The fix was two lines of copy:</b> "Query" became "Ticket summary: summarize it as you would for a colleague."</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#475569">Lore-IT · INC-0001 · similarity score, match needs ≥ 0.35</p>
+<p style="position:absolute;left:1472px;bottom:64px;width:320px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#475569;text-align:right">14 / 22</p>
+<aside>⏱ 18:30–20:00 (1.5 min)
+
+My favourite finding. While testing I typed like an end user: "the laptop fan is loud and it's lagging". The right article scored too low and got filtered out.
+
+But Lore-IT's user isn't the end user, it's the engineer summarising the ticket. Rewrite the same problem the way an engineer writes a ticket and the scores jump from ~0.3 (missed) to ~0.5 (found).
+
+The wording affected the score more than any threshold tweak did.
+
+The IT support lesson: writing a clear ticket summary isn't admin, it's a skill. It helps search tools AND the colleague who picks up your escalation.
+
+(Deferred bigger fix: an extra AI step that rewrites terse input into ticket style before searching.)</aside>
+</section>
