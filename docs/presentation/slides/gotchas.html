@@ -1,0 +1,25 @@
+<section id="gotchas" data-transition="fade" style="background:#0F172A;color:#CBD5E1;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:16px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:700;color:#F8FAFC;background:#2563EB;padding:4px 16px;border-radius:8px;letter-spacing:2px">WORK NOTES</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:600;color:#60A5FA">INC-0001 · Tickets I closed on myself</p></div>
+<h2 style="font-size:72px;font-weight:700;color:#F1F5F9;line-height:1.1">I was my own 1st-line engineer</h2>
+</div>
+<table style="font-size:28px;color:#CBD5E1">
+<tr style="background:#1E293B"><th style="width:12%;text-align:left;color:#94A3B8;font-family:'JetBrains Mono', 'Courier New', monospace">ID</th><th style="width:38%;text-align:left;color:#94A3B8">Symptom</th><th style="width:50%;text-align:left;color:#94A3B8">Root cause → fix</th></tr>
+<tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace;color:#60A5FA">101</td><td style="color:#F1F5F9">Dev server unreachable</td><td>macOS firewall blocked Python → allow-listed it</td></tr>
+<tr style="background:#172033"><td style="font-family:'JetBrains Mono', 'Courier New', monospace;color:#60A5FA">102</td><td style="color:#F1F5F9">API key rejected, .env correct</td><td>A shell variable overrode .env → load order fixed</td></tr>
+<tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace;color:#60A5FA">103</td><td style="color:#F1F5F9">Every page crashes</td><td>Build and dev server shared a cache → clear and restart</td></tr>
+<tr style="background:#172033"><td style="font-family:'JetBrains Mono', 'Courier New', monospace;color:#60A5FA">104</td><td style="color:#F1F5F9">Deploy CLI login crashes</td><td>Incompatible with Node 24 → token auth instead</td></tr>
+</table>
+<p style="font-size:32px;color:#60A5FA;font-weight:600">Same method as the desk: symptom → isolate → root cause → fix → document.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#94A3B8">Lore-IT · INC-0001</p>
+<p style="position:absolute;left:1472px;bottom:64px;width:320px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#94A3B8;text-align:right">18 / 22</p>
+<aside>⏱ 24:30–25:30 (1 min)
+
+This connects the project back to the course. Building it WAS support work.
+
+Pick one story to tell properly (101 is the best for this audience): the app worked on the machine itself but nothing could connect to it. It wasn't the code, it wasn't the port. `socketfilterfw --listapps` showed an explicit block rule on the exact Python binary. Classic "it's always the firewall" moment.
+
+102 is a good one too: the right API key was in the .env file, but an old environment variable in the shell silently took priority. Lesson: check what the process actually sees, not what the config file says.
+
+Takeaway: the troubleshooting method we're learning works on everything, including your own code.</aside>
+</section>

@@ -1,0 +1,34 @@
+<section id="demo" data-transition="fade" style="background:radial-gradient(circle at 15% 85%, #1E3A8A 0%, #0F172A 55%);color:#CBD5E1;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:16px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:700;color:#F8FAFC;background:#2563EB;padding:4px 16px;border-radius:8px;letter-spacing:2px">IN PROGRESS</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:600;color:#60A5FA">INC-0001 · Live demo</p></div>
+<div style="display:flex;align-items:center;gap:24px">
+<h2 style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:88px;font-weight:800;color:#F1F5F9;line-height:1.1;letter-spacing:-2px">Let's work a ticket.</h2>
+<div style="width:48px;height:88px;background:#2563EB;border-radius:6px"></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;gap:24px;align-items:baseline"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:32px;font-weight:700;color:#60A5FA">1</p><p style="font-size:32px;color:#F1F5F9"><b>Troubleshoot</b>: an Outlook ticket → matched to KA-WIN-003, with steps and sources</p></div>
+<div style="display:flex;gap:24px;align-items:baseline"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:32px;font-weight:700;color:#60A5FA">2</p><p style="font-size:32px;color:#F1F5F9"><b>Troubleshoot</b>: a Salesforce ticket → an honest "not a match"</p></div>
+<div style="display:flex;gap:24px;align-items:baseline"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:32px;font-weight:700;color:#FBBF24">3</p><p style="font-size:32px;color:#F1F5F9"><b>Escalate</b>: the ticket carries over → complexity, and a note to paste</p></div>
+<div style="display:flex;gap:24px;align-items:baseline"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:32px;font-weight:700;color:#60A5FA">4</p><p style="font-size:32px;color:#F1F5F9"><b>Translate</b>: a Kerberos error → words the user understands</p></div>
+<div style="display:flex;gap:24px;align-items:baseline"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:32px;font-weight:700;color:#60A5FA">5</p><p style="font-size:32px;color:#F1F5F9"><b>Scenarios</b>: browse the 25 walkthroughs</p></div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#94A3B8">Lore-IT · INC-0001</p>
+<p style="position:absolute;left:1192px;bottom:64px;width:600px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#60A5FA;text-align:right">lore-it.netlify.app · 08 / 22</p>
+<aside>⏱ 9:00–16:00 (7 min). The centrepiece. Keep to time.
+
+BEFORE THE TALK (10 min ahead):
+- Open https://lore-it-production.up.railway.app/health. The backend re-seeds on restart and can take a few minutes to wake up.
+- Open lore-it.netlify.app in a tab, zoom the browser to ~125% so the back row can read it.
+- Keep these tickets in a text file to paste (don't type live):
+
+1. Troubleshoot: "User's Outlook stuck in Outbox, status bar says Disconnected, emails not sending since this morning"
+   → point out: steps, escalate_if, source KA-WIN-003, the "unverified" caution.
+2. Troubleshoot: "User can't load Salesforce reports, page spins forever"
+   → no KB coverage. Point out "Closest article — not a match". The tool admits it doesn't know.
+3. Back to the Outlook ticket, then click Escalate → the ticket text is pre-filled ("Pre-filled from your last Troubleshoot query"). Add steps tried: "Toggled Work Offline", "Re-authenticated via Credential Manager". Show complexity, recommendation, the copy-paste note.
+4. Translate, tone "patient": "The account lockout was triggered by failed Kerberos pre-authentication attempts. The KDC returned KRB5KDC_ERR_PREAUTH_FAILED. Check the domain controller event log ID 4771." Then try "brief".
+5. Scenarios: open one (e.g. KA-WIN-024 BitLocker). No AI here, just curated content.
+
+If anything fails → next slide (backup) and say "this is exactly why escalation notes include what you've tried." Humour helps.</aside>
+</section>

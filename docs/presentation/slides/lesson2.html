@@ -1,0 +1,28 @@
+<section id="lesson2" data-transition="fade" style="background:#F1F5F9;color:#475569;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:16px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:700;color:#F8FAFC;background:#1E293B;padding:4px 16px;border-radius:8px;letter-spacing:2px">POST-INCIDENT REVIEW</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:600;color:#2563EB">Lesson 2</p></div>
+<h2 style="font-size:72px;font-weight:700;color:#1E293B;line-height:1.1">A "no match" must never look like a match</h2>
+</div>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FBFCFD;border:2px dashed #B45309;border-radius:16px;padding:40px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:700;color:#B45309">BEFORE</p>
+<h3 style="font-size:32px;font-weight:700;color:#1E293B">A Salesforce ticket (no KB article)</h3>
+<p style="font-size:32px;line-height:1.4">The UI still showed a "Sources" card and an empty "Steps" heading, and at a glance it looked like an answer.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FBFCFD;border:2px solid #2563EB;border-radius:16px;padding:40px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;font-weight:700;color:#2563EB">AFTER</p>
+<h3 style="font-size:32px;font-weight:700;color:#1E293B">"Closest article — not a match"</h3>
+<p style="font-size:32px;line-height:1.4">Empty steps are hidden. No false "based on this article" caution. The gap gets logged.</p>
+</div>
+</div>
+<p style="font-size:44px;font-weight:600;color:#2563EB;line-height:1.2">"I don't know, escalate" is a valid answer on the desk. The tool has to be able to say it too.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#475569">Lore-IT · INC-0001</p>
+<p style="position:absolute;left:1472px;bottom:64px;width:320px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#475569;text-align:right">15 / 22</p>
+<aside>⏱ 20:00–21:30 (1.5 min)
+
+Found while testing live tickets against production: a Salesforce ticket (not in the KB). The backend correctly said "low confidence", but the UI still rendered it like a normal answer, with a Sources card and an empty Steps header. A tired engineer skimming it could trust it.
+
+Fix: when confidence is low and there are no steps, the card says "Closest article — not a match" and the Steps card disappears.
+
+The lesson is about honesty in UI: what the system knows and what it shows must match. Same on the desk: never close a ticket with a guess that sounds like a fix.</aside>
+</section>

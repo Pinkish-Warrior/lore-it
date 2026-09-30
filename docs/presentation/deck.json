@@ -1,0 +1,24 @@
+{
+  "v": 4,
+  "createdOnFiles": {"v": 1, "at": "2026-09-30T12:00:00Z"},
+  "lists": "css",
+  "title": "Lore-IT — Bootcamp Talk",
+  "cover": "cover",
+  "order": ["cover", "hook", "problem", "statement", "who", "lifecycle", "kcs", "demo", "demo-backup", "demo-backup-2", "demo-backup-3", "how", "chatbot", "lesson1", "lesson2", "lesson3", "process", "gotchas", "responsible", "roadmap", "takeaways", "qa"],
+  "sections": {
+    "s1": {"description": "Opening: what Lore-IT is, in one line.", "start": "cover"},
+    "s2": {"description": "Triage: the problem every new 1st-line engineer hits, and who the tool is for.", "start": "hook"},
+    "s3": {"description": "The IT support lens: where Lore-IT sits in a ticket's life, and the knowledge behind it.", "start": "lifecycle"},
+    "s4": {"description": "Live demo: working a ticket end to end, with a fallback slide.", "start": "demo"},
+    "s5": {"description": "How it works: retrieval before generation, and why that beats a general chatbot.", "start": "how"},
+    "s6": {"description": "Post-incident review: three lessons the build taught me.", "start": "lesson1"},
+    "s7": {"description": "Work notes: how I scoped and built it, and the issues I troubleshot on my own project.", "start": "process"},
+    "s8": {"description": "Known issues and follow-up: honest limits and the roadmap.", "start": "responsible"},
+    "s9": {"description": "Resolved: takeaways and questions.", "start": "takeaways"}
+  },
+  "faces": {
+    "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..800&display=swap"},
+    "ibm-plex-sans": {"family": "IBM Plex Sans", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"}
+  },
+  "designSystems": []
+}
