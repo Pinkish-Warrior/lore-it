@@ -4,6 +4,8 @@
 
 Written: 2026-09-19, end of session (backend fully built and verified; frontend scaffolded but never visually tested).
 
+**Latest session: 2026-09-30, see §14** (bootcamp presentation + Swagger docs). Start there.
+
 ---
 
 ## 1. Where things actually stand
@@ -194,6 +196,43 @@ Triggered by three test tickets run against production: Outlook (KB match), Sale
 - `SentenceTransformer("all-MiniLM-L6-v2")` can hang indefinitely on the HuggingFace Hub network check when run from scripts on the iMac. Use `HF_HUB_OFFLINE=1` for local scripts/tests (model is already cached). Model load itself takes ~60s on the iMac.
 - `pkill -f 'next start'` doesn't kill a running `npm run start` — the process renames itself `next-server`. Kill by port (`lsof -iTCP:3000 -sTCP:LISTEN`) instead. A stale server serving a rebuilt `.next` silently breaks client JS (buttons do nothing).
 - An old uvicorn from an earlier session (PID 79408, port 8000) was still running on the iMac with pre-change code; testing used a fresh one on port 8001 instead of killing it.
+
+## 14. Bootcamp presentation + Swagger docs — 2026-09-30
+
+Written: 2026-09-30, end of session. Nothing is broken; the app, API and deck all work. This is a handoff for the talk.
+
+### 14a. The presentation — done, a few things to fill in
+
+A 30-minute talk for the **Generation UK&I bootcamp (ITS-LON21, 2026)**, presenter Tania Rosa, framed as one support ticket (INC-0001) moving through its lifecycle: status pill on every slide, New → Triage → In progress → Post-incident review → Work notes → Known issues → Pop quiz → Resolved → Closed.
+
+- **The deck (source of truth): https://claude.ai/artifact/Mw3yumQWapmcPhfEguDCA7**, a Claude Slides artifact, **private**. Share it from its Share menu before anyone else needs to open it. Present, speaker notes and PDF/PPTX/web export all live there.
+- **32 slides**, speaker notes on every one with cumulative timings adding up to exactly 30:00: cover · hook · problem · statement · who · ticket lifecycle · KB/KCS · **live demo (6 min)** · 3 fallback screenshot slides · how RAG works · why not a chatbot · 3 lessons (query register, "no match must not look like a match", margin tuning) · process · gotchas ("I was my own 1st-line engineer") · known issues · roadmap · **pop quiz (10 slides)** · takeaways · Q&A with a QR code to https://lore-it.netlify.app (tested, it scans).
+- **Repo copy:** `docs/presentation/`: `slides/*.html` (one file per slide), `deck.json` (order/sections/fonts), `screenshots/` (3 fallback PNGs, `qr-lore-it.svg`, `shoot.mjs`). This is a **backup of the source**, not something to open directly. If the deck and repo ever disagree, the artifact wins.
+- **Quiz design (deliberate, don't "fix" it back):** 5 questions, answered by the room holding up 1–4 fingers. Each question is **two slides**, question then answer (green outline, tick, one-line explanation). An earlier click-to-reveal build only ran in Present mode and leaked the answers in the editor and every export, so it was replaced. **Advance with → / Space / a clicker, not the mouse:** the answer cards look like buttons but a click anywhere in Present mode means "next slide", and slides can't host clickable elements. A standalone clickable quiz page was offered and **declined for now**. Revisit only if wanted.
+- **Fallback screenshots** (slides 9–11) are real live output from 2026-09-30. Regenerate after app changes with `node docs/presentation/screenshots/shoot.mjs` (needs only Chrome + Node 24; drives headless Chrome over CDP, hides the Netlify badge, crops to the result cards, and overwrites `fb-*.png`). They then need re-uploading into the deck.
+
+**Still to do before the talk:**
+1. **Q&A notes (slide 32):** fill in the real monthly running cost (Railway + Anthropic usage) and how long the project took. Both are `[bracketed]` placeholders.
+2. **Re-export the downloadable copy:** `docs/Lore-IT — Bootcamp Talk.html` is **stale** (the 22-slide version). Export from the deck's Share › Export › web page, save over that file, then clean the viewer CSS lint exactly as before: remove empty `property: ;` declarations (18 errors), remove the 2 empty `{ }` rulesets, add `line-clamp: 2;` next to `-webkit-line-clamp`. **Leave** the 3 remaining warnings (`vertical-align` in the reset, `app-region`, `view-transition-group`); they're valid CSS the linter doesn't know. Then commit + push. This is the "second push for the download" agreed with the user.
+3. **On the day:** open `/health` about 10 minutes before (Railway re-seeds on restart and can be slow to wake). Also export a PDF as the offline fallback.
+
+### 14b. Swagger / OpenAPI docs — done, live
+
+FastAPI already served Swagger UI; it just wasn't useful. Commit `30f8c3e`, deployed to Railway (live about 7 minutes after push):
+- **https://lore-it-production.up.railway.app/docs** (also `/redoc`, `/openapi.json`) now titled **Lore-IT API**, with a description (unverified KB, no auth, Claude endpoints cost credits), grouped by feature tag, per-route summaries and docstrings.
+- **"Try it out" is pre-filled** with CLAUDE.md's contract examples (M365 password ticket, re-locking account, Kerberos error). Useful as a **second demo fallback**: if the Netlify frontend fails, show the backend answering live from `/docs`.
+- Documented errors now show the real `{error, code}` shape (`ErrorResponse` in `api/models.py`, plus `VALIDATION_ERROR` / `UPSTREAM_ERROR` / `NOT_FOUND` response dicts) instead of FastAPI's default `{"detail": ...}`.
+- Verified locally with `TestClient` (spec, tags, examples, `/docs`, `/redoc`, 422/404 bodies); retrieval tests pass. The 3 Claude endpoints weren't called (credits); their logic didn't change.
+
+### 14c. Open items, not started
+
+- **`pytest` import path:** plain `pytest` (what the README says) fails with `No module named 'rag'`, on `main` before this session too. `python -m pytest` works. Fix: a `backend/pytest.ini` with `pythonpath = .`, or change the README. One line; the user hasn't decided.
+- **Rate limiting:** the API is open with no auth (Phase 1 by design), and each `/api/query`, `/api/escalate`, `/api/translate` call spends Anthropic credits. `/docs` makes that trivially easy. **Don't put the `/docs` URL on a slide**, and check Anthropic usage after the talk. Real fix = rate limiting (e.g. per-IP limits in FastAPI). Backlog.
+- Everything from §13's "Still open" still stands: verify the top KB articles on a real Windows/M365 machine and flip them to `verified`.
+
+### 14d. Git state
+
+All on `main`, pushed. This session: `0c34d10` (presentation merge), `30f8c3e` (Swagger), `a77996b` (quiz/QR/name), plus the commit carrying this report and the two-slide quiz split. No feature branches left. The untracked `.mhtml` blueprint is still deliberately untouched.
 
 ## 9. Air → iMac dev-server networking still broken — do the functional check locally
 
