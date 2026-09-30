@@ -9,7 +9,32 @@ from api.routes.scenarios import router as scenarios_router
 from api.routes.translate import router as translate_router
 from config import settings
 
-app = FastAPI(title="Lore API")
+API_DESCRIPTION = """
+RAG-powered IT support companion for early-career 1st-line engineers — Windows + Microsoft 365 (Phase 1).
+
+Answers are grounded in 25 knowledge base articles, all currently **unverified** (not yet tested on a real
+Windows device), so every matched answer carries a caution note.
+
+No authentication. The Claude-backed endpoints (Troubleshoot, Escalate, Translate) spend API credits on every call.
+
+Errors always return `{"error": "message", "code": "ERROR_CODE"}`.
+
+Frontend: https://lore-it.netlify.app
+"""
+
+app = FastAPI(
+    title="Lore-IT API",
+    version="0.1.0",
+    summary="A cache empties. Lore accumulates.",
+    description=API_DESCRIPTION,
+    openapi_tags=[
+        {"name": "Troubleshoot", "description": "Ticket summary in, structured steps and sources out."},
+        {"name": "Escalate", "description": "Complexity score, recommendation and a copy-paste escalation note."},
+        {"name": "Translate", "description": "Technical explanation in, plain-English user message out."},
+        {"name": "Scenarios", "description": "The 25 knowledge base walkthroughs, served straight from ChromaDB."},
+        {"name": "Health", "description": "Liveness check."},
+    ],
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -43,6 +68,6 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     )
 
 
-@app.get("/health")
+@app.get("/health", tags=["Health"], summary="Liveness check")
 def health() -> dict:
     return {"status": "ok"}
