@@ -4,7 +4,7 @@
 
 Written: 2026-09-19, end of session (backend fully built and verified; frontend scaffolded but never visually tested).
 
-**Latest session: 2026-09-30, see §14** (bootcamp presentation + Swagger docs). Start there.
+**Latest session: 2026-10-03, see §14a** (Q&A placeholders filled; the re-export, PDF fallback and sharing are still open). Start there.
 
 ---
 
@@ -212,7 +212,7 @@ A 30-minute talk for the **Generation UK&I bootcamp (ITS-LON21, 2026)**, present
 - **Fallback screenshots** (slides 9–11) are real live output from 2026-09-30. Regenerate after app changes with `node docs/presentation/screenshots/shoot.mjs` (needs only Chrome + Node 24; drives headless Chrome over CDP, hides the Netlify badge, crops to the result cards, and overwrites `fb-*.png`). They then need re-uploading into the deck.
 
 **Still to do before the talk:**
-1. **Q&A notes (slide 32):** fill in the real monthly running cost (Railway + Anthropic usage) and how long the project took. Both are `[bracketed]` placeholders.
+1. ~~**Q&A notes (slide 32):** fill in the real monthly running cost and how long the project took.~~ **Done 2026-10-03.** Cost: Railway free tier; the only spend is the Anthropic API on one account shared across all projects, so no separate Lore-IT bill. Time: one week, 2 hours a day Mon–Fri (~10 hours). Also on 2026-09-30 (late), slide 3 became "Five gaps", adding a fifth dark box on pasting tickets into a public AI chatbot; the notes bridge to slides 13 and 19. Talk is **Tuesday 2026-10-06**.
 2. **Re-export the downloadable copy:** `docs/Lore-IT — Bootcamp Talk.html` is **stale** (the 22-slide version). Export from the deck's Share › Export › web page, save over that file, then clean the viewer CSS lint exactly as before: remove empty `property: ;` declarations (18 errors), remove the 2 empty `{ }` rulesets, add `line-clamp: 2;` next to `-webkit-line-clamp`. **Leave** the 3 remaining warnings (`vertical-align` in the reset, `app-region`, `view-transition-group`); they're valid CSS the linter doesn't know. Then commit + push. This is the "second push for the download" agreed with the user.
 3. **On the day:** open `/health` about 10 minutes before (Railway re-seeds on restart and can be slow to wake). Also export a PDF as the offline fallback.
 
