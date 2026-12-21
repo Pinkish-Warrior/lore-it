@@ -1,5 +1,7 @@
 # Lore-IT
 
+[![CI](https://github.com/Pinkish-Warrior/lore-it/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Pinkish-Warrior/lore-it/actions/workflows/ci.yml)
+
 A RAG-powered IT support companion for early-career engineers. It helps a 1st-line engineer handle a Windows / Microsoft 365 ticket while they're working it, and understand what they did afterwards.
 
 > A cache empties. Lore accumulates.
@@ -142,7 +144,16 @@ cd backend && source venv/bin/activate
 pytest
 ```
 
-`tests/test_retrieval.py` checks retrieval quality by running each article's own symptoms as a query. It requires 100% recall and caps how often a wrong article is returned alongside the right one. It needs a seeded ChromaDB, but doesn't call Claude.
+20 tests, none of which call Claude:
+
+| File | Tests | What it checks |
+|---|---|---|
+| `test_pipeline.py` | 5 | The Claude calls, against a fake API: structured outputs, the token budget, cut-off replies |
+| `test_rate_limit.py` | 10 | Per-IP and daily limits on the real app, including spoofed `X-Forwarded-For` |
+| `test_errors.py` | 3 | A failed Claude call returns a generic message; the details only go to the logs |
+| `test_retrieval.py` | 2 | Retrieval quality: each article's own symptoms as a query, 100% recall, and a cap on wrong articles returned alongside the right one. Needs a seeded ChromaDB |
+
+[CI](.github/workflows/ci.yml) runs them on every pull request (Python 3.12, CPU-only torch, ChromaDB seeded with all 25 articles), plus the frontend's lint, type-check and build. `main` only accepts changes that pass.
 
 ---
 
