@@ -6,6 +6,11 @@ chromadb==0.5.23
 posthog==3.7.4  # pinned: chromadb 0.5.23 calls posthog.capture() positionally; posthog>=4 changed that signature
 langchain==0.3.14
 sentence-transformers==3.3.1
+# CPU-only PyTorch: the server has no GPU, and the default Linux wheel pulls
+# ~3 GB of CUDA libraries, which made the Railway build time out.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu ; sys_platform == "linux"
+torch==2.5.1 ; sys_platform != "linux"
 anthropic==0.42.0
 python-dotenv==1.0.1
 pytest==8.3.4
