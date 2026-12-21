@@ -93,6 +93,8 @@ npm run dev                       # http://localhost:3000
 | `CHROMA_COLLECTION` | `lore-kb-windows` | Collection name |
 | `ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated CORS origins |
 | `PORT` | `8000` | Port the backend listens on |
+| `RATE_LIMIT_PER_IP` | `20` | Claude-backed requests (Troubleshoot, Escalate, Translate combined) per client IP per hour |
+| `RATE_LIMIT_GLOBAL_PER_DAY` | `300` | Claude-backed requests per day for everyone combined, a hard ceiling on API spend |
 
 **`frontend/.env.local`**
 

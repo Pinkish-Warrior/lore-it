@@ -1,9 +1,10 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 
 from api.models import UPSTREAM_ERROR, VALIDATION_ERROR, QueryRequest, QueryResponse
+from api.rate_limit import claude_rate_limit
 from rag.pipeline import answer_query
 
-router = APIRouter(tags=["Troubleshoot"])
+router = APIRouter(tags=["Troubleshoot"], dependencies=[Depends(claude_rate_limit)])
 
 
 @router.post(

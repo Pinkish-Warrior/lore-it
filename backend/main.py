@@ -15,7 +15,8 @@ RAG-powered IT support companion for early-career 1st-line engineers — Windows
 Answers are grounded in 25 knowledge base articles, all currently **unverified** (not yet tested on a real
 Windows device), so every matched answer carries a caution note.
 
-No authentication. The Claude-backed endpoints (Troubleshoot, Escalate, Translate) spend API credits on every call.
+No authentication. The Claude-backed endpoints (Troubleshoot, Escalate, Translate) spend API credits on every call,
+so they are rate-limited per client IP and globally per day; over the limit they return **429** with `Retry-After`.
 
 Errors always return `{"error": "message", "code": "ERROR_CODE"}`.
 
@@ -57,6 +58,7 @@ async def http_exception_handler(request: Request, exc: HTTPException) -> JSONRe
     return JSONResponse(
         status_code=exc.status_code,
         content={"error": exc.detail, "code": f"HTTP_{exc.status_code}"},
+        headers=getattr(exc, "headers", None),  # keep e.g. Retry-After on 429s
     )
 
 

@@ -1,9 +1,10 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 
 from api.models import UPSTREAM_ERROR, VALIDATION_ERROR, EscalateRequest, EscalateResponse
+from api.rate_limit import claude_rate_limit
 from rag.pipeline import escalate_ticket
 
-router = APIRouter(tags=["Escalate"])
+router = APIRouter(tags=["Escalate"], dependencies=[Depends(claude_rate_limit)])
 
 
 @router.post(

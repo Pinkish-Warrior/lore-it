@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     chroma_collection: str = "lore-kb-windows"
     allowed_origins: str = "http://localhost:3000"
     port: int = 8000
+    # Caps on the Claude-backed endpoints; see api/rate_limit.py
+    rate_limit_per_ip: int = 20  # per hour, per client IP
+    rate_limit_global_per_day: int = 300  # per day, everyone combined
 
     @property
     def allowed_origins_list(self) -> list[str]:

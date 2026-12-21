@@ -1,9 +1,10 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 
 from api.models import UPSTREAM_ERROR, VALIDATION_ERROR, TranslateRequest, TranslateResponse
+from api.rate_limit import claude_rate_limit
 from rag.pipeline import translate_text
 
-router = APIRouter(tags=["Translate"])
+router = APIRouter(tags=["Translate"], dependencies=[Depends(claude_rate_limit)])
 
 
 @router.post(
