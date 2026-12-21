@@ -7,10 +7,15 @@ from config import settings
 from rag.chroma_client import decode_metadata, get_collection
 from rag.embedder import embed_one
 from rag.prompts import ESCALATE_PROMPT, TRANSLATE_PROMPT, TROUBLESHOOT_PROMPT
+from rag.schemas import ENUM_FIELDS, ESCALATE_SCHEMA, TRANSLATE_SCHEMA, TROUBLESHOOT_SCHEMA
 
 TROUBLESHOOT_MODEL = "claude-haiku-4-5-20251001"
 ESCALATE_MODEL = "claude-sonnet-5"
 TRANSLATE_MODEL = "claude-haiku-4-5-20251001"
+# Covers thinking and the answer together. Sonnet 5 thinks by default (its
+# thinking is hidden), and at 1024 longer tickets ran out mid-JSON, which made
+# about half of Escalate's calls fail.
+MAX_TOKENS = 4096
 K = 4
 SCORE_THRESHOLD = 0.35
 # Secondary hits must also score within this of the best hit — drops weak
@@ -25,20 +30,39 @@ _anthropic = Anthropic(api_key=settings.anthropic_api_key)
 _gap_log = logging.getLogger("lore.kb_gap")
 
 
-def _call_claude_json(model: str, prompt: str) -> dict:
+class ClaudeOutputError(RuntimeError):
+    """Claude's reply was cut off or refused, so it isn't a complete answer."""
+
+
+def _call_claude_json(model: str, prompt: str, schema: dict) -> dict:
     response = _anthropic.messages.create(
         model=model,
-        max_tokens=1024,
+        max_tokens=MAX_TOKENS,
         messages=[{"role": "user", "content": prompt}],
+        # Structured outputs: the API returns JSON matching `schema`. Sent via
+        # extra_body because the pinned SDK predates the output_config parameter.
+        extra_body={"output_config": {"format": {"type": "json_schema", "schema": schema}}},
     )
 
-    # Some models (observed with Sonnet 5) return multiple content blocks,
-    # including text blocks with text=None — join only the real text parts.
+    if response.stop_reason != "end_turn":
+        raise ClaudeOutputError(
+            f"{model} stopped with stop_reason={response.stop_reason!r} "
+            f"after {response.usage.output_tokens} output tokens (max_tokens={MAX_TOKENS})"
+        )
+
+    # Thinking blocks come back with no text (display "omitted"), so join only
+    # the real text parts.
     raw_text = "".join(block.text for block in response.content if getattr(block, "text", None)).strip()
-    if raw_text.startswith("```"):
+    if raw_text.startswith("```"):  # defensive: shouldn't happen with a schema
         raw_text = raw_text.split("```")[1]
         raw_text = raw_text.removeprefix("json").strip()
-    return json.loads(raw_text)
+    parsed = json.loads(raw_text)
+
+    # The docs warn enum values can come back in a different case.
+    for field in ENUM_FIELDS:
+        if isinstance(parsed.get(field), str):
+            parsed[field] = parsed[field].lower()
+    return parsed
 
 
 def retrieve(query: str, platform: str = "windows") -> list[dict]:
@@ -102,7 +126,7 @@ def answer_query(query: str, platform: str = "windows") -> dict:
     context = _format_context(hits)
 
     prompt = TROUBLESHOOT_PROMPT.format(context=context, query=query)
-    parsed = _call_claude_json(TROUBLESHOOT_MODEL, prompt)
+    parsed = _call_claude_json(TROUBLESHOOT_MODEL, prompt, TROUBLESHOOT_SCHEMA)
 
     parsed["sources"] = [
         {
@@ -142,9 +166,9 @@ def answer_query(query: str, platform: str = "windows") -> dict:
 def escalate_ticket(description: str, steps_tried: list[str]) -> dict:
     steps_text = "\n".join(f"- {step}" for step in steps_tried) if steps_tried else "(none)"
     prompt = ESCALATE_PROMPT.format(description=description, steps_tried=steps_text)
-    return _call_claude_json(ESCALATE_MODEL, prompt)
+    return _call_claude_json(ESCALATE_MODEL, prompt, ESCALATE_SCHEMA)
 
 
 def translate_text(technical_text: str, tone: str) -> dict:
     prompt = TRANSLATE_PROMPT.format(technical_text=technical_text, tone=tone)
-    return _call_claude_json(TRANSLATE_MODEL, prompt)
+    return _call_claude_json(TRANSLATE_MODEL, prompt, TRANSLATE_SCHEMA)
